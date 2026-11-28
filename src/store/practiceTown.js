@@ -101,6 +101,8 @@ export default (store) => {
   // about the seats as they were up to the next one of these (deaths in
   // the night, marked then or at dawn, count; the day's executions don't)
   let cutoffs = [];
+  // when each night fell (see quietAt)
+  let nightfalls = [];
   // player ID -> the grimoire they were shown (the Spy): { players: [{
   // name, roleId, alignment }], bluffs: [role IDs] }
   let seen = {};
@@ -149,6 +151,7 @@ export default (store) => {
     deaths = [];
     executions = [];
     cutoffs = [];
+    nightfalls = [];
     seen = {};
     call = null;
     lastNomination = null;
@@ -212,6 +215,19 @@ export default (store) => {
       const isDead = before ? before.isDead : !changes[0].isDead;
       return { name: seat.name, isDead };
     });
+  };
+
+  /**
+   * Nobody died the night of that moment (from its nightfall up to the next
+   * nightfall or nomination): what an Exorcist reads of the night.
+   */
+  const quietAt = (at) => {
+    const start = [...nightfalls].reverse().find((time) => time <= at);
+    if (!start) return false;
+    const end = cutoffs.find((time) => time > at) || Infinity;
+    return !deaths.some(
+      (death) => death.isDead && death.at >= start && death.at < end,
+    );
   };
 
   /** Their personality's traits, rolled now if they have none yet. */
@@ -377,6 +393,7 @@ export default (store) => {
         virginKills,
         pastVotes: pastVotes(),
         executed: executedNames(),
+        quietAt,
       });
       // the storyteller's answer to the Artist's question
       if (mind.artist && mind.artist.name in scores) {
@@ -437,6 +454,9 @@ export default (store) => {
 
   /** One line of night info written out, as a player would say it. */
   const lineText = (line) => {
+    if (line.quiet) {
+      return i18n.t("practice.say.quietNight", { name: line.players[0] });
+    }
     const info = ASKS.includes(line.phrase) ? { ...line, phrase: null } : line;
     // about the players they chose: a yes or no (Fortune Teller,
     // Seamstress), a number (Chambermaid) or characters (Dreamer)
@@ -464,8 +484,11 @@ export default (store) => {
    * What they learned at night and haven't told yet: { lines, text } (text
    * as one line, "" when nothing).
    */
-  const newsOf = ({ seat, cards, mind }) => {
-    const all = infoOf(seat.name, cards, seatsAt);
+  const newsOf = ({ seat, cards, mind, me }) => {
+    const all = infoOf(seat.name, cards, seatsAt, {
+      roleId: me.role.id,
+      quietAt,
+    });
     const lines = all.slice(mind.told).filter((line) => lineText(line));
     mind.told = all.length;
     return { lines, text: lines.map(lineText).join("; ") };
@@ -961,7 +984,10 @@ export default (store) => {
         }
         break;
       case "toggleNight":
-        if (state.grimoire.isNight) cutoffs.push(Date.now());
+        if (state.grimoire.isNight) {
+          cutoffs.push(Date.now());
+          nightfalls.push(Date.now());
+        }
         cancelAll();
         call = null;
         if (!state.grimoire.isNight && isAuto() && state.grimoire.nightCount)
