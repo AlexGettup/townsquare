@@ -243,7 +243,12 @@ export const infoOf = (
     });
     if (choice && choice.length) {
       lastChoice = choice;
-      if (QUIET_NIGHT_ROLES.includes(roleId) && quietAt && quietAt(at)) {
+      if (
+        QUIET_NIGHT_ROLES.includes(roleId) &&
+        choice[0] !== name &&
+        quietAt &&
+        quietAt(at)
+      ) {
         lines.push({
           phrase: null,
           roles: [],
@@ -263,9 +268,11 @@ export const infoOf = (
 };
 
 // characters whose choice on a night nobody died says something (see infoOf)
-const QUIET_NIGHT_ROLES = ["exorcist"];
-// how much an Exorcist's quiet night counts against whoever they chose
-const EXORCISED = 2.5;
+const QUIET_NIGHT_ROLES = ["exorcist", "sailor"];
+// how much a quiet night counts against whoever they chose: the Exorcist
+// stops the Demon; the Sailor makes them drunk, but someone may have been
+// protected too (an Innkeeper, a Tea Lady, a Fool)
+const QUIET_CHOSEN = { exorcist: 2.5, sailor: 1.5 };
 
 // lines only the evil team sees, never read as info about others
 const SECRET = ["youAre", "thisIsTheDemon", "theseAreYourMinions", "notInPlay"];
@@ -303,9 +310,10 @@ export const evidenceOf = (
     found[name] = (found[name] || 0) + amount;
   };
   const hasNumber = line.number !== null && line.number !== undefined;
-  // the Exorcist chose them and nobody died that night: likely the Demon
-  if (line.quiet && role === "exorcist" && line.players.length === 1) {
-    put(line.players[0], EXORCISED);
+  // the Exorcist or the Sailor chose them and nobody died that night:
+  // likely the Demon
+  if (line.quiet && QUIET_CHOSEN[role] && line.players.length === 1) {
+    put(line.players[0], QUIET_CHOSEN[role]);
     return found;
   }
   // whoever they doubt most, if they doubt anyone (1 or more)
@@ -935,12 +943,79 @@ export const thinkOf = (
     );
     Object.entries(said).forEach(([name, amount]) => add(scores, name, amount));
   }
+  // the good: the Demon is among whoever they haven't confirmed good
+  if (me.alignment !== "evil") {
+    Object.entries(
+      eliminationSays(me, scores, {
+        players,
+        provenGood,
+        virginKills,
+        executed,
+        traits,
+      }),
+    ).forEach(([name, amount]) => add(scores, name, amount));
+  }
   proven();
   // evil: their teammates are never suspects
   me.teammates.forEach((name) => {
     if (name in scores) scores[name] = -5;
   });
   return { scores, doubt, why };
+};
+
+// confirmed good, as far as a good player can tell: this low a suspicion
+const CONFIRMED = -1;
+
+/**
+ * Who a good player takes for confirmed good (names): killed at night, the
+ * Virgin and their nominator when it went off, and whoever they trust this
+ * much (CONFIRMED) from what they learned and heard.
+ */
+export const confirmedOf = (me, scores, provenGood = [], virginKills = []) => [
+  ...new Set([
+    ...provenGood,
+    ...virginKills.flatMap(({ virgin, nominator }) => [virgin, nominator]),
+    ...Object.keys(scores).filter(
+      (name) => name !== me.name && scores[name] <= CONFIRMED,
+    ),
+  ]),
+];
+
+// how many evil players a game of this many has (the Demon and Minions)
+export const evilCountOf = (count) =>
+  1 + (count >= 13 ? 3 : count >= 10 ? 2 : 1);
+
+// how much the Demon being among fewer unconfirmed players adds to each one,
+// at most (times how much above the start of the game the odds are)
+const ELIMINATION = 2.5;
+
+/**
+ * The Demon is alive and among whoever a good player hasn't confirmed:
+ * name -> amount. The fewer they are, for as many evil as are left (all of
+ * them, less the executed they doubted), the more each one is suspected,
+ * for a thinking player (their logic).
+ */
+export const eliminationSays = (
+  me,
+  scores,
+  { players, provenGood = [], virginKills = [], executed = [], traits },
+) => {
+  const confirmed = confirmedOf(me, scores, provenGood, virginKills);
+  const pool = players
+    .filter(
+      ({ name, isDead }) =>
+        !isDead && name !== me.name && !confirmed.includes(name),
+    )
+    .map(({ name }) => name);
+  if (!pool.length || players.length < 2) return {};
+  const evil = evilCountOf(players.length);
+  const gone = executed.filter((name) => (scores[name] || 0) >= 1).length;
+  const left = Math.max(1, evil - gone);
+  const odds = Math.min(1, left / pool.length);
+  const start = evil / (players.length - 1);
+  const amount = ELIMINATION * (0.3 + 0.7 * traits.logic) * (odds - start);
+  if (amount <= 0) return {};
+  return Object.fromEntries(pool.map((name) => [name, amount]));
 };
 
 /**
