@@ -574,6 +574,7 @@
       "suspect": "Sospecho de {name}.",
       "virginProven": "Entonces {name} es {role} de verdad. Confío en {name}.",
       "nothingYet": "Todavía no sé nada más.",
+      "quietNight": "elegí a {name} y no murió nadie",
       "hiding": "Prefiero no decir todavía qué soy.",
       "slayer": "Soy {role}: disparo a {name}.",
       "nominate": {

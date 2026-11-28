@@ -6,6 +6,8 @@ release of this fork; older versions belong to the original project.
 
 ### Next version
 
+- Practice game: an Exorcist made-up player who chose someone on a night nobody died now reads it as most likely the Demon (who didn't wake), and says it in the town square ("Last night: I chose Ana and nobody died."), which the others weigh like any other info. In simulated Bad Moon Rising games the good win about 12% instead of 8%
+- Practice game: what a player the Demon killed at night had said counts more for the good made-up players (they were good, so it was most likely true)
 - Practice game: when a claimed Virgin's ability goes off (her first nominator is executed at once), the made-up players now know she is the real Virgin, and her nominator a Townsfolk. Nobody suspects or nominates her again, the evil hardly ever vote against her, one of them says it out loud ("So Ana really is the Virgin. I trust Ana.") and nobody nominates again that day. A claimed Virgin who was already nominated once is no longer "tested" a second time
 - Practice game: fewer votes where nearly the whole town raises its hand. A good made-up player's vote is now as likely to tip either way (it leaned to "yes"), the town's mood counts half when they vote (what they heard is already in their own doubts), and the evil vote like the town instead of raising a hand against almost any good player
 - Practice game: a made-up player's gut feeling about someone now lasts the whole game and changes a little each morning, instead of being rolled again every day, so a doubt builds up

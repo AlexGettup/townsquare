@@ -216,8 +216,18 @@ export const driftHunches = (
  * alive neighbours when they got it (the Empath's number is about them).
  *
  * cards: [{ card, choice, at }]; seatsAt(at): the seats as they were then.
+ *
+ * What they can tell from the night itself: an Exorcist (roleId) who chose
+ * someone on a night nobody died (quietAt(at): no-one died the night of that
+ * moment) has a line of their own, `quiet`, about that player: the Demon
+ * didn't wake, so likely that one.
  */
-export const infoOf = (name, cards, seatsAt) => {
+export const infoOf = (
+  name,
+  cards,
+  seatsAt,
+  { roleId = null, quietAt } = {},
+) => {
   let lastChoice = [];
   const lines = [];
   cards.forEach(({ card, choice, at }) => {
@@ -231,10 +241,31 @@ export const infoOf = (name, cards, seatsAt) => {
         at,
       });
     });
-    if (choice && choice.length) lastChoice = choice;
+    if (choice && choice.length) {
+      lastChoice = choice;
+      if (QUIET_NIGHT_ROLES.includes(roleId) && quietAt && quietAt(at)) {
+        lines.push({
+          phrase: null,
+          roles: [],
+          players: [choice[0]],
+          number: null,
+          answer: null,
+          alignment: null,
+          quiet: true,
+          about: [],
+          neighbours: [],
+          at,
+        });
+      }
+    }
   });
   return lines;
 };
+
+// characters whose choice on a night nobody died says something (see infoOf)
+const QUIET_NIGHT_ROLES = ["exorcist"];
+// how much an Exorcist's quiet night counts against whoever they chose
+const EXORCISED = 2.5;
 
 // lines only the evil team sees, never read as info about others
 const SECRET = ["youAre", "thisIsTheDemon", "theseAreYourMinions", "notInPlay"];
@@ -272,6 +303,11 @@ export const evidenceOf = (
     found[name] = (found[name] || 0) + amount;
   };
   const hasNumber = line.number !== null && line.number !== undefined;
+  // the Exorcist chose them and nobody died that night: likely the Demon
+  if (line.quiet && role === "exorcist" && line.players.length === 1) {
+    put(line.players[0], EXORCISED);
+    return found;
+  }
   // whoever they doubt most, if they doubt anyone (1 or more)
   const topDoubted = () => {
     let best = null;
@@ -488,7 +524,10 @@ const heardBy = (me, statements, base, context) => {
   // how much they believe a speaker: their trust, less the more they doubt
   // them, more the more convincing the speaker is
   const beliefIn = (speaker) =>
-    traits.trust * clamp(1 - base[speaker] / 2, 0, 1.2) * convictionOf(speaker);
+    traits.trust *
+    clamp(1 - base[speaker] / 2, 0, 1.2) *
+    convictionOf(speaker) *
+    (provenGood.includes(speaker) ? DEAD_BELIEVED : 1);
   // all that each one told, read together (their Empath numbers night
   // after night are one reading each)
   const told = {};
@@ -604,6 +643,10 @@ const MAX_DOUBT = 0.6;
 // much the others' info must say against theirs to count as one
 const CLASH = 0.2;
 const HEARD_CLASH = 0.6;
+
+// what someone the Demon killed at night said counts this much more: they
+// were good, so their info was true (unless poisoned)
+const DEAD_BELIEVED = 1.6;
 
 // how much one "I suspect X" counts, at most (a very gullible listener)
 const ACCUSATION = 0.15;
@@ -791,6 +834,7 @@ export const thinkOf = (
     virginKills = [],
     pastVotes = [],
     executed = [],
+    quietAt = null,
   },
 ) => {
   // killed at night (dead, not executed): good, as far as anyone can tell
@@ -822,18 +866,21 @@ export const thinkOf = (
   proven();
   // their own night info, read with what they trust so far
   const before = { ...scores };
-  const own = readAll(infoOf(me.name, cards, seatsAt), {
-    role: me.role.id,
-    self: me.name,
-    claims,
-    roleById,
-    trusted: (name) => (before[name] || 0) < TRUSTED,
-    logic: traits.logic,
-    evilReader: me.alignment === "evil",
-    players,
-    scoreOf: (name) => before[name] || 0,
-    dayVotes,
-  });
+  const own = readAll(
+    infoOf(me.name, cards, seatsAt, { roleId: me.role.id, quietAt }),
+    {
+      role: me.role.id,
+      self: me.name,
+      claims,
+      roleById,
+      trusted: (name) => (before[name] || 0) < TRUSTED,
+      logic: traits.logic,
+      evilReader: me.alignment === "evil",
+      players,
+      scoreOf: (name) => before[name] || 0,
+      dayVotes,
+    },
+  );
   const ownAdded = {};
   Object.entries(own).forEach(([name, amount]) => {
     ownAdded[name] = clamp(amount * traits.weight, ...OWN_INFO);
