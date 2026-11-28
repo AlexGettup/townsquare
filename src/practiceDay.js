@@ -268,11 +268,12 @@ export const infoOf = (
 };
 
 // characters whose choice on a night nobody died says something (see infoOf)
-const QUIET_NIGHT_ROLES = ["exorcist", "sailor"];
-// how much a quiet night counts against whoever they chose: the Exorcist
-// stops the Demon; the Sailor makes them drunk, but someone may have been
-// protected too (an Innkeeper, a Tea Lady, a Fool)
-const QUIET_CHOSEN = { exorcist: 2.5, sailor: 1.5 };
+const QUIET_NIGHT_ROLES = ["exorcist"];
+// how much a quiet night counts against whoever they chose: a Demon the
+// Exorcist chose doesn't wake that night (the wiki's "How to Run"). Not the
+// Sailor: when they choose the Demon, the storyteller usually makes the
+// Sailor the drunk one, so a quiet night says nothing about their choice
+const QUIET_CHOSEN = { exorcist: 2.5 };
 
 // lines only the evil team sees, never read as info about others
 const SECRET = ["youAre", "thisIsTheDemon", "theseAreYourMinions", "notInPlay"];
@@ -310,8 +311,7 @@ export const evidenceOf = (
     found[name] = (found[name] || 0) + amount;
   };
   const hasNumber = line.number !== null && line.number !== undefined;
-  // the Exorcist or the Sailor chose them and nobody died that night:
-  // likely the Demon
+  // the Exorcist chose them and nobody died that night: likely the Demon
   if (line.quiet && QUIET_CHOSEN[role] && line.players.length === 1) {
     put(line.players[0], QUIET_CHOSEN[role]);
     return found;
