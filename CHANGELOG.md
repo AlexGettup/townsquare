@@ -4,6 +4,10 @@ Versions follow [Semantic Versioning](https://semver.org): a new feature bumps t
 version (3.1.0), fixes only bump the patch version (3.0.1). Version 3.0.0 is the first
 release of this fork; older versions belong to the original project.
 
+### Next version
+
+- Removed `docs/practice-wiki-audit.md`, the list of pending improvements to the practice players' decisions: they stay simple and mostly random (nothing changes in the app)
+
 ### Version 3.43.0
 
 - Info cards come filled in at night with what the character gets by default, from the official wiki's "How to Run" (Trouble Brewing, Bad Moon Rising and Sects & Violets), from the guided night and from a seat: the Imp gets "Choose a player", the Fortune Teller "Choose 2 players" and, once they answered, a yes/no line; the Empath a line waiting for a number. The Gambler, Cerenovus and Pit-Hag get two cards: a player, then a character. Where the storyteller already marked the answer with the character's reminders it is filled in too (Washerwoman, Librarian, Investigator, Grandmother, Evil Twin, Undertaker, Flowergirl, Town Crier, Juggler); numbers worked out from the grimoire are not. Everything can still be changed before sending
