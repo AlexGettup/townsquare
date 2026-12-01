@@ -240,7 +240,8 @@ export default {
             other.id < message.id,
         )
         .map(({ card, choice }) => ({ card, choice }));
-      // what they think of the others, with "Automatic" on (store/practiceTown.js)
+      // what they know, with the grimoire if they were shown it
+      // (store/practiceTown.js)
       const town = this.$store.$practiceTown;
       const view = town ? town.viewOf(playerId, message.id) : null;
       const me = view ? view.me : knowledgeOf(seat, cards, roleById);
@@ -248,14 +249,6 @@ export default {
         players: seats,
         scriptRoles: this.scriptRoles,
         nightCount: this.$store.state.grimoire.nightCount || 1,
-        ...(view
-          ? {
-              scores: view.scores,
-              opinion: view.opinion,
-              claims: view.claims,
-              traits: view.traits,
-            }
-          : {}),
       });
       if (!answer) return null;
       // the Po chooses no-one tonight
