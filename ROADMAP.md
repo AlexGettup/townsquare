@@ -82,6 +82,8 @@ Ideas move from here to a `feature/<name>` branch once we decide to build them.
   that night's neighbours; first-night cards kept in long chats
 - **3.42.0** Practice evil make up info for every info character and target dangerous claimed
   roles; good players may suspect they are poisoned
+- **3.43.0** Info cards come filled in with each character's default; simpler, mostly random
+  practice players
 
 ## Planned
 
@@ -140,6 +142,8 @@ None chosen yet: the owner picks the next one (the guided night tab shipped in 3
 - **Practice game as an exam**: no review of the storyteller's night, no "mistakes" pointed
   out, no graded scenarios. The practice game is a simulator of a game seen from the
   storyteller's seat: the made-up players play and the storyteller reacts.
+- **Clever practice players**: no suspicion, bluffs or made-up info. Simulating real decisions
+  was too hard; the made-up players nominate, vote and choose mostly at random (2026-12-01).
 - "Thinks they are…" for the Lunatic, Drunk and Marionette; whispers only between neighbours;
   the end-of-game reveal from a reminder; panels you can drag around.
 - A forced speaking queue and forced quiet nominations; marks on the night order sheet; the

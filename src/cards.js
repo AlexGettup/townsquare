@@ -132,10 +132,14 @@ export const buildCard = (parts, text) => {
     lines.find((part) => CHOICES.includes(part.phrase)) ||
     lines[0] ||
     emptyPart();
+  // the line as sent: what a default line waits for stays in the window
   const copy = (part) => ({
-    ...part,
+    phrase: part.phrase,
     roles: [...part.roles],
     players: [...part.players],
+    number: part.number,
+    answer: part.answer,
+    alignment: part.alignment,
   });
   return {
     ...copy(main),

@@ -221,7 +221,17 @@
     "replyCustom": "Custom",
     "replyPlaceholder": "Write your answer",
     "replyBack": "Back",
-    "replySend": "Answer"
+    "replySend": "Answer",
+    "expect": {
+      "number": "Number: pick it below",
+      "answer": "Yes or no: pick it below",
+      "playersAndCharacter": "Two players and a character: pick them below",
+      "playerAndCharacter": "A player and their character: pick them below",
+      "character": "A character: pick it below",
+      "characters": "Characters: pick them below",
+      "twoCharacters": "Two characters: pick them below",
+      "twoPlayers": "Two players: pick them below"
+    }
   },
   "dialogs": {
     "dayCount": "Which day is it?",
@@ -534,23 +544,14 @@
     "viewAs": "View as {name}",
     "viewing": "Viewing as {name}",
     "backToGrimoire": "Back to the grimoire",
-    "autoHint": "The made-up players play by themselves: they answer your cards, say what they are at dawn, nominate when you open nominations, and vote.",
+    "autoHint": "The made-up players play by themselves: they answer your cards, use their day abilities, nominate when you open nominations, and vote. Almost all of it at random.",
     "showPersonalities": "Personalities",
-    "personalitiesHint": "Show each made-up player's personality under their name, and how convincing they are. Each one got both at random when the practice started: the personality changes how they believe others, lie and vote; the conviction, how much the others believe what they say",
+    "personalitiesHint": "Show each made-up player's personality under their name. Each one got it at random when the practice started: it only changes how often they nominate and vote",
     "personalities": {
       "normal": "Normal",
-      "trusting": "Trusting",
-      "liar": "Liar",
-      "strategist": "Strategist",
-      "novice": "Novice",
-      "veteran": "Veteran",
+      "quiet": "Quiet",
       "hothead": "Hothead",
-      "quiet": "Quiet"
-    },
-    "convictions": {
-      "low": "Barely convincing",
-      "some": "Fairly convincing",
-      "high": "Very convincing"
+      "follower": "Follower"
     },
     "leave": "Leave",
     "leaveConfirm": "Leave the practice? The practice game is deleted.",
@@ -569,24 +570,13 @@
     "allRandom": "Let them all decide",
     "say": {
       "claim": "I'm the {role}.",
-      "learned": "What I know: {info}.",
-      "lastNight": "Last night: {info}.",
-      "suspect": "I suspect {name}.",
-      "nothingYet": "I don't know anything else yet.",
-      "hiding": "I'd rather not say what I am yet.",
       "slayer": "I'm the {role}: I shoot {name}.",
       "nominate": {
-        "info": "I nominate {name}: my info points there.",
-        "sameClaim": "I nominate {name}: they say they're the {role}, and I'm the {role}.",
-        "hunch": "I nominate {name}: I don't trust them.",
-        "virgin": "I nominate {name}: they say they're the Virgin, let's check it."
+        "plain": "I nominate {name}."
       },
       "escape": {
-        "saint": "I'm the {role}! Execute me and we lose. I nominate {name}.",
-        "demon": "It isn't me! I nominate {name}: I don't trust them.",
-        "final": "Don't execute me! If I die, 2 are left and evil wins. I nominate {name}."
+        "saint": "I'm the {role}! Execute me and we lose. I nominate {name}."
       },
-      "number": "I got a {n}",
       "nobody": "No-one tonight.",
       "guess": "{name} is the {role}.",
       "more": "And also: {names}.",
@@ -596,9 +586,7 @@
       "juggler": "I'm the {role}. My guesses: {guesses}",
       "savant": "I'm the {role}: what are my 2 things today?",
       "artist": "I'm the {role}. My question: is {name} the Demon?",
-      "klutz": "I'm the {role}: I choose {name}. If they're evil, we lose.",
-      "mayBePoisoned": "Careful: I may be poisoned or drunk.",
-      "infoClashes": "My info doesn't match what others said: I may be poisoned or drunk."
+      "klutz": "I'm the {role}: I choose {name}. If they're evil, we lose."
     }
   },
   "pointing": {

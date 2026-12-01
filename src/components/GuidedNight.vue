@@ -439,11 +439,12 @@ export default {
         if (awake.includes(id)) this.$store.dispatch("voice/toggleAwake", id);
       });
     },
-    // the card window, empty, for this step's players: what to send is
-    // the storyteller's call (no guessing from the character's text)
+    // the card window for this step's players, with the card their
+    // character gets by default (defaultCards.js): only a starting point
     compose() {
       this.$store.commit("chat/composeCard", {
         to: this.step.players.map(({ id }) => id),
+        role: this.step.id,
       });
     },
     toDay() {
