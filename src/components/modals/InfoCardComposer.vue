@@ -235,6 +235,7 @@ import {
   tokenOf,
 } from "../../cards";
 import { STORYTELLER } from "../../store/modules/voice";
+import { defaultCard } from "../../defaultCards";
 
 // "Make a choice" says what to choose: an hour of the night is short
 const DEFAULT_CHOICE = "choosePlayer";
@@ -354,10 +355,10 @@ export default {
   watch: {
     // a fresh card every time it opens, for the player it was opened on
     playerId() {
-      Object.assign(this, this.emptyCard());
+      this.reset();
     },
     "chat.composePreset"() {
-      Object.assign(this, this.emptyCard());
+      this.reset();
     },
   },
   mounted() {
@@ -446,6 +447,15 @@ export default {
         }
       }
     },
+    // a fresh card, with the lines that come filled in from the grimoire
+    reset() {
+      Object.assign(this, this.emptyCard());
+      this.lines.forEach((line) => {
+        if (!line.suggest) return;
+        delete line.suggest;
+        this.suggest(line);
+      });
+    },
     removeLine(index) {
       if (this.lines.length === 1) {
         this.lines.splice(0, 1, emptyPart());
@@ -456,7 +466,10 @@ export default {
     },
     // one line of the message, written out
     lineText(line) {
-      if (isEmptyPart(line)) return this.$t("cards.emptyLine");
+      if (isEmptyPart(line))
+        return line.expect
+          ? this.$t(`cards.expect.${line.expect}`)
+          : this.$t("cards.emptyLine");
       return this.partText(line);
     },
     partText(part) {
@@ -500,10 +513,54 @@ export default {
           : composingFor
             ? [composingFor]
             : [],
-        lines: lines.length ? lines : [emptyPart()],
-        current: 0,
-        text: card.text || "",
+        ...(lines.length
+          ? { lines, current: 0, text: card.text || "" }
+          : this.roleCard(composePreset, composingFor)),
       };
+    },
+    /**
+     * At night, the card their character gets (see defaultCards.js): from
+     * the guided night, its step's; from a seat, the player's character.
+     */
+    roleCard(preset, playerId) {
+      const { grimoire, chat } = this.$store.state;
+      const { players } = this.$store.state.players;
+      const empty = { lines: [emptyPart()], current: 0, text: "" };
+      if (!grimoire.isNight || !playerId) return empty;
+      const player = players.find(({ id }) => id === playerId);
+      const roleId =
+        (preset && preset.role) ||
+        (player && player.role && player.role.id) ||
+        null;
+      if (!roleId) return empty;
+      // tonight's last card to them was a choice they answered
+      const cards = chat.messages.filter(
+        (message) =>
+          message.channel === "dm:" + playerId &&
+          message.at >= chat.cardsSince &&
+          message.from === STORYTELLER &&
+          message.card,
+      );
+      const last = cards[cards.length - 1];
+      const { roles } = this.$store.state;
+      const card = defaultCard(roleId, {
+        first: grimoire.nightCount <= 1,
+        answered: !!(last && last.choice),
+        game: {
+          players,
+          roleOf: (id) =>
+            roles.get(id) || this.$store.getters.rolesJSONbyId.get(id),
+        },
+      });
+      if (!card) return empty;
+      // where the storyteller starts: the first line still to fill
+      const current = Math.max(
+        0,
+        card.lines.findIndex(
+          (line) => line.expect || CHOICES.includes(line.phrase),
+        ),
+      );
+      return { lines: card.lines, current, text: "" };
     },
     // Enter sends the card, anywhere in the window
     onKeydown(event) {

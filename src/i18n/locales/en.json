@@ -221,7 +221,17 @@
     "replyCustom": "Custom",
     "replyPlaceholder": "Write your answer",
     "replyBack": "Back",
-    "replySend": "Answer"
+    "replySend": "Answer",
+    "expect": {
+      "number": "Number: pick it below",
+      "answer": "Yes or no: pick it below",
+      "playersAndCharacter": "Two players and a character: pick them below",
+      "playerAndCharacter": "A player and their character: pick them below",
+      "character": "A character: pick it below",
+      "characters": "Characters: pick them below",
+      "twoCharacters": "Two characters: pick them below",
+      "twoPlayers": "Two players: pick them below"
+    }
   },
   "dialogs": {
     "dayCount": "Which day is it?",

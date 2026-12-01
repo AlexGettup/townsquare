@@ -221,7 +221,17 @@
     "replyCustom": "Otra cosa",
     "replyPlaceholder": "Escribe tu respuesta",
     "replyBack": "Volver",
-    "replySend": "Responder"
+    "replySend": "Responder",
+    "expect": {
+      "number": "Número: elígelo abajo",
+      "answer": "Sí o no: elígelo abajo",
+      "playersAndCharacter": "Dos jugadores y un personaje: elígelos abajo",
+      "playerAndCharacter": "Un jugador y su personaje: elígelos abajo",
+      "character": "Un personaje: elígelo abajo",
+      "characters": "Personajes: elígelos abajo",
+      "twoCharacters": "Dos personajes: elígelos abajo",
+      "twoPlayers": "Dos jugadores: elígelos abajo"
+    }
   },
   "dialogs": {
     "dayCount": "¿Qué día es?",
