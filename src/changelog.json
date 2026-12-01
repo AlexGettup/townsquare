@@ -1,5 +1,23 @@
 [
   {
+    "version": "3.43.0",
+    "date": "2026-12-01",
+    "title": {
+      "en": "Info cards filled in for you, simpler practice players",
+      "es": "Tarjetas de información ya rellenas y jugadores de práctica más sencillos"
+    },
+    "en": [
+      "Info cards come filled in at night with what each character gets by default (for example \"Choose a player\" for the Imp or a number line for the Empath), and with the answer when the Storyteller already marked it with the character's reminders. Everything can still be changed before sending",
+      "Practice game: the made-up players are much simpler, since the practice is for getting used to running a game. They no longer talk at dawn, they nominate and vote nearly at random (the evil more often), and at night they choose at random within their ability's rules. They only speak to use a day ability or when made mad",
+      "Practice game: personalities now only say how often a player nominates and votes (Normal, Quiet, Hothead, Follower)"
+    ],
+    "es": [
+      "Las tarjetas de información vienen rellenas por la noche con lo que recibe cada personaje por defecto (por ejemplo \"Elige un jugador\" para el Diablillo o una línea para el número del Empático), y con la respuesta cuando el Narrador ya la marcó con los recordatorios del personaje. Todo se puede cambiar antes de enviar",
+      "Partida de práctica: los jugadores inventados son mucho más sencillos, porque la práctica sirve para acostumbrarse a narrar una partida. Ya no hablan al amanecer, nominan y votan casi al azar (los malvados más a menudo) y por la noche eligen al azar dentro de lo que permite su habilidad. Solo hablan para usar una habilidad de día o cuando están locos",
+      "Partida de práctica: las personalidades ahora solo indican cuánto nomina y vota cada jugador (Normal, Callado, Impulsivo, Seguidor)"
+    ]
+  },
+  {
     "version": "3.42.0",
     "date": "2026-11-27",
     "title": {

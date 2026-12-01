@@ -82,6 +82,8 @@ Ideas move from here to a `feature/<name>` branch once we decide to build them.
   that night's neighbours; first-night cards kept in long chats
 - **3.42.0** Practice evil make up info for every info character and target dangerous claimed
   roles; good players may suspect they are poisoned
+- **3.43.0** Info cards come filled in with each character's default; simpler, mostly random
+  practice players
 
 ## Planned
 
