@@ -475,7 +475,6 @@
       "title": "Elige los personajes para {count} jugadores:",
       "allowDuplicates": "Permitir personajes duplicados",
       "assignRandomly": "Asignar {count} personajes al azar",
-      "mockAssignment": "Asignación de prueba",
       "passOutRandomly": "Repartir {count} personajes al azar",
       "shuffle": "Barajar personajes",
       "clear": "Borrar selección",

@@ -6,6 +6,7 @@ release of this fork; older versions belong to the original project.
 
 ### Next version
 
+- Storyteller: the roles window has a single button to deal the characters, which sends them to the players; "Mock assignment" (dealing them only in the grimoire) is gone. With the Gardener or Tor, dealing in the grimoire only stays as before
 - Removed `docs/practice-wiki-audit.md`, the list of pending improvements to the practice players' decisions: they stay simple and mostly random (nothing changes in the app)
 
 ### Version 3.43.0
