@@ -33,6 +33,8 @@ const EXILE_YES = 0.5;
 // pauses, in ms: between day abilities at dawn, before a nomination
 const TALK_GAP = [2500, 5000];
 const NOMINATE_GAP = [3000, 6000];
+// the chance that someone mad (Cerenovus, Harpy) breaks madness
+const BREAK_MADNESS = 0.05;
 // the Pixie says they are their Townsfolk: chance per day, until this day
 const PIXIE_CLAIM = 0.5;
 const PIXIE_DAYS = 3;
@@ -273,16 +275,20 @@ export default (store) => {
 
   /**
    * Made mad by the Cerenovus: they say they are that character. By the
-   * Harpy: they say that player is evil.
+   * Harpy: they say that player is evil. Or, rarely, they break madness.
    */
   const madness = (people) => {
     people.forEach(({ seat, mind }) => {
       if (seat.isDead) return;
+      // now and then, someone breaks madness: the storyteller decides
+      const breaks = () => Math.random() < BREAK_MADNESS;
       if (mind.mad && mind.mad.day === day()) {
-        say(seat.id, "claim", { role: roleName(mind.mad.roleId) });
+        const role = roleName(mind.mad.roleId);
+        say(seat.id, breaks() ? "notMad" : "claim", { role });
       }
       if (mind.harpy && mind.harpy.day === day()) {
-        say(seat.id, "harpy", { name: mind.harpy.name });
+        const { name } = mind.harpy;
+        say(seat.id, breaks() ? "harpyBreak" : "harpy", { name });
       }
     });
   };
