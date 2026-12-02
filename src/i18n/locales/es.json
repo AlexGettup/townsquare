@@ -230,7 +230,15 @@
       "character": "Un personaje: elígelo abajo",
       "characters": "Personajes: elígelos abajo",
       "twoCharacters": "Dos personajes: elígelos abajo",
-      "twoPlayers": "Dos jugadores: elígelos abajo"
+      "twoPlayers": "Dos jugadores: elígelos abajo",
+      "player": "Un jugador: elígelo abajo",
+      "threePlayers": "Tres jugadores: elígelos abajo",
+      "alignment": "Bueno o malvado: elígelo abajo"
+    },
+    "defaultText": {
+      "direction": "El malvado más cercano está en sentido: horario / antihorario",
+      "secretPhrase": "Tu frase secreta es: ",
+      "secretWord": "Tu palabra secreta es: "
     }
   },
   "dialogs": {
