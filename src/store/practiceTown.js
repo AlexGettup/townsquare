@@ -14,6 +14,7 @@ import {
   jugglerGuesses,
   klutzChoice,
   madnessIn,
+  harpyMadnessIn,
   moonchildChoice,
   nominationOf,
   pickOne,
@@ -241,11 +242,14 @@ export default (store) => {
   /** Dawn: day abilities, one after the other. */
   const dawn = () => {
     const { people } = town();
-    // made mad last night (the Cerenovus): they say it today
+    // made mad last night (the Cerenovus, the Harpy): they say it today
     people.forEach(({ mind, cards }) => {
-      const mad = madnessIn(cards.slice(mind.dawnCards || 0));
+      const fresh = cards.slice(mind.dawnCards || 0);
       mind.dawnCards = cards.length;
+      const mad = madnessIn(fresh);
       mind.mad = mad ? { day: day(), roleId: mad } : null;
+      const evil = harpyMadnessIn(fresh);
+      mind.harpy = evil ? { day: day(), name: evil } : null;
     });
     const steps = [madness, slayer, gossip, sectsAndViolets, moonchildren];
     let wait = 0;
@@ -257,11 +261,19 @@ export default (store) => {
     });
   };
 
-  /** Made mad by the Cerenovus: they say they are that character. */
+  /**
+   * Made mad by the Cerenovus: they say they are that character. By the
+   * Harpy: they say that player is evil.
+   */
   const madness = (people) => {
     people.forEach(({ seat, mind }) => {
-      if (seat.isDead || !mind.mad || mind.mad.day !== day()) return;
-      say(seat.id, "claim", { role: roleName(mind.mad.roleId) });
+      if (seat.isDead) return;
+      if (mind.mad && mind.mad.day === day()) {
+        say(seat.id, "claim", { role: roleName(mind.mad.roleId) });
+      }
+      if (mind.harpy && mind.harpy.day === day()) {
+        say(seat.id, "harpy", { name: mind.harpy.name });
+      }
     });
   };
 

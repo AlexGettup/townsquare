@@ -593,7 +593,8 @@
       "juggler": "Soy {role}. Mis apuestas: {guesses}",
       "savant": "Soy {role}: ¿cuáles son mis 2 cosas de hoy?",
       "artist": "Soy {role}. Mi pregunta: ¿{name} es el Demonio?",
-      "klutz": "Soy {role}: elijo a {name}. Si es malvado, perdemos."
+      "klutz": "Soy {role}: elijo a {name}. Si es malvado, perdemos.",
+      "harpy": "Estoy seguro de que {name} es malvado."
     }
   },
   "pointing": {
