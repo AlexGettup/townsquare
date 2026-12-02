@@ -34,6 +34,12 @@ const STARPASS = { imp: 0.1 };
 const NAMES_GOOD = ["philosopher", "cerenovus", "pixie", "huntsman"];
 // characters that choose an evil one: the Courtier makes them drunk
 const NAMES_EVIL = ["courtier"];
+// characters that may only choose a character of these types, with the
+// chance of each type
+const CHARACTER_TEAMS = {
+  summoner: { demon: 1 },
+  engineer: { demon: 0.6, minion: 0.4 },
+};
 // the Po, some nights, chooses no-one to choose 3 players the next
 const PO_CHARGE = 0.2;
 // evil characters that choose a player and a character at once
@@ -42,6 +48,37 @@ const PAIRS = ["cerenovus", "pithag"];
 const VIGOR_MINION = 0.1;
 // the Pit-Hag makes a Demon (deaths that night are arbitrary), from night 3
 const PITHAG_DEMON = 0.1;
+// characters who don't know their alignment, whatever their token says
+const UNAWARE_ALIGNMENT = ["ogre"];
+// characters told "you are" a character of another team who keep theirs
+const KEEPS_ALIGNMENT = ["alchemist"];
+// "do you use your ability?" on another character's card: how often yes
+// (the Demon swaps for the Barber; the Al-Hadikhia's targets choose to
+// live; the Harlot's target agrees, the Demon hardly ever)
+const ANSWERS_YES = {
+  barber: 0.95,
+  alhadikhia: 0.7,
+  harlot: (me) => ((me.role || {}).team === "demon" ? 0.1 : 0.5),
+};
+// after the Hatter dies, an evil player keeps their character
+const HATTER_KEEPS = 0.5;
+// on a card with these, "you are" doesn't change their character
+const NOT_YOU_ARE = ["cerenovus", "boffin"];
+// the Wizard's wishes (practice.wishes.*): simple ones to run by hand
+export const WISHES = [
+  "grimoire",
+  "goodDrunk",
+  "becomeDemon",
+  "win",
+  "poisonGood",
+  "falseInfo",
+  "tinker",
+  "announce",
+  "demonSafe",
+  "goodInPlay",
+  "noDemonNomination",
+  "registersEvil",
+];
 // never dealt nor made in this fork
 const NEVER = ["drunk", "marionette"];
 
@@ -50,6 +87,7 @@ export const rulesOf = (ability = "") => {
   const text = ability.toLowerCase();
   return {
     notSelf: /not yourself|not you\b/.test(text),
+    notTravellers: /or travellers\)/.test(text),
     deadOnly: /choose (a|1|2) dead player/.test(text),
     aliveOnly: /choose (a|an|1|2|3) (alive|living) player/.test(text),
     differentEachNight: /different to last night/.test(text),
@@ -67,6 +105,11 @@ export const rulesOf = (ability = "") => {
 export const knowledgeOf = (player, cards, roleById) => {
   let role = player.role && player.role.id ? player.role : null;
   let alignment = role ? alignmentOf(role.team, player.alignmentIndex) : null;
+  const tokenId = role && role.id;
+  // the Ogre doesn't learn their alignment from their token
+  if (role && UNAWARE_ALIGNMENT.includes(role.id)) {
+    alignment = alignmentOf(role.team, 0);
+  }
   const demons = new Set();
   const minions = new Set();
   const notInPlay = new Set();
@@ -75,16 +118,20 @@ export const knowledgeOf = (player, cards, roleById) => {
   let skipped = false;
   cards.forEach(({ card, choice }) => {
     if (!card) return;
-    // made mad by the Cerenovus: the character shown isn't theirs
+    // made mad by the Cerenovus, or the Boffin's borrowed ability: the
+    // character shown isn't theirs
     const madness = partsOf(card).some(({ roles }) =>
-      roles.includes("cerenovus"),
+      roles.some((id) => NOT_YOU_ARE.includes(id)),
     );
     partsOf(card).forEach((part) => {
       if (part.phrase === "youAre" && !madness) {
         const told = part.roles.length && roleById(part.roles[0]);
         if (told && told.id) {
           role = told;
-          alignment = alignmentOf(told.team, 0);
+          // the Alchemist has a Minion's ability, and stays good
+          if (!KEEPS_ALIGNMENT.includes(tokenId)) {
+            alignment = alignmentOf(told.team, 0);
+          }
         }
         if (part.alignment) alignment = part.alignment;
       }
@@ -185,7 +232,10 @@ export const chooseSeats = (
     if (still) return { seats: [...last] };
   }
 
-  let candidates = players.filter(({ name, isDead }) => {
+  let candidates = players.filter(({ name, isDead, role: seatRole }) => {
+    // travellers are public: anyone can tell them apart
+    const traveller = seatRole && seatRole.team === "traveller";
+    if (rules.notTravellers && traveller) return false;
     if (rules.notSelf && name === me.name) return false;
     if (rules.deadOnly && !isDead) return false;
     if (rules.aliveOnly && isDead) return false;
@@ -236,7 +286,7 @@ export const chooseSeats = (
 
 /**
  * The character they name with "choose a character": a role ID, or null.
- * scriptRoles: the script's characters, without travellers and Fabled.
+ * scriptRoles: the script's characters, without travellers, Fabled and Loric.
  */
 export const chooseCharacter = (
   me,
@@ -250,6 +300,17 @@ export const chooseCharacter = (
   const good = notMine.filter(({ team }) => team === "townsfolk");
   if (PAIRS.includes(role.id) && me.alignment === "evil") {
     return pairRole(me, { scriptRoles, random });
+  }
+  if (CHARACTER_TEAMS[role.id]) {
+    // only the types on the script, then one of them by its chance
+    const chances = Object.entries(CHARACTER_TEAMS[role.id]).filter(([team]) =>
+      notMine.some((other) => other.team === team),
+    );
+    let roll = random() * chances.reduce((sum, [, chance]) => sum + chance, 0);
+    const found = chances.find(([, chance]) => (roll -= chance) < 0);
+    const team = found ? found[0] : chances.length && chances[0][0];
+    const allowed = notMine.filter((other) => other.team === team);
+    if (allowed.length) return pickOne(allowed, random).id;
   }
   // the Courtier: most likely the Demon, else a Minion
   if (NAMES_EVIL.includes(role.id) && me.alignment !== "evil") {
@@ -398,11 +459,79 @@ export const poChoice = (me, context) => {
 };
 
 /**
+ * The Demon swaps 2 players' characters for the Barber: any 2 players,
+ * alive or dead, themselves included, but no other Demon they know of.
+ * Returns { seats: [two names] } or null.
+ */
+export const barberSwap = (me, { players = [], random = Math.random }) => {
+  const names = players.map(nameOf).filter((name) => !me.demons.includes(name));
+  const first = pickOne(names, random);
+  const second = pickOne(
+    names.filter((name) => name !== first),
+    random,
+  );
+  return first && second ? { seats: [first, second] } : null;
+};
+
+/**
+ * The Hatter died: a Minion or the Demon picks a character of their own
+ * type, half the time their own. Returns a role ID or null.
+ */
+export const hatterChoice = (
+  me,
+  { scriptRoles = [], random = Math.random },
+) => {
+  const role = me.role || {};
+  if (random() < HATTER_KEEPS) return role.id || null;
+  const others = scriptRoles.filter(
+    ({ id, team }) =>
+      team === role.team && id !== role.id && !NEVER.includes(id),
+  );
+  const picked = pickOne(others, random);
+  return picked ? picked.id : role.id || null;
+};
+
+/**
+ * The Kazali, on the first night: which players are which Minions, as many
+ * as the player count asks for (travellers aside). Returns { seats: [name],
+ * role, pairs: [{ name, role }] } (the first pair on the card, the rest in
+ * the chat) or null.
+ */
+export const kazaliMinions = (
+  me,
+  { players = [], scriptRoles = [], random = Math.random },
+) => {
+  const seated = players.filter(
+    ({ role }) => !role || role.team !== "traveller",
+  );
+  const count = seated.length >= 13 ? 3 : seated.length >= 10 ? 2 : 1;
+  let names = seated.map(nameOf).filter((name) => name !== me.name);
+  let minions = scriptRoles.filter(
+    ({ team, id }) => team === "minion" && !NEVER.includes(id),
+  );
+  const pairs = [];
+  while (pairs.length < count && names.length && minions.length) {
+    const name = pickOne(names, random);
+    const minion = pickOne(minions, random);
+    pairs.push({ name, role: minion.id });
+    names = names.filter((other) => other !== name);
+    minions = minions.filter(({ id }) => id !== minion.id);
+  }
+  if (!pairs.length) return null;
+  return {
+    seats: [pairs[0].name],
+    role: pairs[0].role,
+    pairs: pairs.slice(1),
+  };
+};
+
+/**
  * What a made-up player answers to a card, or null when it asks nothing:
  * { seats: [names] } (with the Gambler's `guess`, a role ID, the Po's
  * `more`, two more names, or the Cerenovus' and Pit-Hag's `role`),
  * { nobody: true } (the Po chooses no-one), { roleId } (with the
- * Cerenovus' and Pit-Hag's `target`, a name) or { answer: "yes" | "no" }.
+ * Cerenovus' and Pit-Hag's `target`, a name) or { answer: "yes" | "no" }
+ * (with the Wizard's `wish`, a key of practice.wishes).
  */
 export const decide = (me, card, context) => {
   if (!card) return null;
@@ -417,13 +546,29 @@ export const decide = (me, card, context) => {
     const po = poChoice(me, context);
     if (po) return po;
   }
+  if (seats === 1 && role.id === "kazali" && (context.nightCount || 1) <= 1) {
+    const made = kazaliMinions(me, context);
+    if (made) return made;
+  }
   const pairs = PAIRS.includes(role.id) && me.alignment === "evil";
   if (seats === 1 && pairs) {
     const pair = pairOf(me, context);
     if (pair) return pair;
   }
+  // another character's card (the Barber's swap): their rules, not ours
+  const shown = partsOf(card)
+    .filter(({ phrase }) => phrase !== "notInPlay")
+    .flatMap(({ roles }) => roles);
+  if (seats === 2 && shown.includes("barber")) {
+    const swap = barberSwap(me, context);
+    if (swap) return swap;
+  }
   if (seats) return chooseSeats(me, context.players, seats, context);
   const phrases = [card.phrase, ...partsOf(card).map(({ phrase }) => phrase)];
+  if (phrases.includes("chooseCharacter") && shown.includes("hatter")) {
+    const roleId = hatterChoice(me, context);
+    if (roleId) return { roleId };
+  }
   if (phrases.includes("chooseCharacter") && pairs) {
     // the character on the card, the player in the chat
     const pair = pairOf(me, context);
@@ -432,6 +577,20 @@ export const decide = (me, card, context) => {
   if (phrases.includes("chooseCharacter")) {
     const roleId = chooseCharacter(me, context.scriptRoles, context);
     return roleId ? { roleId } : null;
+  }
+  // another character's question: the Barber's swap, the Al-Hadikhia's
+  // "do you choose to live?", the Harlot's "do you agree?"
+  const asked = Object.keys(ANSWERS_YES).find((id) => shown.includes(id));
+  if (phrases.includes("useAbility") && asked) {
+    const random = context.random || Math.random;
+    const yes = ANSWERS_YES[asked];
+    const odds = typeof yes === "function" ? yes(me) : yes;
+    return { answer: random() < odds ? "yes" : "no" };
+  }
+  // the Wizard: one wish per game, said with the yes
+  if (phrases.includes("useAbility") && role.id === "wizard") {
+    if (context.wished || !useAbility(me, context)) return { answer: "no" };
+    return { answer: "yes", wish: pickOne(WISHES, context.random) };
   }
   if (phrases.includes("useAbility")) {
     return { answer: useAbility(me, context) ? "yes" : "no" };

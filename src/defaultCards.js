@@ -17,10 +17,17 @@ import { emptyPart } from "./cards";
 
 const ONE = "choosePlayer";
 const TWO = "chooseTwoPlayers";
+const THREE = "chooseThreePlayers";
 const CHARACTER = "chooseCharacter";
 const ABILITY = "useAbility";
 const NUMBER = { expect: "number" };
 const YES_NO = { expect: "answer" };
+// a thumb signal: good or evil (blank for "neither")
+const ALIGNMENT = { expect: "alignment" };
+// players to point at, filled in from the character's KNOW reminders
+const KNOW = (expect) => ({ expect, marked: ["Know"] });
+// "You are" and the character they become
+const YOU_ARE = { phrase: "youAre", expect: "character" };
 // one of these players is the …: two players and a character, from the
 // reminders the storyteller placed (the one marked `good` and the WRONG one)
 const ONE_OF = (good) => ({
@@ -34,6 +41,8 @@ const THIS_PLAYER = (reminder) => ({
   marked: reminder && [reminder],
   shows: reminder,
 });
+
+const ONE_LINE = { phrase: ONE };
 
 const EVERY = (lines) => ({ first: lines, other: lines });
 const OTHERS = (lines) => ({ other: lines });
@@ -113,10 +122,71 @@ export const DEFAULT_CARDS = {
   vigormortis: OTHERS([ONE]),
   nodashii: OTHERS([ONE]),
   vortox: OTHERS([ONE]),
+
+  // Travellers of the base editions
+  bureaucrat: EVERY([ONE]),
+  thief: EVERY([ONE]),
+  apprentice: { first: [YOU_ARE] },
+  harlot: { ...OTHERS([ONE]), then: [THIS_PLAYER()] },
+  bonecollector: OTHERS([ABILITY, ONE]),
+
+  // Minions and Demons of the base editions
+  // becomes the Demon: "You are" with the Demon in play
+  scarletwoman: OTHERS([{ ...YOU_ARE, demon: true }]),
+
+  // Experimental characters: Townsfolk
+  alchemist: { first: [YOU_ARE] },
+  pixie: { first: [{ expect: "character", shows: "Mad" }] },
+  king: OTHERS([{ expect: "character" }]),
+  preacher: EVERY([ONE]),
+  huntsman: EVERY([ABILITY, ONE]),
+  nightwatchman: EVERY([ABILITY, ONE]),
+  engineer: EVERY([ABILITY, CHARACTER]),
+  steward: { first: [KNOW("player")] },
+  knight: { first: [KNOW("twoPlayers")] },
+  noble: { first: [KNOW("threePlayers")] },
+  bountyhunter: EVERY([KNOW("player")]),
+  balloonist: EVERY([KNOW("player")]),
+  highpriestess: EVERY([{ expect: "player" }]),
+  villageidiot: { ...EVERY([ONE]), then: [ALIGNMENT] },
+  general: EVERY([ALIGNMENT]),
+  cultleader: EVERY([{ phrase: "youAre", expect: "alignment" }]),
+  acrobat: OTHERS([ONE]),
+  lycanthrope: OTHERS([ONE]),
+  choirboy: OTHERS([{ phrase: "thisIsTheDemon", suggest: true }]),
+
+  // Experimental characters: Outsiders
+  ogre: { first: [ONE] },
+
+  // Experimental characters: Minions
+  widow: { first: [ONE] },
+  organgrinder: EVERY([ABILITY]),
+  wizard: EVERY([ABILITY]),
+  fearmonger: EVERY([ONE]),
+  harpy: EVERY([TWO]),
+  // bluffs on the first night; on night 3, a player and then a Demon
+  summoner: {
+    first: [{ phrase: "notInPlay", suggest: true }],
+    other: [{ ...ONE_LINE, when: "Night 3" }],
+    then: [CHARACTER],
+  },
+
+  // Experimental characters: Demons
+  lordoftyphon: OTHERS([ONE]),
+  // the first night: a player, and the Minion they become in the chat
+  kazali: EVERY([ONE]),
+  alhadikhia: OTHERS([THREE]),
+  lleech: EVERY([ONE]),
+  ojo: OTHERS([CHARACTER]),
+
+  // no token for it: the card's text, for the storyteller to finish
+  shugenja: { first: [{ text: "direction" }] },
+  yaggababble: { first: [{ text: "secretPhrase" }] },
+  mezepheles: { first: [{ text: "secretWord" }] },
 };
 
 /**
- * The default card for a character tonight: { lines }, or null when it has none. `answered`: they already answered
+ * The default card for a character tonight: { lines, text }, or null when it has none. `answered`: they already answered
  * tonight's choice, so it's the card that follows. `game` gives what some
  * lines start with: { players, recipients, roleOf(id) }.
  */
@@ -127,15 +197,20 @@ export function defaultCard(roleId, { first, answered, game }) {
   const lines =
     (answered && cards.then) || (first ? cards.first : cards.other) || null;
   if (!lines) return null;
+  // the text the card starts with (a key of cards.defaultText)
+  const text = lines.map((line) => line.text).find(Boolean) || null;
   const parts = lines
+    .filter((line) => !line.text)
     .map((line) => toPart(line, game))
     .filter((part) => part !== null);
-  if (!parts.length) return null;
-  return { lines: parts };
+  if (!parts.length && !text) return null;
+  return { lines: parts.length ? parts : [emptyPart()], text };
 }
 
 function toPart(line, { players, roleOf, roleId }) {
   const spec = typeof line === "string" ? { phrase: line } : line;
+  // only once the storyteller marked it (the Summoner's third night)
+  if (spec.when && !hasReminder(players, roleId, spec.when)) return null;
   const part = emptyPart(spec.phrase || null);
   if (spec.expect) part.expect = spec.expect;
   if (spec.suggest) part.suggest = true;
@@ -147,6 +222,17 @@ function toPart(line, { players, roleOf, roleId }) {
     if (!lunatics.length) return null;
     part.roles = ["lunatic"];
     part.players = lunatics.map(({ name }) => name);
+  }
+  // the Scarlet Woman becomes the Demon that was in play
+  if (spec.demon) {
+    part.roles = [
+      ...new Set(
+        players
+          .filter(({ role }) => role && role.team === "demon")
+          .map(({ role }) => role.id)
+          .filter((id) => roleOf(id)),
+      ),
+    ];
   }
   // the Godfather sees the Outsiders in play
   if (spec.outsiders) {
@@ -198,3 +284,10 @@ function toPart(line, { players, roleOf, roleId }) {
   }
   return part;
 }
+
+const hasReminder = (players, roleId, name) =>
+  players.some(({ reminders }) =>
+    (reminders || []).some(
+      (reminder) => reminder.role === roleId && reminder.name === name,
+    ),
+  );

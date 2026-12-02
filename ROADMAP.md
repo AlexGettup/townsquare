@@ -142,6 +142,8 @@ None chosen yet: the owner picks the next one.
   browser could pose as another player or the storyteller. We trust the players.
 - **Clever practice players**: no suspicion, bluffs or made-up info. Simulating real decisions
   was too hard; the made-up players nominate, vote and choose mostly at random (2026-12-01).
+  Faking a public ability they don't have (claiming the Goblin, shooting as the Slayer) was
+  considered and dropped too (2026-12-02).
 - "Thinks they are…" for the Lunatic, Drunk and Marionette; whispers only between neighbours;
   the end-of-game reveal from a reminder; panels you can drag around.
 - A forced speaking queue and forced quiet nominations; marks on the night order sheet; the

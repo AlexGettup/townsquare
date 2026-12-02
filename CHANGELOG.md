@@ -7,6 +7,7 @@ release of this fork; older versions belong to the original project.
 ### Next version
 
 - `ROADMAP.md`: "Voice and text chat together" and "Verify identities" moved to "Not planned", in line with the decisions in force; "Next steps" no longer mentions an old release (nothing changes in the app)
+- Info cards come filled in at night for 39 more characters: the base editions' Travellers (Bureaucrat, Thief, Apprentice, Harlot, Bone Collector), the Scarlet Woman ("You are" with the Demon in play) and the experimental characters that wake themselves. Choices (Preacher, Lleech, Fearmonger, Harpy, Ojo…), "Use your ability?" plus a choice (Huntsman, Nightwatchman, Bone Collector, Engineer), players to point at, filled in from the KNOW reminders (Steward, Knight, Noble, Bounty Hunter, Balloonist), a good or evil line for thumb signals (Village Idiot, General, Cult Leader), and text to finish for what has no token (the Shugenja's direction, the Yaggababble's and Mezepheles' secret word). Characters that don't wake, announcements, the Spy and cards to other players stay by hand
 
 ### Version 3.44.0
 
