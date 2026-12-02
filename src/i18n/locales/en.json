@@ -601,7 +601,8 @@
       "harpyBreak": "Actually, I don't think {name} is evil.",
       "fisherman": "I'm the {role}: what advice do you have for me?",
       "amnesiac": "I'm the {role}: is my ability about {topic}?",
-      "puzzlemaster": "I'm the {role}: I think {name} is the drunk one."
+      "puzzlemaster": "I'm the {role}: I think {name} is the drunk one.",
+      "wish": "Yes. My wish: {wish}."
     },
     "topics": {
       "dead": "the dead",
@@ -613,6 +614,20 @@
       "nominations": "the nominations",
       "night": "the night",
       "alignment": "someone's alignment"
+    },
+    "wishes": {
+      "grimoire": "to see the Grimoire",
+      "goodDrunk": "that all good players are drunk",
+      "becomeDemon": "to become the Demon",
+      "win": "to win the game",
+      "poisonGood": "that a good player is poisoned for the rest of the game",
+      "falseInfo": "that all Townsfolk get false information",
+      "tinker": "that everyone has the Tinker's ability",
+      "announce": "that you announce the Wizard's wish was granted",
+      "demonSafe": "that the Demon can't die tonight",
+      "goodInPlay": "to learn which good characters are in play",
+      "noDemonNomination": "that nobody can nominate the Demon tomorrow",
+      "registersEvil": "that a good player registers as evil"
     }
   },
   "pointing": {

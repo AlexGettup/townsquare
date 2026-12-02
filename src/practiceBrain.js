@@ -64,6 +64,21 @@ const ANSWERS_YES = {
 const HATTER_KEEPS = 0.5;
 // on a card with these, "you are" doesn't change their character
 const NOT_YOU_ARE = ["cerenovus", "boffin"];
+// the Wizard's wishes (practice.wishes.*): simple ones to run by hand
+export const WISHES = [
+  "grimoire",
+  "goodDrunk",
+  "becomeDemon",
+  "win",
+  "poisonGood",
+  "falseInfo",
+  "tinker",
+  "announce",
+  "demonSafe",
+  "goodInPlay",
+  "noDemonNomination",
+  "registersEvil",
+];
 // never dealt nor made in this fork
 const NEVER = ["drunk", "marionette"];
 
@@ -515,7 +530,8 @@ export const kazaliMinions = (
  * { seats: [names] } (with the Gambler's `guess`, a role ID, the Po's
  * `more`, two more names, or the Cerenovus' and Pit-Hag's `role`),
  * { nobody: true } (the Po chooses no-one), { roleId } (with the
- * Cerenovus' and Pit-Hag's `target`, a name) or { answer: "yes" | "no" }.
+ * Cerenovus' and Pit-Hag's `target`, a name) or { answer: "yes" | "no" }
+ * (with the Wizard's `wish`, a key of practice.wishes).
  */
 export const decide = (me, card, context) => {
   if (!card) return null;
@@ -570,6 +586,11 @@ export const decide = (me, card, context) => {
     const yes = ANSWERS_YES[asked];
     const odds = typeof yes === "function" ? yes(me) : yes;
     return { answer: random() < odds ? "yes" : "no" };
+  }
+  // the Wizard: one wish per game, said with the yes
+  if (phrases.includes("useAbility") && role.id === "wizard") {
+    if (context.wished || !useAbility(me, context)) return { answer: "no" };
+    return { answer: "yes", wish: pickOne(WISHES, context.random) };
   }
   if (phrases.includes("useAbility")) {
     return { answer: useAbility(me, context) ? "yes" : "no" };

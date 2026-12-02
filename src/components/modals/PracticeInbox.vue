@@ -245,10 +245,18 @@ export default {
       const town = this.$store.$practiceTown;
       const view = town ? town.viewOf(playerId, message.id) : null;
       const me = view ? view.me : knowledgeOf(seat, cards, roleById);
+      const wishStart = this.$t("practice.say.wish").split("{wish}")[0];
       const answer = decide(me, message.card, {
         players: seats,
         scriptRoles: this.scriptRoles,
         nightCount: this.$store.state.grimoire.nightCount || 1,
+        // the Wizard already made their wish (once per game)
+        wished: this.$store.state.chat.messages.some(
+          (other) =>
+            other.channel === message.channel &&
+            other.from === playerId &&
+            (other.text || "").startsWith(wishStart),
+        ),
       });
       if (!answer) return null;
       // the Po chooses no-one tonight
@@ -307,6 +315,13 @@ export default {
       if (answer.roleId) {
         return {
           text: this.$store.getters.localizeRole(roleById(answer.roleId)).name,
+        };
+      }
+      if (answer.wish) {
+        return {
+          text: this.$t("practice.say.wish", {
+            wish: this.$t(`practice.wishes.${answer.wish}`),
+          }),
         };
       }
       return { text: this.$t(`cards.${answer.answer}`) };

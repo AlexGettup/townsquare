@@ -601,7 +601,8 @@
       "harpyBreak": "En realidad no creo que {name} sea malvado.",
       "fisherman": "Soy {role}: ¿qué consejo me das?",
       "amnesiac": "Soy {role}: ¿mi habilidad tiene que ver con {topic}?",
-      "puzzlemaster": "Soy {role}: creo que el borracho es {name}."
+      "puzzlemaster": "Soy {role}: creo que el borracho es {name}.",
+      "wish": "Sí. Mi deseo: {wish}."
     },
     "topics": {
       "dead": "los muertos",
@@ -613,6 +614,20 @@
       "nominations": "las nominaciones",
       "night": "la noche",
       "alignment": "el bando de alguien"
+    },
+    "wishes": {
+      "grimoire": "ver el grimorio",
+      "goodDrunk": "que todos los jugadores buenos estén borrachos",
+      "becomeDemon": "convertirme en el Demonio",
+      "win": "ganar la partida",
+      "poisonGood": "que un jugador bueno esté envenenado para siempre",
+      "falseInfo": "que todos los Aldeanos reciban información falsa",
+      "tinker": "que todos tengan la habilidad del Calderero",
+      "announce": "que anuncies que el deseo del Hechicero se ha concedido",
+      "demonSafe": "que el Demonio no pueda morir esta noche",
+      "goodInPlay": "saber qué personajes buenos están en juego",
+      "noDemonNomination": "que mañana nadie pueda nominar al Demonio",
+      "registersEvil": "que un jugador bueno se registre como malvado"
     }
   },
   "pointing": {
