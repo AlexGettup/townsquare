@@ -251,6 +251,7 @@ const chatMessage = (row) => ({
 const SEATS_TO_CHOOSE = {
   choosePlayer: 1,
   chooseTwoPlayers: 2,
+  chooseThreePlayers: 3,
   // the pointing vote (Boomdandy)
   pointAtPlayer: 1,
 };
@@ -1107,7 +1108,7 @@ export class VoiceRoom {
         const row = this.ownCard(message.id, peerId);
         if (!row || row.choice) break;
         const seats = SEATS_TO_CHOOSE[JSON.parse(row.card).phrase];
-        const choice = listOf(message.players, 2, 60);
+        const choice = listOf(message.players, 3, 60);
         if (!seats || choice.length !== seats) break;
         this.sql.exec(
           `UPDATE chat SET choice = ? WHERE id = ?`,

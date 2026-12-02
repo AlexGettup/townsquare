@@ -1,5 +1,5 @@
 import i18n from "../i18n";
-import { alignmentOf } from "../cards";
+import { alignmentOf, partsOf } from "../cards";
 import { knowledgeOf } from "../practiceBrain";
 import {
   NOMINATE_AT,
@@ -14,6 +14,7 @@ import {
   jugglerGuesses,
   klutzChoice,
   madnessIn,
+  harpyMadnessIn,
   moonchildChoice,
   nominationOf,
   pickOne,
@@ -32,6 +33,28 @@ const EXILE_YES = 0.5;
 // pauses, in ms: between day abilities at dawn, before a nomination
 const TALK_GAP = [2500, 5000];
 const NOMINATE_GAP = [3000, 6000];
+// the Fisherman visits the storyteller: chance per day, from day 2
+const FISHERMAN_VISIT = 0.3;
+// the Puzzlemaster guesses who is drunk: chance per day, from day 2
+const PUZZLEMASTER_GUESS = 0.2;
+// the Amnesiac guesses their ability: chance per day, and what about
+const AMNESIAC_GUESS = 0.6;
+const AMNESIAC_TOPICS = [
+  "dead",
+  "votes",
+  "neighbours",
+  "demon",
+  "minions",
+  "outsiders",
+  "nominations",
+  "night",
+  "alignment",
+];
+// the chance that someone mad (Cerenovus, Harpy) breaks madness
+const BREAK_MADNESS = 0.05;
+// the Pixie says they are their Townsfolk: chance per day, until this day
+const PIXIE_CLAIM = 0.5;
+const PIXIE_DAYS = 3;
 
 const between = ([min, max]) => min + Math.random() * (max - min);
 
@@ -120,7 +143,7 @@ export default (store) => {
   };
   const scriptRoles = () =>
     [...store.state.roles.values()].filter(
-      ({ team }) => team !== "traveller" && team !== "fabled",
+      ({ team }) => !["traveller", "fabled", "loric"].includes(team),
     );
   const day = () => store.state.grimoire.nightCount || 1;
   // the Vortox on the script, and nobody about to die yet: no execution
@@ -241,13 +264,24 @@ export default (store) => {
   /** Dawn: day abilities, one after the other. */
   const dawn = () => {
     const { people } = town();
-    // made mad last night (the Cerenovus): they say it today
+    // made mad last night (the Cerenovus, the Harpy): they say it today
     people.forEach(({ mind, cards }) => {
-      const mad = madnessIn(cards.slice(mind.dawnCards || 0));
+      const fresh = cards.slice(mind.dawnCards || 0);
       mind.dawnCards = cards.length;
+      const mad = madnessIn(fresh);
       mind.mad = mad ? { day: day(), roleId: mad } : null;
+      const evil = harpyMadnessIn(fresh);
+      mind.harpy = evil ? { day: day(), name: evil } : null;
     });
-    const steps = [madness, slayer, gossip, sectsAndViolets, moonchildren];
+    const steps = [
+      madness,
+      pixie,
+      slayer,
+      gossip,
+      sectsAndViolets,
+      visits,
+      moonchildren,
+    ];
     let wait = 0;
     steps.forEach((step) => {
       wait += between(TALK_GAP);
@@ -257,11 +291,45 @@ export default (store) => {
     });
   };
 
-  /** Made mad by the Cerenovus: they say they are that character. */
+  /**
+   * Made mad by the Cerenovus: they say they are that character. By the
+   * Harpy: they say that player is evil. Or, rarely, they break madness.
+   */
   const madness = (people) => {
     people.forEach(({ seat, mind }) => {
-      if (seat.isDead || !mind.mad || mind.mad.day !== day()) return;
-      say(seat.id, "claim", { role: roleName(mind.mad.roleId) });
+      if (seat.isDead) return;
+      // now and then, someone breaks madness: the storyteller decides
+      const breaks = () => Math.random() < BREAK_MADNESS;
+      if (mind.mad && mind.mad.day === day()) {
+        const role = roleName(mind.mad.roleId);
+        say(seat.id, breaks() ? "notMad" : "claim", { role });
+      }
+      if (mind.harpy && mind.harpy.day === day()) {
+        const { name } = mind.harpy;
+        say(seat.id, breaks() ? "harpyBreak" : "harpy", { name });
+      }
+    });
+  };
+
+  /**
+   * The Pixie says they are the Townsfolk they learnt (mad about it): on
+   * days 1 to 3, by chance, once per game.
+   */
+  const pixie = (people) => {
+    people.forEach(({ seat, me, mind, cards }) => {
+      if (seat.isDead || me.role.id !== "pixie" || mind.pixie) return;
+      if (day() > PIXIE_DAYS || Math.random() >= PIXIE_CLAIM) return;
+      const learnt = cards
+        .flatMap(({ card }) => (card ? partsOf(card) : []))
+        .filter(({ phrase }) => phrase !== "notInPlay")
+        .flatMap(({ roles }) => roles)
+        .map(roleById)
+        .find(
+          (role) => role && role.team === "townsfolk" && role.id !== "pixie",
+        );
+      if (!learnt) return;
+      mind.pixie = true;
+      say(seat.id, "claim", { role: roleName(learnt.id) });
     });
   };
 
@@ -328,6 +396,40 @@ export default (store) => {
   };
 
   /**
+   * Private visits: the Fisherman asks for advice and the Puzzlemaster
+   * guesses who is drunk (once each, from day 2), the Amnesiac guesses what
+   * their ability is about (by chance, each day).
+   */
+  const visits = (people) => {
+    people.forEach(({ seat, me, mind }) => {
+      if (seat.isDead) return;
+      const role = roleName(me.role.id);
+      if (me.role.id === "fisherman" && !mind.fished && day() >= 2) {
+        if (Math.random() < FISHERMAN_VISIT) {
+          mind.fished = true;
+          write(seat.id, "fisherman", { role });
+        }
+      }
+      if (me.role.id === "puzzlemaster" && !mind.puzzled && day() >= 2) {
+        const others = people
+          .map(({ seat: other }) => other.name)
+          .filter((name) => name !== seat.name);
+        if (others.length && Math.random() < PUZZLEMASTER_GUESS) {
+          mind.puzzled = true;
+          write(seat.id, "puzzlemaster", { role, name: pickOne(others) });
+        }
+      }
+      if (me.role.id === "amnesiac" && mind.amnesiac !== day()) {
+        mind.amnesiac = day();
+        if (Math.random() < AMNESIAC_GUESS) {
+          const topic = i18n.t(`practice.topics.${pickOne(AMNESIAC_TOPICS)}`);
+          write(seat.id, "amnesiac", { role, topic });
+        }
+      }
+    });
+  };
+
+  /**
    * Dead Moonchildren and Klutzes who haven't chosen yet choose someone, in
    * public.
    */
@@ -378,9 +480,33 @@ export default (store) => {
       const from = seats.findIndex(({ id }) => id === playerId);
       const to = seats.findIndex(({ name }) => name === target);
       if (from < 0 || to < 0 || seats[to].wasNominated) return;
-      if (seats[from].hasNominated) return;
+      const mind = minds[playerId] || (minds[playerId] = {});
+      if (seats[from].hasNominated && !bansheeMayNominate(seats[from], mind)) {
+        return;
+      }
+      mind.hasNominatedOnce = true;
+      const today = mind.nominations && mind.nominations.day === day();
+      mind.nominations = {
+        day: day(),
+        count: (today ? mind.nominations.count : 0) + 1,
+      };
       store.dispatch("session/nominate", [from, to]);
     }, 1500);
+  };
+
+  /**
+   * The Banshee with her ability (the "Has Ability" reminder): she may
+   * nominate twice per day, alive or dead.
+   */
+  const bansheeMayNominate = (player, mind) => {
+    const hasAbility = (player.reminders || []).some(
+      ({ role, name }) => role === "banshee" && name === "Has Ability",
+    );
+    if (!player.role || player.role.id !== "banshee" || !hasAbility) {
+      return false;
+    }
+    const { nominations } = mind;
+    return !nominations || nominations.day !== day() || nominations.count < 2;
   };
 
   /** A Saint about to be executed nominates someone else. */
@@ -407,6 +533,11 @@ export default (store) => {
     if (!isAuto() || grimoire.isNight || session.nomination) return;
     if (dayOver === day()) return;
     const { seats, people } = town();
+    // a Bishop alive: only the storyteller nominates
+    const bishop = seats.some(
+      ({ role, isDead }) => !isDead && role && role.id === "bishop",
+    );
+    if (bishop) return;
     const nominees = players.players
       .filter((player) => !player.wasNominated && !player.isDead)
       .map(({ name }) => name);
@@ -419,8 +550,11 @@ export default (store) => {
         !tested.includes(name) &&
         nominees.includes(name),
     );
-    const canNominate = ({ seat }) => {
+    const canNominate = ({ seat, me, mind }) => {
       const player = players.players.find(({ id }) => id === seat.id);
+      // the Golem nominates once per game
+      if (me.role.id === "golem" && mind.hasNominatedOnce) return false;
+      if (player && bansheeMayNominate(player, mind)) return true;
       return player && !player.isDead && !player.hasNominated;
     };
     // the last day: everyone nominates, nobody holds back
@@ -509,6 +643,15 @@ export default (store) => {
           traits: person.traits,
         });
       }
+      // the Zealot votes for every nomination with 5 or more alive
+      // (travellers count)
+      const zealot =
+        !isExile &&
+        person &&
+        !player.isDead &&
+        person.me.role.id === "zealot" &&
+        alive.length >= 5;
+      if (zealot) yes = true;
       // the Butler only votes if their master does
       const master = !isExile && person ? butlerMaster(person.me) : null;
       if (yes && master !== null) {

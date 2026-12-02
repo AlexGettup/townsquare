@@ -307,3 +307,19 @@ export const madnessIn = (cards) => {
   });
   return mad;
 };
+
+/**
+ * Made mad by the Harpy: the player they must be mad is evil (a name), from
+ * the cards that show the Harpy and a player, or null. The last one wins.
+ */
+export const harpyMadnessIn = (cards) => {
+  let target = null;
+  cards.forEach(({ card }) => {
+    if (!card) return;
+    const parts = partsOf(card).filter(({ phrase }) => phrase !== "notInPlay");
+    if (!parts.some(({ roles }) => roles.includes("harpy"))) return;
+    const players = parts.flatMap(({ players }) => players);
+    if (players.length) target = players[0];
+  });
+  return target;
+};
