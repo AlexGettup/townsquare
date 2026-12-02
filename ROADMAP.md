@@ -86,6 +86,8 @@ Ideas move from here to a `feature/<name>` branch once we decide to build them.
   practice players
 - **3.44.0** Practice last day: every made-up player nominates and the dead spend their vote;
   single button to deal the characters
+- **3.45.0** Info cards for 39 more characters and "Choose 3 players" cards; practice characters
+  follow more of their rules
 
 ## Planned
 

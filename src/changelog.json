@@ -1,5 +1,23 @@
 [
   {
+    "version": "3.45.0",
+    "date": "2026-12-02",
+    "title": {
+      "en": "Info cards for more characters, practice players follow their rules",
+      "es": "Tarjetas de información para más personajes y jugadores de práctica que siguen sus reglas"
+    },
+    "en": [
+      "Info cards come filled in at night for 39 more characters: the Travellers of the base editions, the Scarlet Woman and the experimental characters that wake. Everything can still be changed before sending",
+      "Info cards: a new \"Choose 3 players\" choice, next to 1 and 2 players",
+      "Practice game: the made-up players follow more of their characters' rules (Zealot, Banshee, Bishop, Harpy, Pixie, Barber, Kazali, Al-Hadikhia, Harlot, Fisherman, Amnesiac, Puzzlemaster, Wizard…), and a few characters that chose wrongly now choose as their ability says (Summoner, Engineer, Dreamer, Hatter, Golem…)"
+    ],
+    "es": [
+      "Las tarjetas de información vienen rellenas por la noche para 39 personajes más: los Viajeros de las ediciones base, la Mujer Escarlata y los personajes experimentales que se despiertan. Todo se puede cambiar antes de enviar",
+      "Tarjetas de información: nueva opción \"Elige 3 jugadores\", junto a 1 y 2 jugadores",
+      "Partida de práctica: los jugadores inventados siguen más reglas de sus personajes (Intransigente, Banshee, Obispo, Harpía, Duende, Barbero, Kazali, Al-Hadikhia, Meretriz, Pescador, Amnésico, Maestro del Enigma, Hechicero…), y algunos personajes que elegían mal ahora eligen como dice su habilidad (Invocador, Ingeniero, Soñador, Sombrerero, Gólem…)"
+    ]
+  },
+  {
     "version": "3.44.0",
     "date": "2026-12-02",
     "title": {
