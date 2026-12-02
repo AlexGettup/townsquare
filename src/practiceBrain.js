@@ -471,6 +471,40 @@ export const hatterChoice = (
 };
 
 /**
+ * The Kazali, on the first night: which players are which Minions, as many
+ * as the player count asks for (travellers aside). Returns { seats: [name],
+ * role, pairs: [{ name, role }] } (the first pair on the card, the rest in
+ * the chat) or null.
+ */
+export const kazaliMinions = (
+  me,
+  { players = [], scriptRoles = [], random = Math.random },
+) => {
+  const seated = players.filter(
+    ({ role }) => !role || role.team !== "traveller",
+  );
+  const count = seated.length >= 13 ? 3 : seated.length >= 10 ? 2 : 1;
+  let names = seated.map(nameOf).filter((name) => name !== me.name);
+  let minions = scriptRoles.filter(
+    ({ team, id }) => team === "minion" && !NEVER.includes(id),
+  );
+  const pairs = [];
+  while (pairs.length < count && names.length && minions.length) {
+    const name = pickOne(names, random);
+    const minion = pickOne(minions, random);
+    pairs.push({ name, role: minion.id });
+    names = names.filter((other) => other !== name);
+    minions = minions.filter(({ id }) => id !== minion.id);
+  }
+  if (!pairs.length) return null;
+  return {
+    seats: [pairs[0].name],
+    role: pairs[0].role,
+    pairs: pairs.slice(1),
+  };
+};
+
+/**
  * What a made-up player answers to a card, or null when it asks nothing:
  * { seats: [names] } (with the Gambler's `guess`, a role ID, the Po's
  * `more`, two more names, or the Cerenovus' and Pit-Hag's `role`),
@@ -489,6 +523,10 @@ export const decide = (me, card, context) => {
   if (seats === 1 && role.id === "po" && me.alignment === "evil") {
     const po = poChoice(me, context);
     if (po) return po;
+  }
+  if (seats === 1 && role.id === "kazali" && (context.nightCount || 1) <= 1) {
+    const made = kazaliMinions(me, context);
+    if (made) return made;
   }
   const pairs = PAIRS.includes(role.id) && me.alignment === "evil";
   if (seats === 1 && pairs) {

@@ -274,14 +274,23 @@ export default {
           }),
         };
       }
-      // the Cerenovus and the Pit-Hag: the character goes in the chat
+      // the Cerenovus, the Pit-Hag and the Kazali: the character goes in
+      // the chat (the Kazali's other Minions too)
       if (answer.seats && answer.role) {
+        const pair = ({ name, role }) =>
+          this.$t("practice.say.pair", {
+            name,
+            role: this.$store.getters.localizeRole(roleById(role)).name,
+          });
+        const more = (answer.pairs || []).map(pair);
+        const text = pair({ name: answer.seats[0], role: answer.role });
         return {
           seats: answer.seats,
-          text: this.$t("practice.say.pair", {
-            name: answer.seats[0],
-            role: this.$store.getters.localizeRole(roleById(answer.role)).name,
-          }),
+          text: more.length
+            ? `${text} ${this.$t("practice.say.more", {
+                names: more.join(", "),
+              })}`
+            : text,
         };
       }
       if (answer.seats) return answer;

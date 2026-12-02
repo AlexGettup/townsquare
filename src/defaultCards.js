@@ -172,7 +172,8 @@ export const DEFAULT_CARDS = {
 
   // Experimental characters: Demons
   lordoftyphon: OTHERS([ONE]),
-  kazali: OTHERS([ONE]),
+  // the first night: a player, and the Minion they become in the chat
+  kazali: EVERY([ONE]),
   lleech: EVERY([ONE]),
   ojo: OTHERS([CHARACTER]),
 
