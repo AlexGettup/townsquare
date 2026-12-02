@@ -34,6 +34,8 @@ const STARPASS = { imp: 0.1 };
 const NAMES_GOOD = ["philosopher", "cerenovus", "pixie", "huntsman"];
 // characters that choose an evil one: the Courtier makes them drunk
 const NAMES_EVIL = ["courtier"];
+// characters that may only choose a character of these types
+const CHARACTER_TEAMS = { summoner: ["demon"] };
 // the Po, some nights, chooses no-one to choose 3 players the next
 const PO_CHARGE = 0.2;
 // evil characters that choose a player and a character at once
@@ -250,6 +252,12 @@ export const chooseCharacter = (
   const good = notMine.filter(({ team }) => team === "townsfolk");
   if (PAIRS.includes(role.id) && me.alignment === "evil") {
     return pairRole(me, { scriptRoles, random });
+  }
+  if (CHARACTER_TEAMS[role.id]) {
+    const allowed = notMine.filter(({ team }) =>
+      CHARACTER_TEAMS[role.id].includes(team),
+    );
+    if (allowed.length) return pickOne(allowed, random).id;
   }
   // the Courtier: most likely the Demon, else a Minion
   if (NAMES_EVIL.includes(role.id) && me.alignment !== "evil") {
