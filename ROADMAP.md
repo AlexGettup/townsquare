@@ -98,7 +98,7 @@ _(official)_ when botc.app has something similar. Details of what is done are in
 
 ### Next steps
 
-None chosen yet: the owner picks the next one (the guided night tab shipped in 3.37.0).
+None chosen yet: the owner picks the next one.
 
 ### Night without talking
 
@@ -122,19 +122,12 @@ None chosen yet: the owner picks the next one (the guided night tab shipped in 3
 
 ### Voice and text chat
 
-- [ ] **Voice and text chat together**: one panel with each place's people and messages,
-      instead of two. To analyse.
 - [ ] **Push-to-talk**: the microphone only sends while a key or a button is held. Optional.
 - [ ] **Block private conversations** (Matron, rare traveller): a storyteller switch. No
       priority.
 - [ ] **Video** _(official)_: optional camera with thumbnails on the seats, hidden at night.
       Fits the Cloudflare free tier; heavy on phones' data and battery.
 - [ ] **Storyteller reads every chat**, not only the place they are in. To decide.
-
-### Robustness and security
-
-- [ ] **Verify identities**: each client says who it is, so someone tampering with their
-      browser could pose as another player or the storyteller. Parked: we trust the players.
 
 ## Not planned
 
@@ -144,6 +137,9 @@ None chosen yet: the owner picks the next one (the guided night tab shipped in 3
 - **Practice game as an exam**: no review of the storyteller's night, no "mistakes" pointed
   out, no graded scenarios. The practice game is a simulator of a game seen from the
   storyteller's seat: the made-up players play and the storyteller reacts.
+- **Voice and text chat in one panel**: they stay two separate panels.
+- **Verifying identities**: each client says who it is, so someone tampering with their
+  browser could pose as another player or the storyteller. We trust the players.
 - **Clever practice players**: no suspicion, bluffs or made-up info. Simulating real decisions
   was too hard; the made-up players nominate, vote and choose mostly at random (2026-12-01).
 - "Thinks they are…" for the Lunatic, Drunk and Marionette; whispers only between neighbours;

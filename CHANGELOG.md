@@ -4,6 +4,10 @@ Versions follow [Semantic Versioning](https://semver.org): a new feature bumps t
 version (3.1.0), fixes only bump the patch version (3.0.1). Version 3.0.0 is the first
 release of this fork; older versions belong to the original project.
 
+### Next version
+
+- `ROADMAP.md`: "Voice and text chat together" and "Verify identities" moved to "Not planned", in line with the decisions in force; "Next steps" no longer mentions an old release (nothing changes in the app)
+
 ### Version 3.44.0
 
 - Practice game: on the last day (3 alive) every made-up player nominates once nominations open, unless the only one left to nominate is themselves, and the dead spend their ghost vote. Each good player picks at random whom they think is the Demon and nominates and votes for that player; the evil nominate and vote for anyone who isn't a teammate they know. With the Mayor alive they still hold back as before
