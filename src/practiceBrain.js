@@ -54,6 +54,8 @@ const UNAWARE_ALIGNMENT = ["ogre"];
 const KEEPS_ALIGNMENT = ["alchemist"];
 // the Demon says yes to the Barber's swap
 const BARBER_SWAPS = 0.95;
+// after the Hatter dies, an evil player keeps their character
+const HATTER_KEEPS = 0.5;
 // never dealt nor made in this fork
 const NEVER = ["drunk", "marionette"];
 
@@ -448,6 +450,24 @@ export const barberSwap = (me, { players = [], random = Math.random }) => {
 };
 
 /**
+ * The Hatter died: a Minion or the Demon picks a character of their own
+ * type, half the time their own. Returns a role ID or null.
+ */
+export const hatterChoice = (
+  me,
+  { scriptRoles = [], random = Math.random },
+) => {
+  const role = me.role || {};
+  if (random() < HATTER_KEEPS) return role.id || null;
+  const others = scriptRoles.filter(
+    ({ id, team }) =>
+      team === role.team && id !== role.id && !NEVER.includes(id),
+  );
+  const picked = pickOne(others, random);
+  return picked ? picked.id : role.id || null;
+};
+
+/**
  * What a made-up player answers to a card, or null when it asks nothing:
  * { seats: [names] } (with the Gambler's `guess`, a role ID, the Po's
  * `more`, two more names, or the Cerenovus' and Pit-Hag's `role`),
@@ -482,6 +502,10 @@ export const decide = (me, card, context) => {
   }
   if (seats) return chooseSeats(me, context.players, seats, context);
   const phrases = [card.phrase, ...partsOf(card).map(({ phrase }) => phrase)];
+  if (phrases.includes("chooseCharacter") && shown.includes("hatter")) {
+    const roleId = hatterChoice(me, context);
+    if (roleId) return { roleId };
+  }
   if (phrases.includes("chooseCharacter") && pairs) {
     // the character on the card, the player in the chat
     const pair = pairOf(me, context);
