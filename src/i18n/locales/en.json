@@ -598,7 +598,8 @@
       "klutz": "I'm the {role}: I choose {name}. If they're evil, we lose.",
       "harpy": "I'm sure {name} is evil.",
       "notMad": "Actually, I'm not the {role}.",
-      "harpyBreak": "Actually, I don't think {name} is evil."
+      "harpyBreak": "Actually, I don't think {name} is evil.",
+      "fisherman": "I'm the {role}: what advice do you have for me?"
     }
   },
   "pointing": {

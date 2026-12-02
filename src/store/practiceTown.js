@@ -33,6 +33,8 @@ const EXILE_YES = 0.5;
 // pauses, in ms: between day abilities at dawn, before a nomination
 const TALK_GAP = [2500, 5000];
 const NOMINATE_GAP = [3000, 6000];
+// the Fisherman visits the storyteller: chance per day, from day 2
+const FISHERMAN_VISIT = 0.3;
 // the chance that someone mad (Cerenovus, Harpy) breaks madness
 const BREAK_MADNESS = 0.05;
 // the Pixie says they are their Townsfolk: chance per day, until this day
@@ -262,6 +264,7 @@ export default (store) => {
       slayer,
       gossip,
       sectsAndViolets,
+      visits,
       moonchildren,
     ];
     let wait = 0;
@@ -374,6 +377,16 @@ export default (store) => {
         mind.artist = true;
         write(seat.id, "artist", { role, name });
       }
+    });
+  };
+
+  /** The Fisherman asks for advice, once, from day 2. */
+  const visits = (people) => {
+    people.forEach(({ seat, me, mind }) => {
+      if (seat.isDead || me.role.id !== "fisherman" || mind.fished) return;
+      if (day() < 2 || Math.random() >= FISHERMAN_VISIT) return;
+      mind.fished = true;
+      write(seat.id, "fisherman", { role: roleName(me.role.id) });
     });
   };
 
