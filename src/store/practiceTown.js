@@ -379,6 +379,7 @@ export default (store) => {
       const to = seats.findIndex(({ name }) => name === target);
       if (from < 0 || to < 0 || seats[to].wasNominated) return;
       if (seats[from].hasNominated) return;
+      if (minds[playerId]) minds[playerId].hasNominatedOnce = true;
       store.dispatch("session/nominate", [from, to]);
     }, 1500);
   };
@@ -419,8 +420,10 @@ export default (store) => {
         !tested.includes(name) &&
         nominees.includes(name),
     );
-    const canNominate = ({ seat }) => {
+    const canNominate = ({ seat, me, mind }) => {
       const player = players.players.find(({ id }) => id === seat.id);
+      // the Golem nominates once per game
+      if (me.role.id === "golem" && mind.hasNominatedOnce) return false;
       return player && !player.isDead && !player.hasNominated;
     };
     // the last day: everyone nominates, nobody holds back
