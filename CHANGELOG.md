@@ -4,6 +4,10 @@ Versions follow [Semantic Versioning](https://semver.org): a new feature bumps t
 version (3.1.0), fixes only bump the patch version (3.0.1). Version 3.0.0 is the first
 release of this fork; older versions belong to the original project.
 
+### Next version
+
+- Info cards come filled in at night for 39 more characters: the base editions' Travellers (Bureaucrat, Thief, Apprentice, Harlot, Bone Collector), the Scarlet Woman ("You are" with the Demon in play) and the experimental characters that wake themselves. Choices (Preacher, Lleech, Fearmonger, Harpy, Ojo…), "Use your ability?" plus a choice (Huntsman, Nightwatchman, Bone Collector, Engineer), players to point at, filled in from the KNOW reminders (Steward, Knight, Noble, Bounty Hunter, Balloonist), a good or evil line for thumb signals (Village Idiot, General, Cult Leader), and text to finish for what has no token (the Shugenja's direction, the Yaggababble's and Mezepheles' secret word). Characters that don't wake, announcements, the Spy and cards to other players stay by hand
+
 ### Version 3.44.0
 
 - Practice game: on the last day (3 alive) every made-up player nominates once nominations open, unless the only one left to nominate is themselves, and the dead spend their ghost vote. Each good player picks at random whom they think is the Demon and nominates and votes for that player; the evil nominate and vote for anyone who isn't a teammate they know. With the Mayor alive they still hold back as before

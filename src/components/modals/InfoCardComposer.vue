@@ -183,8 +183,9 @@
           </li>
         </ul>
       </div>
-      <!-- "You are: Evil" (Snake Charmer, Fang Gu, Goon) -->
-      <div v-if="line.phrase === 'youAre'">
+      <!-- "You are: Evil" (Snake Charmer, Fang Gu, Goon) and thumb signals
+           (Village Idiot, General) -->
+      <div v-if="line.phrase === 'youAre' || line.expect === 'alignment'">
         <h4>{{ $t("cards.alignment") }}</h4>
         <ul class="chips">
           <li
@@ -560,7 +561,8 @@ export default {
           (line) => line.expect || CHOICES.includes(line.phrase),
         ),
       );
-      return { lines: card.lines, current, text: "" };
+      const text = card.text ? this.$t(`cards.defaultText.${card.text}`) : "";
+      return { lines: card.lines, current, text };
     },
     // Enter sends the card, anywhere in the window
     onKeydown(event) {

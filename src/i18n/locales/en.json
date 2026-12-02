@@ -230,7 +230,15 @@
       "character": "A character: pick it below",
       "characters": "Characters: pick them below",
       "twoCharacters": "Two characters: pick them below",
-      "twoPlayers": "Two players: pick them below"
+      "twoPlayers": "Two players: pick them below",
+      "player": "A player: pick them below",
+      "threePlayers": "Three players: pick them below",
+      "alignment": "Good or evil: pick it below"
+    },
+    "defaultText": {
+      "direction": "The closest evil player is: clockwise / anticlockwise",
+      "secretPhrase": "Your secret phrase is: ",
+      "secretWord": "Your secret word is: "
     }
   },
   "dialogs": {
