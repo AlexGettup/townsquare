@@ -199,6 +199,7 @@
     "choices": {
       "choosePlayer": "1 player",
       "chooseTwoPlayers": "2 players",
+      "chooseThreePlayers": "3 players",
       "chooseCharacter": "A character"
     },
     "phrases": {
@@ -213,6 +214,7 @@
       "makeChoice": "Make a choice",
       "choosePlayer": "Choose a player",
       "chooseTwoPlayers": "Choose 2 players",
+      "chooseThreePlayers": "Choose 3 players",
       "chooseCharacter": "Choose a character",
       "pointAtPlayer": "Point at a player"
     },
@@ -593,7 +595,39 @@
       "juggler": "I'm the {role}. My guesses: {guesses}",
       "savant": "I'm the {role}: what are my 2 things today?",
       "artist": "I'm the {role}. My question: is {name} the Demon?",
-      "klutz": "I'm the {role}: I choose {name}. If they're evil, we lose."
+      "klutz": "I'm the {role}: I choose {name}. If they're evil, we lose.",
+      "harpy": "I'm sure {name} is evil.",
+      "notMad": "Actually, I'm not the {role}.",
+      "harpyBreak": "Actually, I don't think {name} is evil.",
+      "fisherman": "I'm the {role}: what advice do you have for me?",
+      "amnesiac": "I'm the {role}: is my ability about {topic}?",
+      "puzzlemaster": "I'm the {role}: I think {name} is the drunk one.",
+      "wish": "Yes. My wish: {wish}."
+    },
+    "topics": {
+      "dead": "the dead",
+      "votes": "the votes",
+      "neighbours": "my neighbours",
+      "demon": "the Demon",
+      "minions": "the Minions",
+      "outsiders": "the Outsiders",
+      "nominations": "the nominations",
+      "night": "the night",
+      "alignment": "someone's alignment"
+    },
+    "wishes": {
+      "grimoire": "to see the Grimoire",
+      "goodDrunk": "that all good players are drunk",
+      "becomeDemon": "to become the Demon",
+      "win": "to win the game",
+      "poisonGood": "that a good player is poisoned for the rest of the game",
+      "falseInfo": "that all Townsfolk get false information",
+      "tinker": "that everyone has the Tinker's ability",
+      "announce": "that you announce the Wizard's wish was granted",
+      "demonSafe": "that the Demon can't die tonight",
+      "goodInPlay": "to learn which good characters are in play",
+      "noDemonNomination": "that nobody can nominate the Demon tomorrow",
+      "registersEvil": "that a good player registers as evil"
     }
   },
   "pointing": {

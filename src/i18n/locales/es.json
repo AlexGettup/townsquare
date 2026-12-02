@@ -199,6 +199,7 @@
     "choices": {
       "choosePlayer": "1 jugador",
       "chooseTwoPlayers": "2 jugadores",
+      "chooseThreePlayers": "3 jugadores",
       "chooseCharacter": "Un personaje"
     },
     "phrases": {
@@ -213,6 +214,7 @@
       "makeChoice": "Haz una elección",
       "choosePlayer": "Elige un jugador",
       "chooseTwoPlayers": "Elige 2 jugadores",
+      "chooseThreePlayers": "Elige 3 jugadores",
       "chooseCharacter": "Elige un personaje",
       "pointAtPlayer": "Señala a un jugador"
     },
@@ -593,7 +595,39 @@
       "juggler": "Soy {role}. Mis apuestas: {guesses}",
       "savant": "Soy {role}: ¿cuáles son mis 2 cosas de hoy?",
       "artist": "Soy {role}. Mi pregunta: ¿{name} es el Demonio?",
-      "klutz": "Soy {role}: elijo a {name}. Si es malvado, perdemos."
+      "klutz": "Soy {role}: elijo a {name}. Si es malvado, perdemos.",
+      "harpy": "Estoy seguro de que {name} es malvado.",
+      "notMad": "En realidad no soy {role}.",
+      "harpyBreak": "En realidad no creo que {name} sea malvado.",
+      "fisherman": "Soy {role}: ¿qué consejo me das?",
+      "amnesiac": "Soy {role}: ¿mi habilidad tiene que ver con {topic}?",
+      "puzzlemaster": "Soy {role}: creo que el borracho es {name}.",
+      "wish": "Sí. Mi deseo: {wish}."
+    },
+    "topics": {
+      "dead": "los muertos",
+      "votes": "los votos",
+      "neighbours": "mis vecinos",
+      "demon": "el Demonio",
+      "minions": "los Esbirros",
+      "outsiders": "los Forasteros",
+      "nominations": "las nominaciones",
+      "night": "la noche",
+      "alignment": "el bando de alguien"
+    },
+    "wishes": {
+      "grimoire": "ver el grimorio",
+      "goodDrunk": "que todos los jugadores buenos estén borrachos",
+      "becomeDemon": "convertirme en el Demonio",
+      "win": "ganar la partida",
+      "poisonGood": "que un jugador bueno esté envenenado para siempre",
+      "falseInfo": "que todos los Aldeanos reciban información falsa",
+      "tinker": "que todos tengan la habilidad del Calderero",
+      "announce": "que anuncies que el deseo del Hechicero se ha concedido",
+      "demonSafe": "que el Demonio no pueda morir esta noche",
+      "goodInPlay": "saber qué personajes buenos están en juego",
+      "noDemonNomination": "que mañana nadie pueda nominar al Demonio",
+      "registersEvil": "que un jugador bueno se registre como malvado"
     }
   },
   "pointing": {
