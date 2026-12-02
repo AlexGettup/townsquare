@@ -1,5 +1,5 @@
 import i18n from "../i18n";
-import { alignmentOf } from "../cards";
+import { alignmentOf, partsOf } from "../cards";
 import { knowledgeOf } from "../practiceBrain";
 import {
   NOMINATE_AT,
@@ -33,6 +33,9 @@ const EXILE_YES = 0.5;
 // pauses, in ms: between day abilities at dawn, before a nomination
 const TALK_GAP = [2500, 5000];
 const NOMINATE_GAP = [3000, 6000];
+// the Pixie says they are their Townsfolk: chance per day, until this day
+const PIXIE_CLAIM = 0.5;
+const PIXIE_DAYS = 3;
 
 const between = ([min, max]) => min + Math.random() * (max - min);
 
@@ -251,7 +254,14 @@ export default (store) => {
       const evil = harpyMadnessIn(fresh);
       mind.harpy = evil ? { day: day(), name: evil } : null;
     });
-    const steps = [madness, slayer, gossip, sectsAndViolets, moonchildren];
+    const steps = [
+      madness,
+      pixie,
+      slayer,
+      gossip,
+      sectsAndViolets,
+      moonchildren,
+    ];
     let wait = 0;
     steps.forEach((step) => {
       wait += between(TALK_GAP);
@@ -274,6 +284,28 @@ export default (store) => {
       if (mind.harpy && mind.harpy.day === day()) {
         say(seat.id, "harpy", { name: mind.harpy.name });
       }
+    });
+  };
+
+  /**
+   * The Pixie says they are the Townsfolk they learnt (mad about it): on
+   * days 1 to 3, by chance, once per game.
+   */
+  const pixie = (people) => {
+    people.forEach(({ seat, me, mind, cards }) => {
+      if (seat.isDead || me.role.id !== "pixie" || mind.pixie) return;
+      if (day() > PIXIE_DAYS || Math.random() >= PIXIE_CLAIM) return;
+      const learnt = cards
+        .flatMap(({ card }) => (card ? partsOf(card) : []))
+        .filter(({ phrase }) => phrase !== "notInPlay")
+        .flatMap(({ roles }) => roles)
+        .map(roleById)
+        .find(
+          (role) => role && role.team === "townsfolk" && role.id !== "pixie",
+        );
+      if (!learnt) return;
+      mind.pixie = true;
+      say(seat.id, "claim", { role: roleName(learnt.id) });
     });
   };
 
