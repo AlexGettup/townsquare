@@ -5,7 +5,11 @@ import {
   NOMINATE_AT,
   artistQuestion,
   condemnedOf,
+  finalNomination,
+  finalSuspect,
+  finalVote,
   gossipStatement,
+  isFinalDay,
   isMayorStandoff,
   jugglerGuesses,
   klutzChoice,
@@ -45,6 +49,8 @@ const between = ([min, max]) => min + Math.random() * (max - min);
  *   second and last call) someone may nominate, then maybe someone else
  *   after each vote.
  * - When the clock hand starts, each one raises a hand or not.
+ * - The last day (3 alive): everyone who can nominates, and each good
+ *   player nominates and votes for the one they think is the Demon.
  * - At night, store.$practiceTown.viewOf() tells the cards window what a
  *   made-up player knows (with the grimoire, if they were shown it), so
  *   they choose by it (src/practiceBrain.js).
@@ -57,7 +63,7 @@ export default (store) => {
   const isAuto = () => isActive() && store.state.practice.auto;
 
   // player ID -> { shot, gossiped, moonchild, klutz, juggled, savant,
-  // artist, dawnCards, mad }
+  // artist, dawnCards, mad, suspect }
   let minds = {};
   // player ID -> the grimoire they were shown (the Spy): { players: [{
   // name, roleId, alignment }], bluffs: [role IDs] }
@@ -345,6 +351,21 @@ export default (store) => {
     });
   };
 
+  /**
+   * The last day: whom this good player thinks is the Demon, picked once a
+   * day among the alive (again if that one died meanwhile).
+   */
+  const suspectOf = (person, alive) => {
+    const { me, mind } = person;
+    const kept = mind.suspect;
+    if (kept && kept.day === day() && alive.includes(kept.name)) {
+      return kept.name;
+    }
+    const name = finalSuspect(me, { alive });
+    mind.suspect = name ? { day: day(), name } : null;
+    return name;
+  };
+
   /** Nominate now: say it, then the nomination itself a moment later. */
   const nominate = (playerId, target, key, values = {}) => {
     say(playerId, key, { name: target, ...values });
@@ -398,6 +419,28 @@ export default (store) => {
         !tested.includes(name) &&
         nominees.includes(name),
     );
+    const canNominate = ({ seat }) => {
+      const player = players.players.find(({ id }) => id === seat.id);
+      return player && !player.isDead && !player.hasNominated;
+    };
+    // the last day: everyone nominates, nobody holds back
+    if (isFinalDay(seats)) {
+      const alive = aliveNames(people);
+      const wishes = people
+        .filter(canNominate)
+        .map((person) => ({
+          person,
+          target: finalNomination(person.me, {
+            nominees,
+            suspect: suspectOf(person, alive),
+          }),
+        }))
+        .filter(({ target }) => target);
+      const wish = pickOne(wishes);
+      if (!wish) call = null;
+      else nominate(wish.person.seat.id, wish.target, "nominate.plain");
+      return;
+    }
     const context = {
       nominees,
       call,
@@ -407,10 +450,7 @@ export default (store) => {
       virgin: virgin ? virgin.name : null,
     };
     const wishes = people
-      .filter(({ seat }) => {
-        const player = players.players.find(({ id }) => id === seat.id);
-        return player && !player.isDead && !player.hasNominated;
-      })
+      .filter(canNominate)
       .map((person) => ({
         person,
         target: nominationOf(person.me, { ...context, traits: person.traits }),
@@ -442,6 +482,8 @@ export default (store) => {
     const { seats, people } = town();
     const mayor = isMayorStandoff(seats);
     const vortox = mustExecute();
+    const finalDay = isFinalDay(seats);
+    const alive = aliveNames(people);
     const counts = {};
     const decide = (player, index) => {
       const canVote = !player.isVoteless || isExile;
@@ -452,7 +494,13 @@ export default (store) => {
       const person = people.find(({ seat }) => seat.id === player.id);
       let yes = false;
       if (canVote && isExile) yes = Math.random() < EXILE_YES;
-      else if (canVote && person) {
+      else if (canVote && person && finalDay) {
+        // the last day: the dead spend their ghost vote on it too
+        yes = finalVote(person.me, {
+          nominee: nominee && nominee.name,
+          suspect: suspectOf(person, alive),
+        });
+      } else if (canVote && person) {
         yes = votesFor(person.me, {
           nominee: nominee && nominee.name,
           dead: spendsGhostVote,
@@ -460,12 +508,12 @@ export default (store) => {
           vortox,
           traits: person.traits,
         });
-        // the Butler only votes if their master does
-        const master = butlerMaster(person.me);
-        if (yes && master !== null) {
-          const seat = players.findIndex(({ name }) => name === master);
-          yes = seat >= 0 && counts[seat] > 0;
-        }
+      }
+      // the Butler only votes if their master does
+      const master = !isExile && person ? butlerMaster(person.me) : null;
+      if (yes && master !== null) {
+        const seat = players.findIndex(({ name }) => name === master);
+        yes = seat >= 0 && counts[seat] > 0;
       }
       counts[index] = yes ? (player.hasTwoVotes ? 2 : 1) : 0;
     };
