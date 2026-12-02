@@ -431,6 +431,11 @@ export default (store) => {
     if (!isAuto() || grimoire.isNight || session.nomination) return;
     if (dayOver === day()) return;
     const { seats, people } = town();
+    // a Bishop alive: only the storyteller nominates
+    const bishop = seats.some(
+      ({ role, isDead }) => !isDead && role && role.id === "bishop",
+    );
+    if (bishop) return;
     const nominees = players.players
       .filter((player) => !player.wasNominated && !player.isDead)
       .map(({ name }) => name);
