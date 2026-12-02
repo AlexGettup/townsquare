@@ -48,6 +48,8 @@ const PAIRS = ["cerenovus", "pithag"];
 const VIGOR_MINION = 0.1;
 // the Pit-Hag makes a Demon (deaths that night are arbitrary), from night 3
 const PITHAG_DEMON = 0.1;
+// characters who don't know their alignment, whatever their token says
+const UNAWARE_ALIGNMENT = ["ogre"];
 // never dealt nor made in this fork
 const NEVER = ["drunk", "marionette"];
 
@@ -73,6 +75,10 @@ export const rulesOf = (ability = "") => {
 export const knowledgeOf = (player, cards, roleById) => {
   let role = player.role && player.role.id ? player.role : null;
   let alignment = role ? alignmentOf(role.team, player.alignmentIndex) : null;
+  // the Ogre doesn't learn their alignment from their token
+  if (role && UNAWARE_ALIGNMENT.includes(role.id)) {
+    alignment = alignmentOf(role.team, 0);
+  }
   const demons = new Set();
   const minions = new Set();
   const notInPlay = new Set();
