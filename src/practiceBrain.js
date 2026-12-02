@@ -52,6 +52,8 @@ const PITHAG_DEMON = 0.1;
 const UNAWARE_ALIGNMENT = ["ogre"];
 // characters told "you are" a character of another team who keep theirs
 const KEEPS_ALIGNMENT = ["alchemist"];
+// the Demon says yes to the Barber's swap
+const BARBER_SWAPS = 0.95;
 // never dealt nor made in this fork
 const NEVER = ["drunk", "marionette"];
 
@@ -431,6 +433,21 @@ export const poChoice = (me, context) => {
 };
 
 /**
+ * The Demon swaps 2 players' characters for the Barber: any 2 players,
+ * alive or dead, themselves included, but no other Demon they know of.
+ * Returns { seats: [two names] } or null.
+ */
+export const barberSwap = (me, { players = [], random = Math.random }) => {
+  const names = players.map(nameOf).filter((name) => !me.demons.includes(name));
+  const first = pickOne(names, random);
+  const second = pickOne(
+    names.filter((name) => name !== first),
+    random,
+  );
+  return first && second ? { seats: [first, second] } : null;
+};
+
+/**
  * What a made-up player answers to a card, or null when it asks nothing:
  * { seats: [names] } (with the Gambler's `guess`, a role ID, the Po's
  * `more`, two more names, or the Cerenovus' and Pit-Hag's `role`),
@@ -455,6 +472,14 @@ export const decide = (me, card, context) => {
     const pair = pairOf(me, context);
     if (pair) return pair;
   }
+  // another character's card (the Barber's swap): their rules, not ours
+  const shown = partsOf(card)
+    .filter(({ phrase }) => phrase !== "notInPlay")
+    .flatMap(({ roles }) => roles);
+  if (seats === 2 && shown.includes("barber")) {
+    const swap = barberSwap(me, context);
+    if (swap) return swap;
+  }
   if (seats) return chooseSeats(me, context.players, seats, context);
   const phrases = [card.phrase, ...partsOf(card).map(({ phrase }) => phrase)];
   if (phrases.includes("chooseCharacter") && pairs) {
@@ -465,6 +490,10 @@ export const decide = (me, card, context) => {
   if (phrases.includes("chooseCharacter")) {
     const roleId = chooseCharacter(me, context.scriptRoles, context);
     return roleId ? { roleId } : null;
+  }
+  if (phrases.includes("useAbility") && shown.includes("barber")) {
+    const random = context.random || Math.random;
+    return { answer: random() < BARBER_SWAPS ? "yes" : "no" };
   }
   if (phrases.includes("useAbility")) {
     return { answer: useAbility(me, context) ? "yes" : "no" };
