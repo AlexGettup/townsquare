@@ -60,10 +60,11 @@
     </label>
     <div class="bottom">
       <div class="button-group">
-        <!-- deal the characters in the grimoire only, without sending them
-             (to try a setup, or to hand out physical tokens) -->
+        <!-- with the Gardener or Tor the storyteller deals the characters
+             in the grimoire only, without sending them -->
         <div
           class="button"
+          v-if="isGardenerOrTorActive"
           @click="assignRoles"
           :class="{
             disabled:
@@ -72,14 +73,8 @@
               isIllegalTokenSelected,
           }"
         >
-          <font-awesome-icon
-            :icon="isGardenerOrTorActive ? 'theater-masks' : 'search'"
-          />
-          {{
-            isGardenerOrTorActive
-              ? $t("modals.roles.assignRandomly", { count: selectedRoles })
-              : $t("modals.roles.mockAssignment")
-          }}
+          <font-awesome-icon icon="theater-masks" />
+          {{ $t("modals.roles.assignRandomly", { count: selectedRoles }) }}
         </div>
         <div
           class="button"

@@ -475,7 +475,6 @@
       "title": "Select the characters for {count} players:",
       "allowDuplicates": "Allow duplicate characters",
       "assignRandomly": "Assign {count} characters randomly",
-      "mockAssignment": "Mock assignment",
       "passOutRandomly": "Pass out {count} characters randomly",
       "shuffle": "Shuffle characters",
       "clear": "Clear selection",
