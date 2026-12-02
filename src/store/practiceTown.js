@@ -378,10 +378,33 @@ export default (store) => {
       const from = seats.findIndex(({ id }) => id === playerId);
       const to = seats.findIndex(({ name }) => name === target);
       if (from < 0 || to < 0 || seats[to].wasNominated) return;
-      if (seats[from].hasNominated) return;
-      if (minds[playerId]) minds[playerId].hasNominatedOnce = true;
+      const mind = minds[playerId] || (minds[playerId] = {});
+      if (seats[from].hasNominated && !bansheeMayNominate(seats[from], mind)) {
+        return;
+      }
+      mind.hasNominatedOnce = true;
+      const today = mind.nominations && mind.nominations.day === day();
+      mind.nominations = {
+        day: day(),
+        count: (today ? mind.nominations.count : 0) + 1,
+      };
       store.dispatch("session/nominate", [from, to]);
     }, 1500);
+  };
+
+  /**
+   * The Banshee with her ability (the "Has Ability" reminder): she may
+   * nominate twice per day, alive or dead.
+   */
+  const bansheeMayNominate = (player, mind) => {
+    const hasAbility = (player.reminders || []).some(
+      ({ role, name }) => role === "banshee" && name === "Has Ability",
+    );
+    if (!player.role || player.role.id !== "banshee" || !hasAbility) {
+      return false;
+    }
+    const { nominations } = mind;
+    return !nominations || nominations.day !== day() || nominations.count < 2;
   };
 
   /** A Saint about to be executed nominates someone else. */
@@ -424,6 +447,7 @@ export default (store) => {
       const player = players.players.find(({ id }) => id === seat.id);
       // the Golem nominates once per game
       if (me.role.id === "golem" && mind.hasNominatedOnce) return false;
+      if (player && bansheeMayNominate(player, mind)) return true;
       return player && !player.isDead && !player.hasNominated;
     };
     // the last day: everyone nominates, nobody holds back
