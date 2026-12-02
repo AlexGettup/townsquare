@@ -84,6 +84,8 @@ Ideas move from here to a `feature/<name>` branch once we decide to build them.
   roles; good players may suspect they are poisoned
 - **3.43.0** Info cards come filled in with each character's default; simpler, mostly random
   practice players
+- **3.44.0** Practice last day: every made-up player nominates and the dead spend their vote;
+  single button to deal the characters
 
 ## Planned
 

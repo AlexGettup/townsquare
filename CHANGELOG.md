@@ -4,7 +4,7 @@ Versions follow [Semantic Versioning](https://semver.org): a new feature bumps t
 version (3.1.0), fixes only bump the patch version (3.0.1). Version 3.0.0 is the first
 release of this fork; older versions belong to the original project.
 
-### Next version
+### Version 3.44.0
 
 - Practice game: on the last day (3 alive) every made-up player nominates once nominations open, unless the only one left to nominate is themselves, and the dead spend their ghost vote. Each good player picks at random whom they think is the Demon and nominates and votes for that player; the evil nominate and vote for anyone who isn't a teammate they know. With the Mayor alive they still hold back as before
 - Storyteller: the roles window has a single button to deal the characters, which sends them to the players; "Mock assignment" (dealing them only in the grimoire) is gone. With the Gardener or Tor, dealing in the grimoire only stays as before
