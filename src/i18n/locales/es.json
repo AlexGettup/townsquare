@@ -599,7 +599,19 @@
       "harpy": "Estoy seguro de que {name} es malvado.",
       "notMad": "En realidad no soy {role}.",
       "harpyBreak": "En realidad no creo que {name} sea malvado.",
-      "fisherman": "Soy {role}: ¿qué consejo me das?"
+      "fisherman": "Soy {role}: ¿qué consejo me das?",
+      "amnesiac": "Soy {role}: ¿mi habilidad tiene que ver con {topic}?"
+    },
+    "topics": {
+      "dead": "los muertos",
+      "votes": "los votos",
+      "neighbours": "mis vecinos",
+      "demon": "el Demonio",
+      "minions": "los Esbirros",
+      "outsiders": "los Forasteros",
+      "nominations": "las nominaciones",
+      "night": "la noche",
+      "alignment": "el bando de alguien"
     }
   },
   "pointing": {
