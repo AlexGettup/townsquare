@@ -52,8 +52,9 @@ const PITHAG_DEMON = 0.1;
 const UNAWARE_ALIGNMENT = ["ogre"];
 // characters told "you are" a character of another team who keep theirs
 const KEEPS_ALIGNMENT = ["alchemist"];
-// the Demon says yes to the Barber's swap
-const BARBER_SWAPS = 0.95;
+// "do you use your ability?" on another character's card: how often yes
+// (the Demon swaps for the Barber; the Al-Hadikhia's targets choose to live)
+const ANSWERS_YES = { barber: 0.95, alhadikhia: 0.7 };
 // after the Hatter dies, an evil player keeps their character
 const HATTER_KEEPS = 0.5;
 // on a card with these, "you are" doesn't change their character
@@ -556,9 +557,12 @@ export const decide = (me, card, context) => {
     const roleId = chooseCharacter(me, context.scriptRoles, context);
     return roleId ? { roleId } : null;
   }
-  if (phrases.includes("useAbility") && shown.includes("barber")) {
+  // another character's question: the Barber's swap, the Al-Hadikhia's
+  // "do you choose to live?"
+  const asked = Object.keys(ANSWERS_YES).find((id) => shown.includes(id));
+  if (phrases.includes("useAbility") && asked) {
     const random = context.random || Math.random;
-    return { answer: random() < BARBER_SWAPS ? "yes" : "no" };
+    return { answer: random() < ANSWERS_YES[asked] ? "yes" : "no" };
   }
   if (phrases.includes("useAbility")) {
     return { answer: useAbility(me, context) ? "yes" : "no" };
