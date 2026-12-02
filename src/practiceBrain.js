@@ -60,6 +60,7 @@ export const rulesOf = (ability = "") => {
   const text = ability.toLowerCase();
   return {
     notSelf: /not yourself|not you\b/.test(text),
+    notTravellers: /or travellers\)/.test(text),
     deadOnly: /choose (a|1|2) dead player/.test(text),
     aliveOnly: /choose (a|an|1|2|3) (alive|living) player/.test(text),
     differentEachNight: /different to last night/.test(text),
@@ -203,7 +204,10 @@ export const chooseSeats = (
     if (still) return { seats: [...last] };
   }
 
-  let candidates = players.filter(({ name, isDead }) => {
+  let candidates = players.filter(({ name, isDead, role: seatRole }) => {
+    // travellers are public: anyone can tell them apart
+    const traveller = seatRole && seatRole.team === "traveller";
+    if (rules.notTravellers && traveller) return false;
     if (rules.notSelf && name === me.name) return false;
     if (rules.deadOnly && !isDead) return false;
     if (rules.aliveOnly && isDead) return false;
