@@ -1,5 +1,21 @@
 [
   {
+    "version": "3.44.0",
+    "date": "2026-12-02",
+    "title": {
+      "en": "Practice last day with every vote, one button to deal characters",
+      "es": "Último día de práctica con todos votando y un solo botón para repartir personajes"
+    },
+    "en": [
+      "Practice game: on the last day (3 alive) every made-up player nominates once, and the dead spend their ghost vote. The good ones pick at random whom they think is the Demon; the evil nominate and vote for anyone who isn't a teammate they know. With the Mayor alive they still hold back",
+      "Storyteller: the roles window has a single button to deal the characters, which sends them to the players. \"Mock assignment\" is gone (with the Gardener or Tor, dealing in the grimoire only stays as before)"
+    ],
+    "es": [
+      "Partida de práctica: en el último día (3 vivos) cada jugador inventado nomina una vez y los muertos gastan su voto fantasma. Los buenos eligen al azar quién creen que es el Demonio; los malvados nominan y votan a cualquiera que no sea un compañero que conozcan. Con el Alcalde vivo siguen conteniéndose",
+      "Narrador: la ventana de personajes tiene un solo botón para repartirlos, que los envía a los jugadores. Ya no está \"Asignación de prueba\" (con el Jardinero o Tor, repartir solo en el grimorio sigue como antes)"
+    ]
+  },
+  {
     "version": "3.43.0",
     "date": "2026-12-01",
     "title": {

@@ -11,6 +11,12 @@
  *   Mayor alive they hold back, the Virgin gets nominated now and then
  *   (to test her), and a Saint about to be executed nominates someone else
  *   to get off the block. They read these from the grimoire.
+ * - The last day (3 alive, without the Mayor standoff): every alive player
+ *   nominates once the storyteller opens nominations, unless the only one
+ *   left to nominate is themselves, and the dead spend their ghost vote.
+ *   Each good player picks at random whom they think is the Demon and
+ *   nominates and votes for that player only; the evil go for anyone who
+ *   isn't a teammate they know.
  * - Day abilities (the Slayer, the Gossip, the Moonchild, the Klutz, the
  *   Juggler, the Artist) are used at random, never on themselves.
  *
@@ -96,6 +102,53 @@ export const isMayorStandoff = (players) => {
     alive.length === 3 &&
     alive.some(({ role }) => !!role && role.id === "mayor")
   );
+};
+
+/**
+ * The last day: three players alive and no Mayor standoff. Whoever is
+ * executed today decides the game, so everyone nominates and votes.
+ * players: [{ isDead, role }] in seat order.
+ */
+export const isFinalDay = (players) =>
+  players.filter(({ isDead }) => !isDead).length === 3 &&
+  !isMayorStandoff(players);
+
+/**
+ * The last day: whom a good player thinks is the Demon, one of the other
+ * alive players at random (a name), or null.
+ */
+export const finalSuspect = (me, { alive, random = Math.random }) =>
+  pickOne(
+    alive.filter((name) => name !== me.name),
+    random,
+  );
+
+/**
+ * The last day: whom they nominate, always someone if they can (a name),
+ * or null when the only one left is themselves. A good player nominates
+ * their suspect if they still can, someone else otherwise; the evil
+ * nominate someone who isn't a teammate they know.
+ */
+export const finalNomination = (
+  me,
+  { nominees, suspect = null, random = Math.random },
+) => {
+  const others = nominees.filter((name) => name !== me.name);
+  if (me.alignment === "evil") {
+    const away = others.filter((name) => !me.teammates.includes(name));
+    return pickOne(away.length ? away : others, random);
+  }
+  return others.includes(suspect) ? suspect : pickOne(others, random);
+};
+
+/**
+ * The last day: do they raise their hand? A good player only for their
+ * suspect; the evil for anyone who isn't a teammate they know.
+ */
+export const finalVote = (me, { nominee, suspect = null }) => {
+  if (!nominee || nominee === me.name) return false;
+  if (me.alignment === "evil") return !me.teammates.includes(nominee);
+  return nominee === suspect;
 };
 
 /**
