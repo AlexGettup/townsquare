@@ -600,7 +600,8 @@
       "notMad": "En realidad no soy {role}.",
       "harpyBreak": "En realidad no creo que {name} sea malvado.",
       "fisherman": "Soy {role}: ¿qué consejo me das?",
-      "amnesiac": "Soy {role}: ¿mi habilidad tiene que ver con {topic}?"
+      "amnesiac": "Soy {role}: ¿mi habilidad tiene que ver con {topic}?",
+      "puzzlemaster": "Soy {role}: creo que el borracho es {name}."
     },
     "topics": {
       "dead": "los muertos",

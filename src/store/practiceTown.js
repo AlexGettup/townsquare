@@ -35,6 +35,8 @@ const TALK_GAP = [2500, 5000];
 const NOMINATE_GAP = [3000, 6000];
 // the Fisherman visits the storyteller: chance per day, from day 2
 const FISHERMAN_VISIT = 0.3;
+// the Puzzlemaster guesses who is drunk: chance per day, from day 2
+const PUZZLEMASTER_GUESS = 0.2;
 // the Amnesiac guesses their ability: chance per day, and what about
 const AMNESIAC_GUESS = 0.6;
 const AMNESIAC_TOPICS = [
@@ -394,8 +396,9 @@ export default (store) => {
   };
 
   /**
-   * Private visits: the Fisherman asks for advice (once, from day 2), the
-   * Amnesiac guesses what their ability is about (by chance, each day).
+   * Private visits: the Fisherman asks for advice and the Puzzlemaster
+   * guesses who is drunk (once each, from day 2), the Amnesiac guesses what
+   * their ability is about (by chance, each day).
    */
   const visits = (people) => {
     people.forEach(({ seat, me, mind }) => {
@@ -405,6 +408,15 @@ export default (store) => {
         if (Math.random() < FISHERMAN_VISIT) {
           mind.fished = true;
           write(seat.id, "fisherman", { role });
+        }
+      }
+      if (me.role.id === "puzzlemaster" && !mind.puzzled && day() >= 2) {
+        const others = people
+          .map(({ seat: other }) => other.name)
+          .filter((name) => name !== seat.name);
+        if (others.length && Math.random() < PUZZLEMASTER_GUESS) {
+          mind.puzzled = true;
+          write(seat.id, "puzzlemaster", { role, name: pickOne(others) });
         }
       }
       if (me.role.id === "amnesiac" && mind.amnesiac !== day()) {

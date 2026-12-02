@@ -600,7 +600,8 @@
       "notMad": "Actually, I'm not the {role}.",
       "harpyBreak": "Actually, I don't think {name} is evil.",
       "fisherman": "I'm the {role}: what advice do you have for me?",
-      "amnesiac": "I'm the {role}: is my ability about {topic}?"
+      "amnesiac": "I'm the {role}: is my ability about {topic}?",
+      "puzzlemaster": "I'm the {role}: I think {name} is the drunk one."
     },
     "topics": {
       "dead": "the dead",
