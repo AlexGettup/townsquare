@@ -199,6 +199,7 @@
     "choices": {
       "choosePlayer": "1 player",
       "chooseTwoPlayers": "2 players",
+      "chooseThreePlayers": "3 players",
       "chooseCharacter": "A character"
     },
     "phrases": {
@@ -213,6 +214,7 @@
       "makeChoice": "Make a choice",
       "choosePlayer": "Choose a player",
       "chooseTwoPlayers": "Choose 2 players",
+      "chooseThreePlayers": "Choose 3 players",
       "chooseCharacter": "Choose a character",
       "pointAtPlayer": "Point at a player"
     },

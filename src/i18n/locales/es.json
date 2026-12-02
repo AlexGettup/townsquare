@@ -199,6 +199,7 @@
     "choices": {
       "choosePlayer": "1 jugador",
       "chooseTwoPlayers": "2 jugadores",
+      "chooseThreePlayers": "3 jugadores",
       "chooseCharacter": "Un personaje"
     },
     "phrases": {
@@ -213,6 +214,7 @@
       "makeChoice": "Haz una elección",
       "choosePlayer": "Elige un jugador",
       "chooseTwoPlayers": "Elige 2 jugadores",
+      "chooseThreePlayers": "Elige 3 jugadores",
       "chooseCharacter": "Elige un personaje",
       "pointAtPlayer": "Señala a un jugador"
     },

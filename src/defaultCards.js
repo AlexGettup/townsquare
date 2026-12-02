@@ -17,6 +17,7 @@ import { emptyPart } from "./cards";
 
 const ONE = "choosePlayer";
 const TWO = "chooseTwoPlayers";
+const THREE = "chooseThreePlayers";
 const CHARACTER = "chooseCharacter";
 const ABILITY = "useAbility";
 const NUMBER = { expect: "number" };
@@ -174,6 +175,7 @@ export const DEFAULT_CARDS = {
   lordoftyphon: OTHERS([ONE]),
   // the first night: a player, and the Minion they become in the chat
   kazali: EVERY([ONE]),
+  alhadikhia: OTHERS([THREE]),
   lleech: EVERY([ONE]),
   ojo: OTHERS([CHARACTER]),
 

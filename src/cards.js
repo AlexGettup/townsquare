@@ -3,11 +3,16 @@
  * one looks (a colour and an icon of our own, inspired by the official app).
  *
  * "Make a choice" is one token, but the card says what to choose: one
- * player or two (answered by tapping seats, see ChoosePlayers.vue) or a
+ * player, two or three (answered by tapping seats, see ChoosePlayers.vue) or a
  * character (answered in the private chat). Those are the card's phrase:
- * choosePlayer, chooseTwoPlayers or chooseCharacter.
+ * choosePlayer, chooseTwoPlayers, chooseThreePlayers or chooseCharacter.
  */
-export const CHOICES = ["choosePlayer", "chooseTwoPlayers", "chooseCharacter"];
+export const CHOICES = [
+  "choosePlayer",
+  "chooseTwoPlayers",
+  "chooseThreePlayers",
+  "chooseCharacter",
+];
 
 /**
  * The pointing vote (Boomdandy): a card to every player, answered by tapping
@@ -19,6 +24,7 @@ export const POINTING = "pointAtPlayer";
 export const SEATS_TO_CHOOSE = {
   choosePlayer: 1,
   chooseTwoPlayers: 2,
+  chooseThreePlayers: 3,
   [POINTING]: 1,
 };
 
