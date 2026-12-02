@@ -50,6 +50,8 @@ const VIGOR_MINION = 0.1;
 const PITHAG_DEMON = 0.1;
 // characters who don't know their alignment, whatever their token says
 const UNAWARE_ALIGNMENT = ["ogre"];
+// characters told "you are" a character of another team who keep theirs
+const KEEPS_ALIGNMENT = ["alchemist"];
 // never dealt nor made in this fork
 const NEVER = ["drunk", "marionette"];
 
@@ -75,6 +77,7 @@ export const rulesOf = (ability = "") => {
 export const knowledgeOf = (player, cards, roleById) => {
   let role = player.role && player.role.id ? player.role : null;
   let alignment = role ? alignmentOf(role.team, player.alignmentIndex) : null;
+  const tokenId = role && role.id;
   // the Ogre doesn't learn their alignment from their token
   if (role && UNAWARE_ALIGNMENT.includes(role.id)) {
     alignment = alignmentOf(role.team, 0);
@@ -96,7 +99,10 @@ export const knowledgeOf = (player, cards, roleById) => {
         const told = part.roles.length && roleById(part.roles[0]);
         if (told && told.id) {
           role = told;
-          alignment = alignmentOf(told.team, 0);
+          // the Alchemist has a Minion's ability, and stays good
+          if (!KEEPS_ALIGNMENT.includes(tokenId)) {
+            alignment = alignmentOf(told.team, 0);
+          }
         }
         if (part.alignment) alignment = part.alignment;
       }
