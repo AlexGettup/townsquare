@@ -56,6 +56,8 @@ const KEEPS_ALIGNMENT = ["alchemist"];
 const BARBER_SWAPS = 0.95;
 // after the Hatter dies, an evil player keeps their character
 const HATTER_KEEPS = 0.5;
+// on a card with these, "you are" doesn't change their character
+const NOT_YOU_ARE = ["cerenovus", "boffin"];
 // never dealt nor made in this fork
 const NEVER = ["drunk", "marionette"];
 
@@ -95,9 +97,10 @@ export const knowledgeOf = (player, cards, roleById) => {
   let skipped = false;
   cards.forEach(({ card, choice }) => {
     if (!card) return;
-    // made mad by the Cerenovus: the character shown isn't theirs
+    // made mad by the Cerenovus, or the Boffin's borrowed ability: the
+    // character shown isn't theirs
     const madness = partsOf(card).some(({ roles }) =>
-      roles.includes("cerenovus"),
+      roles.some((id) => NOT_YOU_ARE.includes(id)),
     );
     partsOf(card).forEach((part) => {
       if (part.phrase === "youAre" && !madness) {
