@@ -512,6 +512,15 @@ export default (store) => {
           traits: person.traits,
         });
       }
+      // the Zealot votes for every nomination with 5 or more alive
+      // (travellers count)
+      const zealot =
+        !isExile &&
+        person &&
+        !player.isDead &&
+        person.me.role.id === "zealot" &&
+        alive.length >= 5;
+      if (zealot) yes = true;
       // the Butler only votes if their master does
       const master = !isExile && person ? butlerMaster(person.me) : null;
       if (yes && master !== null) {
