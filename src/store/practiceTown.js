@@ -120,7 +120,7 @@ export default (store) => {
   };
   const scriptRoles = () =>
     [...store.state.roles.values()].filter(
-      ({ team }) => team !== "traveller" && team !== "fabled",
+      ({ team }) => !["traveller", "fabled", "loric"].includes(team),
     );
   const day = () => store.state.grimoire.nightCount || 1;
   // the Vortox on the script, and nobody about to die yet: no execution

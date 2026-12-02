@@ -148,7 +148,7 @@ export default {
     // characters a player could name: the script's, without travellers
     scriptRoles() {
       return [...this.$store.state.roles.values()].filter(
-        ({ team }) => team !== "traveller" && team !== "fabled",
+        ({ team }) => !["traveller", "fabled", "loric"].includes(team),
       );
     },
   },

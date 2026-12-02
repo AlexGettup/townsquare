@@ -34,8 +34,12 @@ const STARPASS = { imp: 0.1 };
 const NAMES_GOOD = ["philosopher", "cerenovus", "pixie", "huntsman"];
 // characters that choose an evil one: the Courtier makes them drunk
 const NAMES_EVIL = ["courtier"];
-// characters that may only choose a character of these types
-const CHARACTER_TEAMS = { summoner: ["demon"] };
+// characters that may only choose a character of these types, with the
+// chance of each type
+const CHARACTER_TEAMS = {
+  summoner: { demon: 1 },
+  engineer: { demon: 0.6, minion: 0.4 },
+};
 // the Po, some nights, chooses no-one to choose 3 players the next
 const PO_CHARGE = 0.2;
 // evil characters that choose a player and a character at once
@@ -238,7 +242,7 @@ export const chooseSeats = (
 
 /**
  * The character they name with "choose a character": a role ID, or null.
- * scriptRoles: the script's characters, without travellers and Fabled.
+ * scriptRoles: the script's characters, without travellers, Fabled and Loric.
  */
 export const chooseCharacter = (
   me,
@@ -254,9 +258,14 @@ export const chooseCharacter = (
     return pairRole(me, { scriptRoles, random });
   }
   if (CHARACTER_TEAMS[role.id]) {
-    const allowed = notMine.filter(({ team }) =>
-      CHARACTER_TEAMS[role.id].includes(team),
+    // only the types on the script, then one of them by its chance
+    const chances = Object.entries(CHARACTER_TEAMS[role.id]).filter(([team]) =>
+      notMine.some((other) => other.team === team),
     );
+    let roll = random() * chances.reduce((sum, [, chance]) => sum + chance, 0);
+    const found = chances.find(([, chance]) => (roll -= chance) < 0);
+    const team = found ? found[0] : chances.length && chances[0][0];
+    const allowed = notMine.filter((other) => other.team === team);
     if (allowed.length) return pickOne(allowed, random).id;
   }
   // the Courtier: most likely the Demon, else a Minion
