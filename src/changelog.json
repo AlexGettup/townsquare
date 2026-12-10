@@ -1,5 +1,25 @@
 [
   {
+    "version": "3.49.0",
+    "date": "2026-12-10",
+    "title": {
+      "en": "Practice options under a cog, two taps to remove an NPC",
+      "es": "Opciones de práctica bajo un engranaje y dos toques para quitar un NPC"
+    },
+    "en": [
+      "Practice game: the badge in the top left is folded. A cog opens a list with Random nomination, Automatic and Personalities; a press outside closes it. On phones it shows only the icon and the cog",
+      "Side tabs (computers): pointing at a bluff or NPC token shows its ability over the tabs",
+      "Touch screens: removing an NPC or Loric takes two taps. The first shows what the character does; a second tap on the same one removes it",
+      "Phones lying down: a smaller game info box in the bottom right corner"
+    ],
+    "es": [
+      "Partida de práctica: la insignia de arriba a la izquierda va plegada. Un engranaje abre una lista con Nominación aleatoria, Automático y Personalidades; al tocar fuera se cierra. En móviles solo muestra el icono y el engranaje",
+      "Pestañas laterales (ordenadores): al señalar un farol o un NPC, su habilidad se muestra por encima de las pestañas",
+      "Pantallas táctiles: quitar un NPC o un Loric requiere dos toques. El primero muestra qué hace el personaje; un segundo toque sobre el mismo lo quita",
+      "Móviles en horizontal: un recuadro más pequeño con la información de la partida en la esquina inferior derecha"
+    ]
+  },
+  {
     "version": "3.48.0",
     "date": "2026-12-10",
     "title": {

@@ -4,7 +4,7 @@ Versions follow [Semantic Versioning](https://semver.org): a new feature bumps t
 version (3.1.0), fixes only bump the patch version (3.0.1). Version 3.0.0 is the first
 release of this fork; older versions belong to the original project.
 
-### Next version
+### Version 3.49.0
 
 - Side tabs (computers): pointing at a bluff or NPC token shows its ability over the tabs, which no longer cover its first words
 - Touch screens: removing an NPC or Loric takes two taps. The first shows what the character does (on upright phones, across the screen above the strip); a second tap on the same one removes it
