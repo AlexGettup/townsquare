@@ -31,12 +31,12 @@ reads (HTTP 418); its API answers:
 
 ## Publishing
 
-Work on your own branch and reach `develop` and `main` only through pull requests: your branch →
-`develop`, then `develop` → `main` to publish (`CONTRIBUTING.md` has the release steps). Merge them
-yourself only when the owner asks for it, once their checks are green. A push to `main` deploys the Worker, checks
-it serves `/live/`, publishes the app and tags `vX.Y.Z` by itself; follow the run in GitHub
-Actions and report the result.
+Work on your own branch off `main` and reach `main` only through a pull request. Merging into
+`main` publishes nothing. A release is its own pull request into `main` that bumps the version
+(`CONTRIBUTING.md` has the steps); merging it deploys the Worker, checks it serves `/live/`,
+publishes the app, tags `vX.Y.Z` and publishes the GitHub Release by itself: follow the run in
+GitHub Actions and report the result. Merge pull requests yourself only when the owner asks for
+it, once their checks are green.
 
-Every PR to `develop` or `main` must touch `CHANGELOG.md` (a CI check). A change merged before its
-release (one with nothing for players, say) goes under `### Next version` at the top, which the
-release folds into its entry.
+Every PR to `main` must touch `CHANGELOG.md` (a CI check): each change adds its line under
+`### Next version` at the top, which the next release turns into its `### Version X.Y.Z` entry.
