@@ -4,7 +4,7 @@ Versions follow [Semantic Versioning](https://semver.org): a new feature bumps t
 version (3.1.0), fixes only bump the patch version (3.0.1). Version 3.0.0 is the first
 release of this fork; older versions belong to the original project.
 
-### Next version
+### Version 3.46.0
 
 - Computers (and any screen lying down): voice chat, text chat, demon bluffs and NPCs move into tabs on the left edge, like the official app. Tapping a tab slides its panel out over the town square, one at a time; tapping it again closes it. The text chat picks the conversation from a drop-down instead of a row of buttons. Joining the voice chat on a computer opens its panel
 - Phones upright: the strip at the bottom keeps its place with the new look (dark tabs hanging below the panel); the chat tab is now called "Text"
