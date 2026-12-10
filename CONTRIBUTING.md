@@ -60,6 +60,8 @@ To release, on a `feature/release-x.y.z` branch off `develop`:
 5. The deploy tags the release by itself (`vx.y.z`, from `package.json`) on the commit it
    published, once the Worker and the app went out. If that version is tagged on another
    commit already (the version wasn't bumped), the tag stays and the deploy warns.
+   Then it publishes a GitHub Release for that tag (and for any older tag that has none), with
+   its `CHANGELOG.md` entry as the notes.
 
 ## Development Setup
 

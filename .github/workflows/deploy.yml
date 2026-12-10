@@ -103,3 +103,22 @@ jobs:
           elif [ "$tagged" != "$GITHUB_SHA" ]; then
             echo "::warning::$tag already exists on another commit ($tagged): was the version bumped? The tag was left as it was"
           fi
+
+      # and give every tag without a GitHub Release one, with its CHANGELOG.md
+      # entry as the notes; oldest first, so the newest one ends up as "Latest"
+      - name: Publish the GitHub Releases 📣
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          existing=$(gh release list --limit 1000 --json tagName --jq '.[].tagName')
+          tags=$(git ls-remote --tags origin 'refs/tags/v*' | grep -v '\^{}$' | sed 's|.*refs/tags/||' | sort -V)
+          for tag in $tags; do
+            if echo "$existing" | grep -qx "$tag"; then continue; fi
+            awk -v h="### Version ${tag#v}" '$0 == h { f = 1; next } f && /^### / { exit } f' CHANGELOG.md > release-notes.md
+            if ! grep -q '[^[:space:]]' release-notes.md; then
+              echo "::warning::$tag has no entry in CHANGELOG.md: no GitHub Release made for it"
+              continue
+            fi
+            gh release create "$tag" --verify-tag --title "Version ${tag#v}" --notes-file release-notes.md
+          done

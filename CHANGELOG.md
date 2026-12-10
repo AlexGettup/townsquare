@@ -4,6 +4,10 @@ Versions follow [Semantic Versioning](https://semver.org): a new feature bumps t
 version (3.1.0), fixes only bump the patch version (3.0.1). Version 3.0.0 is the first
 release of this fork; older versions belong to the original project.
 
+### Next version
+
+- Deploys: after tagging a release, the deploy also publishes it as a GitHub Release, with its `CHANGELOG.md` entry as the notes, and makes the ones missing for older tags
+
 ### Version 3.55.0
 
 - Characters: opening the options menu closes the Characters panel and hides its tab, which used to show over the menu (and on phones lying down the panel starts below the top buttons)
