@@ -565,6 +565,8 @@
       "follower": "Seguidor"
     },
     "leave": "Salir",
+    "leaveFull": "Salir de la práctica",
+    "options": "Opciones de la práctica",
     "leaveConfirm": "¿Salir de la práctica? Se borra la partida de prueba.",
     "sees": "Lo que ve {name}",
     "count": "Y {count} más después de esta",

@@ -9,6 +9,7 @@ release of this fork; older versions belong to the original project.
 - Side tabs (computers): pointing at a bluff or NPC token shows its ability over the tabs, which no longer cover its first words
 - Touch screens: removing an NPC or Loric takes two taps. The first shows what the character does (on upright phones, across the screen above the strip); a second tap on the same one removes it
 - Phones lying down: a smaller game info box in the bottom right corner
+- Practice game: the badge in the top left is folded. A cog opens a list with Random nomination, Automatic and Personalities (a check marks the ones on, and a dot on the cog while it's folded); a press outside closes it. On phones the badge shows only the icon and the cog, and "Leave practice" moves to the end of the list
 
 ### Version 3.48.0
 
