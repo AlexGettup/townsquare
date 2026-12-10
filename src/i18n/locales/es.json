@@ -70,6 +70,8 @@
     "pointingHint": "Todos señalan a un jugador (Boomdandy)"
   },
   "voice": {
+    "chats": "Chats",
+    "here": "Estás aquí",
     "title": "Chat de voz",
     "join": "Unirse al chat de voz",
     "connecting": "Conectando…",
@@ -136,6 +138,7 @@
     },
     "reportSent": "Informe enviado. ¡Gracias!",
     "help": {
+      "short": "¿Problemas con la voz?",
       "title": "Problemas con el chat de voz",
       "hint": "Si no oyes a alguien, no te oyen o algo falla, prueba esto. Cada opción manda a los logs del servidor lo que ve tu dispositivo (nunca audio), para encontrar la causa.",
       "reconnect": "Reconectar el chat de voz",

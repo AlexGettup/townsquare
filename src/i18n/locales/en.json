@@ -70,6 +70,8 @@
     "pointingHint": "Everyone points at a player (Boomdandy)"
   },
   "voice": {
+    "chats": "Chats",
+    "here": "You are here",
     "title": "Voice Chat",
     "join": "Join Voice Chat",
     "connecting": "Connecting…",
@@ -136,6 +138,7 @@
     },
     "reportSent": "Report sent. Thanks!",
     "help": {
+      "short": "Voice chat problems?",
       "title": "Voice chat problems",
       "hint": "If you can't hear someone, they can't hear you or something fails, try this. Each option sends the server logs what your device sees (never audio), to find the cause.",
       "reconnect": "Reconnect the voice chat",
