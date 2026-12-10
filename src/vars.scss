@@ -14,12 +14,12 @@ $voice-speaking: #3ddc84;
 @mixin side-panel {
   position: fixed;
   left: 0;
-  top: var(--side-top);
+  top: var(--side-panel-top, var(--side-top));
   right: auto;
   bottom: auto;
   width: var(--side-w);
   max-width: calc(100vw - 50px);
-  max-height: calc(var(--app-height) - var(--side-top) - 16px);
+  max-height: calc(var(--app-height) - 20px);
   margin: 0;
   padding: 10px 14px 10px calc(var(--side-tabs) + 12px);
   background: var(--side-bg);

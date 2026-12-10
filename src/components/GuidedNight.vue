@@ -607,6 +607,12 @@ h4 {
   max-height: 4.6em;
   overflow-y: auto;
 }
+// computers: room for the longer texts without scrolling
+@media (orientation: landscape) and (min-height: 600px) {
+  .guided-night:not(.docked) .reminder {
+    max-height: 40vh;
+  }
+}
 
 .warning {
   margin: 0 0 6px;
