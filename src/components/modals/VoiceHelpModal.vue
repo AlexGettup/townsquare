@@ -54,8 +54,7 @@ import { mapGetters, mapMutations, mapState } from "vuex";
 import Modal from "./Modal";
 
 /**
- * Voice chat trouble (the warning button beside the microphone on computers,
- * the menu's Audio tab and the voice panel's footer): receive
+ * Voice chat trouble (the menu's Audio tab and the voice panel's footer): receive
  * everyone again, reconnect, or tell what went wrong. Each one sends the
  * voice server's logs what this device sees (never any audio).
  */

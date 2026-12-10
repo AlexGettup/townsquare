@@ -1,15 +1,5 @@
 <template>
   <span class="voice-buttons" v-if="voice.isAvailable && session.sessionId">
-    <!-- trouble: receive everyone again, reconnect or report it. Phones and
-         tablets find it in the menu's Audio tab (and the voice panel) -->
-    <span
-      v-if="!isTouch"
-      class="voice-button help"
-      @click="toggleModal('voiceHelp')"
-      :title="$t('voice.help.title')"
-    >
-      <font-awesome-icon icon="exclamation-triangle" />
-    </span>
     <!-- our microphone, like the official app: joins voice, then mutes and
          unmutes it -->
     <span
@@ -28,16 +18,12 @@
 
 <script>
 import { mapGetters, mapState } from "vuex";
-import { isTouchScreen } from "../touch";
 
 /**
- * Top right, beside the options cog: the voice chat's problems button and our
- * own microphone. The voice panel itself opens from its tab (PanelTabs.vue).
+ * Top right, beside the options cog: our own microphone. Voice trouble is in
+ * the menu's Audio tab. The voice panel itself opens from its tab (PanelTabs.vue).
  */
 export default {
-  data() {
-    return { isTouch: isTouchScreen() };
-  },
   computed: {
     icon: function () {
       if (!this.isConnected) return "headset";
@@ -55,9 +41,6 @@ export default {
       if (this.voice.status === "connecting") return;
       if (this.isConnected) this.$store.dispatch("voice/toggleMute");
       else this.$store.dispatch("voice/join");
-    },
-    toggleModal(name) {
-      this.$store.commit("toggleModal", name);
     },
   },
 };
@@ -94,12 +77,6 @@ export default {
 
   &:hover {
     color: red;
-  }
-  &.help {
-    color: #ffb347;
-    &:hover {
-      color: red;
-    }
   }
   &.status-connecting {
     animation: blink 1s infinite;

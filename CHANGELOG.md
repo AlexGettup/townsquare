@@ -7,7 +7,7 @@ release of this fork; older versions belong to the original project.
 ### Next version
 
 - Menu: a new Audio tab (headphones icon) gathers "Mute sounds", background noise, microphone and speaker, and "Voice chat problems" (receive again, reconnect, report). The Settings tab keeps the rest
-- Phones and tablets: the voice problems button beside the microphone is gone; it's in the Audio tab and at the bottom of the voice panel. Computers keep it
+- The voice problems button beside the microphone is gone: it's in the Audio tab and at the bottom of the voice panel
 
 ### Version 3.50.0
 

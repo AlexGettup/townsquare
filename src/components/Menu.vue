@@ -90,7 +90,7 @@
     >
       <font-awesome-icon icon="address-card" />
     </span>
-    <!-- voice chat: problems and our microphone, beside the cog -->
+    <!-- voice chat: our microphone, beside the cog -->
     <VoiceButtons />
     <div class="menu" ref="menu" :class="{ open: grimoire.isMenuOpen }">
       <font-awesome-icon icon="cog" @click="toggleMenu" />
