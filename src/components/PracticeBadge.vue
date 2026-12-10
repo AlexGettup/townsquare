@@ -23,6 +23,10 @@
           v-if="!open && (practice.auto || practice.showPersonalities)"
         ></i>
       </span>
+      <!-- computers: always at hand; phones: inside the cog's list -->
+      <span class="leave" v-if="!viewing" @click="leave">
+        {{ $t("practice.leave") }}
+      </span>
     </span>
     <span
       class="back"
@@ -70,7 +74,7 @@
           v-if="practice.showPersonalities"
         />
       </li>
-      <li class="leave" @click="leave">
+      <li class="leave phone-only" @click="leave">
         <font-awesome-icon icon="door-open" />
         {{ $t("practice.leaveFull") }}
       </li>
@@ -83,8 +87,8 @@ import { mapGetters, mapState } from "vuex";
 
 /**
  * Top left corner during a practice game (where voice goes in a live one):
- * says it's practice, and a cog folds its options (random nomination,
- * automatic players, personalities, leave).
+ * says it's practice, leaves it, and a cog folds its rarely used options
+ * (random nomination, automatic players, personalities; leaving on phones).
  */
 export default {
   data() {
@@ -161,8 +165,24 @@ export default {
     width: max-content;
     padding: 4px 10px;
 
-    .head > .label {
+    .head > .label,
+    .head > .leave {
       display: none;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .phone-only {
+      display: none !important;
+    }
+  }
+
+  .head > .leave {
+    cursor: pointer;
+    text-decoration: underline;
+    opacity: 0.85;
+    &:hover {
+      color: red;
     }
   }
 
