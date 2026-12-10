@@ -88,6 +88,7 @@ Ideas move from here to a `feature/<name>` branch once we decide to build them.
   single button to deal the characters
 - **3.45.0** Info cards for 39 more characters and "Choose 3 players" cards; practice characters
   follow more of their rules
+- **3.46.0** Voice, text chat, bluffs and NPCs in tabs on the left edge on computers
 
 ## Planned
 

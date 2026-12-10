@@ -8,3 +8,25 @@ $traveller: #cc04ff;
 
 // voice chat
 $voice-speaking: #3ddc84;
+
+// the look the side panels share (landscape), included by each panel's own
+// component (PanelTabs.vue sets the variables): dark, over the town square, against the left edge
+@mixin side-panel {
+  position: fixed;
+  left: 0;
+  top: var(--side-top);
+  right: auto;
+  bottom: auto;
+  width: var(--side-w);
+  max-width: calc(100vw - 50px);
+  max-height: calc(var(--app-height) - var(--side-top) - 16px);
+  margin: 0;
+  padding: 10px 14px 10px calc(var(--side-tabs) + 12px);
+  background: var(--side-bg);
+  border: var(--side-border);
+  border-left: 0;
+  border-radius: 0 10px 10px 0;
+  box-shadow: 0 0 20px black;
+  filter: none;
+  transform: none;
+}

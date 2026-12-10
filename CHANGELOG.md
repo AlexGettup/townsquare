@@ -4,6 +4,12 @@ Versions follow [Semantic Versioning](https://semver.org): a new feature bumps t
 version (3.1.0), fixes only bump the patch version (3.0.1). Version 3.0.0 is the first
 release of this fork; older versions belong to the original project.
 
+### Version 3.46.0
+
+- Computers (and any screen lying down): voice chat, text chat, demon bluffs and NPCs move into tabs on the left edge, like the official app. Tapping a tab slides its panel out over the town square, one at a time; tapping it again closes it. The text chat picks the conversation from a drop-down instead of a row of buttons. Joining the voice chat on a computer opens its panel
+- Phones upright: the strip at the bottom keeps its place with the new look (dark tabs hanging below the panel); the chat tab is now called "Text"
+- The app no longer stays blank in browsers without the audio worklets voice chat needs (Firefox on a page without https): the noise suppression library loads only when voice starts
+
 ### Version 3.45.0
 
 - Info cards: a new "Choose 3 players" choice in the card composer, next to 1 and 2 players. The Worker accepts 3 seats in the answer. The practice Po answers 3 on the card when charged, and the Al-Hadikhia's default card asks for 3

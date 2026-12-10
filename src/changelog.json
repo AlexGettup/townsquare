@@ -1,5 +1,23 @@
 [
   {
+    "version": "3.46.0",
+    "date": "2026-12-10",
+    "title": {
+      "en": "Side tabs for voice, text chat, bluffs and NPCs",
+      "es": "Pestañas laterales para voz, chat de texto, faroles y NPCs"
+    },
+    "en": [
+      "Computers: voice chat, text chat, demon bluffs and NPCs move into tabs on the left edge. Tapping a tab slides its panel out over the town square, one at a time; tapping it again closes it. The text chat picks the conversation from a drop-down. Joining the voice chat on a computer opens its panel",
+      "Phones upright: the strip at the bottom keeps its place with the new look; the chat tab is now called \"Text\"",
+      "The app no longer stays blank in browsers that can't run voice chat: the noise suppression loads only when voice starts"
+    ],
+    "es": [
+      "Ordenadores: el chat de voz, el chat de texto, los faroles del demonio y los NPCs pasan a pestañas en el borde izquierdo. Al tocar una pestaña, su panel se despliega sobre la plaza, de uno en uno; al tocarla otra vez se cierra. El chat de texto elige la conversación en un desplegable. Al unirse al chat de voz en un ordenador se abre su panel",
+      "Móviles en vertical: la franja de abajo sigue en su sitio con el nuevo aspecto; la pestaña del chat ahora se llama \"Texto\"",
+      "La app ya no se queda en blanco en navegadores que no pueden usar el chat de voz: la supresión de ruido se carga solo al empezar la voz"
+    ]
+  },
+  {
     "version": "3.45.0",
     "date": "2026-12-02",
     "title": {
