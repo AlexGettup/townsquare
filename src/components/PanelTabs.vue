@@ -127,6 +127,12 @@ export default {
       }
       if (this.bluffsTab) tabs.push(this.bluffsTab);
       if (this.npcsTab) tabs.push(this.npcsTab);
+      if (this.roles.size) {
+        tabs.push({
+          id: "characters",
+          label: this.$t("townSquare.charactersTab"),
+        });
+      }
       return tabs;
     },
     // landscape screens
@@ -186,6 +192,8 @@ export default {
       "npcs",
       "isGuidedNightShown",
       "sideTab",
+      "roles",
+      "characterSheetRequest",
     ]),
     ...mapState("players", ["players"]),
     ...mapGetters("chat", ["totalUnread"]),
@@ -217,6 +225,18 @@ export default {
     },
     isChatShown() {
       this.syncChat();
+    },
+    // upright: the menu's button or the R key opens the characters tab, or
+    // folds the strip when it's showing
+    characterSheetRequest() {
+      if (this.isPortrait) {
+        if (this.current === "characters" && this.isOpen) {
+          this.isOpen = false;
+          this.save();
+        } else {
+          this.select("characters");
+        }
+      }
     },
     // the chat shows up when joining a game: closed until its tab opens
     hasChat() {

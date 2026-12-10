@@ -194,6 +194,12 @@ export default new Vuex.Store({
     // null on upright screens, where the strip at the bottom is used instead
     // (PanelTabs.vue)
     sideTab: null,
+    // the characters panel on the right edge (landscape): 0 closed, 1 the
+    // names, 2 with the abilities
+    characterSheet: 0,
+    // bumped by the menu's button and the R key: the characters panel, or
+    // on upright screens its tab in the strip, opens or closes
+    characterSheetRequest: 0,
     otherTravellers: getTravellersNotInEdition(),
     otherNpcs: getNpcs(),
     jinxes,
@@ -310,6 +316,12 @@ export default new Vuex.Store({
     },
     setGuidedNightShown(state, isShown) {
       state.isGuidedNightShown = isShown;
+    },
+    setCharacterSheet(state, step) {
+      state.characterSheet = step;
+    },
+    requestCharacterSheet(state) {
+      state.characterSheetRequest++;
     },
     setSideTab(state, tab) {
       state.sideTab = tab;
