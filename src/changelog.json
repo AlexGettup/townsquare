@@ -1,5 +1,21 @@
 [
   {
+    "version": "3.51.0",
+    "date": "2026-12-10",
+    "title": {
+      "en": "Audio tab in the menu",
+      "es": "Pestaña de audio en el menú"
+    },
+    "en": [
+      "Menu: a new Audio tab (headphones icon) gathers \"Mute sounds\", background noise, microphone and speaker, and \"Voice chat problems\". The Settings tab keeps the rest",
+      "The voice problems button beside the microphone is gone: it's in the Audio tab and at the bottom of the voice panel"
+    ],
+    "es": [
+      "Menú: una nueva pestaña Audio (icono de auriculares) reúne \"Silenciar sonidos\", el ruido de fondo, el micrófono y el altavoz, y \"Problemas con el chat de voz\". La pestaña Ajustes conserva el resto",
+      "El botón de problemas de voz junto al micrófono desaparece: está en la pestaña Audio y al final del panel de voz"
+    ]
+  },
+  {
     "version": "3.50.0",
     "date": "2026-12-10",
     "title": {
