@@ -160,7 +160,8 @@
     "privateConversation": "Conversación privada"
   },
   "alerts": {
-    "newInfo": "Nueva información"
+    "newInfo": "Nueva información",
+    "newMessage": "Mensaje nuevo"
   },
   "sendCharacter": {
     "title": "Enviar su personaje a {name}",

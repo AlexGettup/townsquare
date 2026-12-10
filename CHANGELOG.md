@@ -4,6 +4,12 @@ Versions follow [Semantic Versioning](https://semver.org): a new feature bumps t
 version (3.1.0), fixes only bump the patch version (3.0.1). Version 3.0.0 is the first
 release of this fork; older versions belong to the original project.
 
+### Version 3.52.0
+
+- Text chat: messages that come in with its tab closed show the number on the Text tab again (it stayed at zero after joining a game), and the browser tab's title says "New message" while the game is in the background
+- Phones: the reminder list scrolls up to its first row again; with many reminders the top rows were cut off under the title
+- Practice game: votes go at half a second per hand when the practice starts (+/− still change it); when it ends, the previous speed comes back
+
 ### Version 3.51.0
 
 - Menu: a new Audio tab (headphones icon) gathers "Mute sounds", background noise, microphone and speaker, and "Voice chat problems" (receive again, reconnect, report). The Settings tab keeps the rest
