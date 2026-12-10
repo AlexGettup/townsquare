@@ -4,6 +4,10 @@ Versions follow [Semantic Versioning](https://semver.org): a new feature bumps t
 version (3.1.0), fixes only bump the patch version (3.0.1). Version 3.0.0 is the first
 release of this fork; older versions belong to the original project.
 
+### Next version
+
+- Town square: each seat has a square picture on the outer side of the circle, like botc.app, with the name on it, and the character tokens sit closer together around the centre. Players choose their picture from their seat's menu ("Choose avatar"), and the storyteller can set any seat's; the choice syncs to everyone and is remembered on that device for the next games. The pictures are 34 public-domain cat photos (CC0, from Wikimedia Commons). On phones the circle sits higher so names aren't covered
+
 ### Version 3.54.0
 
 - Characters: a "Characters" tab on the right edge, like the official app, replaces the full-screen character reference. It opens a narrow parchment panel with each character's icon and name (with the English name in Spanish), grouped by team; a tap widens it to show the abilities and the jinxes under the script's title. On upright phones it's a tab in the bottom strip. The card button and the R key open and close it

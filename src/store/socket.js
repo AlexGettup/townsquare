@@ -342,6 +342,9 @@ class LiveSession {
       case "pronouns":
         this._updatePlayerPronouns(params);
         break;
+      case "avatar":
+        this._updatePlayerAvatar(params);
+        break;
       case "name":
         this._updatePlayerName(params);
         break;
@@ -463,6 +466,7 @@ class LiveSession {
       hasTwoVotes: player.hasTwoVotes,
       handRaised: player.handRaised,
       pronouns: player.pronouns,
+      avatar: player.avatar || "",
       hasNominated: !!player.hasNominated,
       wasNominated: !!player.wasNominated,
       ...(player.role && player.role.team === "traveller"
@@ -554,6 +558,7 @@ class LiveSession {
         "hasTwoVotes",
         "handRaised",
         "pronouns",
+        "avatar",
         "hasNominated",
         "wasNominated",
       ].forEach((property) => {
@@ -872,6 +877,24 @@ class LiveSession {
   }
 
   /**
+   * Publish the picture a player chose for their seat
+   * @param player
+   * @param value
+   * @param isFromSockets
+   */
+  sendPlayerAvatar({ player, value, isFromSockets }) {
+    // like pronouns: only the seated player or the storyteller, and not
+    // again for what came from the sockets layer
+    if (
+      isFromSockets ||
+      (this._isSpectator && this._store.state.session.playerId !== player.id)
+    )
+      return;
+    const index = this._store.state.players.players.indexOf(player);
+    this._send("avatar", [index, value]);
+  }
+
+  /**
    * Publish a player name update
    * @param player
    * @param value
@@ -902,6 +925,23 @@ class LiveSession {
       player,
       property: "handRaised",
       value,
+      isFromSockets: true,
+    });
+  }
+
+  /**
+   * Update a seat's picture based on incoming data.
+   * @param index
+   * @param value
+   * @private
+   */
+  _updatePlayerAvatar([index, value]) {
+    const player = this._store.state.players.players[index];
+    if (!player) return;
+    this._store.commit("players/update", {
+      player,
+      property: "avatar",
+      value: typeof value === "string" ? value : "",
       isFromSockets: true,
     });
   }
@@ -1586,6 +1626,8 @@ export default (store) => {
           session.sendHandRaised(payload);
         } else if (payload.property === "pronouns") {
           session.sendPlayerPronouns(payload);
+        } else if (payload.property === "avatar") {
+          session.sendPlayerAvatar(payload);
         } else if (payload.property === "name") {
           session.sendPlayerName(payload);
         } else {

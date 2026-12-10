@@ -1,0 +1,17 @@
+// Pictures players can choose for their seat: square images in
+// assets/avatars, named by their id (cat-01.webp…). Only free pictures made by
+// people (public domain), see assets/avatars/SOURCES.md.
+const images = require.context("./assets/avatars", false, /\.webp$/);
+
+/** Ids of every picture, in order */
+export const AVATARS = images
+  .keys()
+  .map((key) => key.replace(/^\.\/(.*)\.webp$/, "$1"))
+  .sort();
+
+/**
+ * URL of a picture, or "" if there is no such one (an old or unknown id)
+ * @param id
+ */
+export const avatarUrl = (id) =>
+  id && AVATARS.includes(id) ? images(`./${id}.webp`) : "";

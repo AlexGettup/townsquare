@@ -115,6 +115,7 @@
 
     <ReminderModal :player-index="selectedPlayer"></ReminderModal>
     <NoteModal :player-index="selectedPlayer"></NoteModal>
+    <AvatarModal :player-index="selectedPlayer"></AvatarModal>
     <SendCharacterModal :player-index="selectedPlayer"></SendCharacterModal>
     <RoleModal :player-index="selectedPlayer"></RoleModal>
   </div>
@@ -126,6 +127,7 @@ import Player from "./Player";
 import Token from "./Token";
 import ReminderModal from "./modals/ReminderModal";
 import NoteModal from "./modals/NoteModal";
+import AvatarModal from "./modals/AvatarModal";
 import SendCharacterModal from "./modals/SendCharacterModal";
 import RoleModal from "./modals/RoleModal";
 import { isTouchScreen } from "../touch";
@@ -150,6 +152,7 @@ export default {
     RoleModal,
     ReminderModal,
     NoteModal,
+    AvatarModal,
     SendCharacterModal,
   },
   computed: {
@@ -225,6 +228,10 @@ export default {
     openReminderModal(playerIndex) {
       this.selectedPlayer = playerIndex;
       this.$store.commit("toggleModal", "reminder");
+    },
+    openAvatarModal(playerIndex) {
+      this.selectedPlayer = playerIndex;
+      this.$store.commit("toggleModal", "avatar");
     },
     openNoteModal(playerIndex) {
       this.selectedPlayer = playerIndex;
@@ -376,29 +383,27 @@ export default {
   list-style: none;
   margin: 0;
   // the tokens are sized from these, see Player.vue: the circle's diameter, and
-  // what to leave for a name, from its height: it follows the text size
-  --circle-size: calc(100vmin - 40px);
-  --name-room: calc((1.44em + 6px) * 0.8);
-  @media (orientation: landscape) {
-    // the names of the top half go above their tokens: a name's height off
-    // the circle (with room for pronouns), moved down to leave it at the top
-    --circle-size: calc(100vmin - 40px - (2em + 6px));
-    height: calc(100% - (2em + 6px));
-    margin-top: calc(2em + 6px);
-  }
+  // what to leave for a name between them (none: names go on the pictures)
+  --name-room: 0px;
+  // seats like the official app: the tokens make the inner ring, the
+  // pictures and names (Player.vue) go round them, so the circle of tokens
+  // takes only part of the room
+  --ring: 0.64;
+  --circle-size: calc((100vmin - 40px) * var(--ring));
+  height: calc(100% * var(--ring));
 
   @media (orientation: portrait) {
-    height: 100vw;
-    --circle-size: 100vmin;
+    --ring: 0.66;
+    height: calc(100vw * var(--ring));
+    --circle-size: calc(100vmin * var(--ring));
   }
   // above the strip of panels (PanelTabs.vue): the whole width, unless
-  // the screen is too short for it, leaving room for the menu buttons and
-  // the names above the top tokens
+  // the screen is too short for it, leaving room for the menu buttons
   @media (orientation: portrait) {
     .has-dock & {
-      --circle-size: min(
-        100vw,
-        var(--app-height) - var(--dock-space, 0px) - 50px - 24px
+      --circle-size: calc(
+        min(100vw, var(--app-height) - var(--dock-space, 0px) - 50px) *
+          var(--ring)
       );
       height: var(--circle-size);
     }
@@ -546,17 +551,14 @@ export default {
         }
       }
 
-      // top half of the circle: the name goes above the token, on the outer
-      // side like the official app, so the reminders sit right next to it
-      @if $rot < 90 or $rot > 270 {
-        .player > .name {
-          position: absolute;
-          top: auto;
-          bottom: 100%;
-          margin-bottom: 5px;
-          right: auto;
-          left: 50%;
-          transform: translateX(-50%);
+      // the seat's picture goes outwards from the token, its name on the
+      // picture's outer side: above it in the top half, below it otherwise
+      > .player {
+        --out-x: #{math.sin($rot * 1deg)};
+        --out-y: #{-1 * math.cos($rot * 1deg)};
+        @if $rot < 90 or $rot > 270 {
+          --name-side: -1;
+          --name-shift: calc(-100% + 6px);
         }
       }
 
@@ -593,13 +595,26 @@ export default {
   }
 }
 
-// computers, from 13 players: tokens a bit smaller, or the names would run
-// into the neighbouring tokens (the zoom in the menu still adds to it)
-@for $i from 13 through 20 {
-  .circle.size-#{$i} {
-    @media (orientation: landscape) {
-      --token-scale: 0.85;
-    }
+// many players: smaller tokens, and smaller pictures round them, so the circle
+// of tokens can take more of the room
+.circle {
+  &.size-11,
+  &.size-12 {
+    --ring: 0.66;
+  }
+  &.size-13,
+  &.size-14 {
+    --ring: 0.7;
+  }
+  &.size-15,
+  &.size-16,
+  &.size-17 {
+    --ring: 0.74;
+  }
+  &.size-18,
+  &.size-19,
+  &.size-20 {
+    --ring: 0.78;
   }
 }
 

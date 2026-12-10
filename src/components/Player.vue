@@ -42,6 +42,13 @@
         'alignment-' + shownAlignment,
       ]"
     >
+      <!-- The player's picture, outwards from the token like the official app -->
+      <div
+        class="avatar"
+        :class="{ empty: !avatarImage }"
+        :style="avatarImage ? { backgroundImage: `url(${avatarImage})` } : {}"
+        @click="isMenuOpen = !isMenuOpen"
+      ></div>
       <div class="shroud" @click="onTokenTap"></div>
       <div class="life" @click="onTokenTap"></div>
 
@@ -311,6 +318,10 @@
                 <font-awesome-icon icon="venus-mars" />
                 {{ $t("player.changePronouns") }}
               </li>
+              <li @click="openAvatar" v-if="hasAvatars">
+                <font-awesome-icon icon="image" />
+                {{ $t("player.changeAvatar") }}
+              </li>
               <li @click="cycleVoteValue">
                 <font-awesome-icon
                   icon="sign-language"
@@ -402,6 +413,10 @@
               <li @click="changePronouns">
                 <font-awesome-icon icon="venus-mars" />
                 {{ $t("player.changePronouns") }}
+              </li>
+              <li @click="openAvatar" v-if="hasAvatars">
+                <font-awesome-icon icon="image" />
+                {{ $t("player.changeAvatar") }}
               </li>
               <li @click="changeName" v-if="session.allowSelfNaming">
                 <font-awesome-icon icon="user-edit" />
@@ -574,6 +589,7 @@
 import { isTouchScreen } from "../touch";
 import BottomSheet from "./BottomSheet";
 import Token from "./Token";
+import { AVATARS, avatarUrl } from "../avatars";
 import { mapGetters, mapState } from "vuex";
 import peerNames from "../voice/peerNames";
 import VoiceVolume from "./VoiceVolume";
@@ -638,6 +654,21 @@ export default {
     },
   },
   computed: {
+    /**
+     * The picture chosen by the player, if it is one we have
+     */
+    avatarImage() {
+      return avatarUrl(this.player.avatar);
+    },
+    isMySeat() {
+      return (
+        this.session.isSpectator && this.player.id === this.session.playerId
+      );
+    },
+    // no pictures yet: nothing to choose
+    hasAvatars() {
+      return AVATARS.length > 0;
+    },
     ...mapState("players", ["players"]),
     ...mapState(["grimoire", "session", "voice", "chat", "practice"]),
     // practice: this made-up player's personality, when the storyteller
@@ -890,6 +921,26 @@ export default {
     };
   },
   watch: {
+    // your seat: bring back the picture you chose in earlier games (it
+    // replaces one left by whoever sat there before)
+    isMySeat: {
+      immediate: true,
+      handler(isMine) {
+        if (!isMine) return;
+        let saved = "";
+        try {
+          saved = localStorage.getItem("avatar") || "";
+        } catch (e) {
+          return;
+        }
+        if (!AVATARS.includes(saved) || saved === this.player.avatar) return;
+        this.$store.commit("players/update", {
+          player: this.player,
+          property: "avatar",
+          value: saved,
+        });
+      },
+    },
     isMenuOpen(isOpen) {
       if (!isOpen) this.submenu = null;
     },
@@ -1070,6 +1121,10 @@ export default {
     addReminder() {
       this.isMenuOpen = false;
       this.$emit("trigger", ["openReminderModal"]);
+    },
+    openAvatar() {
+      this.isMenuOpen = false;
+      this.$emit("trigger", ["openAvatarModal"]);
     },
     openNote() {
       this.isMenuOpen = false;
@@ -1794,6 +1849,66 @@ li.picking-seat .reminderHoverTarget {
 
 .player.you .seat {
   color: $townsfolk;
+}
+
+/***** Player picture, and the name on its outer side (TownSquare.vue sets
+the direction outwards for each seat: --out-x, --out-y, --name-side) *****/
+.circle .player {
+  // the picture's side, and how far its centre is from the token's centre,
+  // in token widths
+  --avatar: 1.27;
+  --reach: 0.85;
+
+  > .avatar {
+    position: absolute;
+    top: 0;
+    left: calc(50% + var(--out-x) * var(--reach) * 100% - var(--avatar) * 50%);
+    // margins in % follow the width, like everything here
+    margin-top: calc(
+      50% + var(--out-y) * var(--reach) * 100% - var(--avatar) * 50%
+    );
+    width: calc(var(--avatar) * 100%);
+    aspect-ratio: 1;
+    border: 3px solid black;
+    border-radius: 6px;
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.7);
+    background: center / cover no-repeat;
+    pointer-events: all;
+    cursor: pointer;
+    transition: filter 300ms;
+
+    // no picture chosen: a silhouette
+    &.empty {
+      background-image: radial-gradient(
+          circle at 50% 38%,
+          #8d82a6 0 17%,
+          transparent 18%
+        ),
+        radial-gradient(ellipse at 50% 100%, #8d82a6 0 38%, transparent 39%),
+        linear-gradient(#3b3350, #231d33);
+    }
+  }
+  &.dead > .avatar {
+    filter: grayscale(1) brightness(0.6);
+  }
+  &.away > .avatar {
+    filter: brightness(0.4) grayscale(0.6);
+  }
+
+  > .name {
+    position: absolute;
+    top: 0;
+    right: auto;
+    left: calc(50% + var(--out-x) * var(--reach) * 100%);
+    margin-top: calc(
+      50% + var(--out-y) * var(--reach) * 100% + var(--name-side, 1) *
+        var(--avatar) * 50%
+    );
+    transform: translate(-50%, var(--name-shift, -6px));
+    --name-width: calc(var(--avatar) * 100% + 8px);
+    font-size: 100%;
+    z-index: 3;
+  }
 }
 
 /***** Player name *****/

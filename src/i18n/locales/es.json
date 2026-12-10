@@ -350,6 +350,7 @@
     "changeRole": "Cambiar personaje",
     "sendCharacter": "Enviar su personaje",
     "changePronouns": "Cambiar pronombres",
+    "changeAvatar": "Elegir avatar",
     "rename": "Renombrar",
     "voteValue": "Voto: {value}",
     "movePlayer": "Mover jugador",
@@ -470,6 +471,11 @@
       "placeholder": "Dice ser el Chef, vio un 1…",
       "hint": "Solo la ves tú. Se guarda en este dispositivo.",
       "clearAll": "Borrar todas las notas"
+    },
+    "avatar": {
+      "title": "Elige tu avatar",
+      "none": "Sin avatar",
+      "credit": "Imágenes de dominio público, de Wikimedia Commons"
     },
     "reminder": {
       "title": "Elige una ficha de recordatorio:",
