@@ -1,5 +1,23 @@
 [
   {
+    "version": "3.52.0",
+    "date": "2026-12-10",
+    "title": {
+      "en": "Text chat notifications back, faster practice votes",
+      "es": "Vuelven los avisos del chat de texto y votaciones de práctica más rápidas"
+    },
+    "en": [
+      "Text chat: messages that come in with its tab closed show the number on the Text tab again, and the browser tab's title says \"New message\" while the game is in the background",
+      "Phones: the reminder list scrolls up to its first row again",
+      "Practice game: votes go at half a second per hand; when the practice ends, your previous speed comes back"
+    ],
+    "es": [
+      "Chat de texto: los mensajes que llegan con su pestaña cerrada vuelven a mostrar el número en la pestaña Texto, y el título de la pestaña del navegador avisa de «Mensaje nuevo» mientras la partida está en segundo plano",
+      "Móviles: la lista de recordatorios vuelve a subir hasta la primera fila",
+      "Partida de práctica: las votaciones van a medio segundo por mano; al terminar la práctica vuelve tu velocidad anterior"
+    ]
+  },
+  {
     "version": "3.51.0",
     "date": "2026-12-10",
     "title": {
