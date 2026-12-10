@@ -36,6 +36,9 @@ export default (store) => {
         store.commit("chat/showCard", message);
         vibrate([200, 100, 200]);
         flagTitle(i18n.t("alerts.newInfo", store.state.grimoire.locale));
+      } else if (unread) {
+        // the game in a background tab: its title says a message came in
+        flagTitle(i18n.t("alerts.newMessage", store.state.grimoire.locale));
       }
       // private messages ring, unless sounds are muted
       if (

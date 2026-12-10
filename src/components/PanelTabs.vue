@@ -218,6 +218,10 @@ export default {
     isChatShown() {
       this.syncChat();
     },
+    // the chat shows up when joining a game: closed until its tab opens
+    hasChat() {
+      this.syncChat();
+    },
     // night falls with the guided night on: its tab opens, and at day the
     // strip goes back to the tab it showed before
     isGuidedNightShown(isShown) {
