@@ -379,10 +379,7 @@ export default {
   // what to leave for a name, from its height: it follows the text size
   --circle-size: calc(100vmin - 40px);
   --name-room: calc((1.44em + 6px) * 0.8);
-  // computers: a bit smaller, like the official app, so the reminders fit
-  // around them (the zoom in the menu still adds to it)
   @media (orientation: landscape) {
-    --token-scale: 0.85;
     // the names of the top half go above their tokens: a name's height off
     // the circle (with room for pronouns), moved down to leave it at the top
     --circle-size: calc(100vmin - 40px - (2em + 6px));
@@ -593,6 +590,16 @@ export default {
 @for $i from 1 through 20 {
   .circle.size-#{$i} > li {
     @include on-circle($item-count: $i);
+  }
+}
+
+// computers, from 13 players: tokens a bit smaller, or the names would run
+// into the neighbouring tokens (the zoom in the menu still adds to it)
+@for $i from 13 through 20 {
+  .circle.size-#{$i} {
+    @media (orientation: landscape) {
+      --token-scale: 0.85;
+    }
   }
 }
 
