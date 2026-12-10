@@ -4,6 +4,11 @@ Versions follow [Semantic Versioning](https://semver.org): a new feature bumps t
 version (3.1.0), fixes only bump the patch version (3.0.1). Version 3.0.0 is the first
 release of this fork; older versions belong to the original project.
 
+### Next version
+
+- Menu: a new Audio tab (headphones icon) gathers "Mute sounds", background noise, microphone and speaker, and "Voice chat problems" (receive again, reconnect, report). The Settings tab keeps the rest
+- The voice problems button beside the microphone is gone: it's in the Audio tab and at the bottom of the voice panel
+
 ### Version 3.50.0
 
 - Voice chat, closer to the official app: your microphone button moves to the top right, beside the options cog (with the voice problems button next to it). Tapping it joins voice, then mutes and unmutes you; it glows green while you're heard
