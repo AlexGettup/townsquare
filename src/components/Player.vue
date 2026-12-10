@@ -133,14 +133,9 @@
         :title="$t('player.wasNominated')"
       />
 
-      <!-- Voice chat: ring while talking, icon while the microphone is off -->
+      <!-- Voice chat: ring while talking (the microphone off is shown in
+           the name, like the official app) -->
       <div class="voice-ring" v-if="voiceSpeaking"></div>
-      <font-awesome-icon
-        icon="microphone-slash"
-        class="voice-muted"
-        v-if="voiceMuted"
-        :title="$t('voice.playerMuted')"
-      />
       <!-- Storyteller at night: this player is awake on voice chat -->
       <font-awesome-icon
         icon="eye"
@@ -247,7 +242,14 @@
         @click="isMenuOpen = !isMenuOpen"
         :class="{ active: isMenuOpen }"
       >
-        <span>{{ player.name }}</span>
+        <span
+          ><font-awesome-icon
+            icon="microphone-slash"
+            class="voice-muted"
+            v-if="voiceMuted"
+            :title="$t('voice.playerMuted')"
+          />{{ player.name }}</span
+        >
         <span class="pronouns" v-if="player.pronouns">{{
           player.pronouns
         }}</span>
@@ -490,6 +492,11 @@
               <font-awesome-icon icon="yin-yang" />
               {{ $t("player.alignment", { alignment: alignmentName }) }}
             </li>
+            <!-- voice chat: how loud we hear this player -->
+            <VoiceVolume
+              v-if="isConnected && voicePeer && !isVoiceSelf"
+              :peer-id="player.id"
+            />
             <li @click="addReminder">
               <font-awesome-icon icon="plus-circle" />
               {{ $t("player.addReminder") }}
@@ -569,6 +576,7 @@ import BottomSheet from "./BottomSheet";
 import Token from "./Token";
 import { mapGetters, mapState } from "vuex";
 import peerNames from "../voice/peerNames";
+import VoiceVolume from "./VoiceVolume";
 import closeOnOutsideClick from "../closeOnOutsideClick";
 import { PLAZA, isConversation } from "../store/modules/voice";
 import { PERSONALITIES } from "../practicePersonality";
@@ -618,6 +626,7 @@ export default {
   components: {
     BottomSheet,
     Token,
+    VoiceVolume,
   },
   props: {
     player: {
@@ -1673,14 +1682,11 @@ li.move:not(.from) .player .overlay svg.move {
 }
 
 // microphone turned off
+// in the name, before it, like the official app
 .player .voice-muted {
-  position: absolute;
-  left: -5px;
-  margin-top: -100%;
+  margin-right: 0.25em;
+  font-size: 80%;
   color: $demon;
-  filter: drop-shadow(0 0 3px black);
-  z-index: 2;
-  pointer-events: none;
 }
 
 /****** Nominated today: bottom corners, above the seat and ghost vote icons ******/

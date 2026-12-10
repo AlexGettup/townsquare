@@ -9,7 +9,8 @@ import { mapState } from "vuex";
 import VoicePanel from "./VoicePanel";
 
 /**
- * Top left corner: the voice button and its panel.
+ * The voice panel. Its panel is fixed on the screen (on the left edge or in
+ * the bottom strip); the microphone button is top right (VoiceButtons.vue).
  */
 export default {
   components: { VoicePanel },
@@ -22,9 +23,8 @@ export default {
 <style scoped lang="scss">
 .voice-corner {
   position: absolute;
-  left: 10px;
-  top: 3px;
+  left: 0;
+  top: 0;
   z-index: 76;
-  max-width: calc(100vw - 20px);
 }
 </style>
