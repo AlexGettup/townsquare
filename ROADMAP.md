@@ -96,6 +96,7 @@ Ideas move from here to a `feature/<name>` branch once we decide to build them.
   taps to remove an NPC on touch screens
 - **3.50.0** Voice chat closer to the official app: microphone button top right, "Chats" panel
   with places, mute icons on the seats, "Voice" tab on upright phones
+- **3.51.0** Audio tab in the menu; voice problems button only there and in the voice panel
 
 ## Planned
 
