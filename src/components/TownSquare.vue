@@ -760,6 +760,11 @@ export default {
       display: none;
     }
   }
+  // pointing at a token: its ability tooltip goes over the side tabs
+  .has-side #townsquare > .bluffs:hover,
+  .has-side #townsquare > .npcs:hover {
+    z-index: 81;
+  }
   .has-side:not(.side-bluffs) #townsquare > .bluffs,
   .has-side:not(.side-npcs) #townsquare > .npcs {
     display: none;
