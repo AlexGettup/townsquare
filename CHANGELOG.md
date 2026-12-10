@@ -6,7 +6,7 @@ release of this fork; older versions belong to the original project.
 
 ### Next version
 
-- Deploys: after tagging a release, the deploy also publishes it as a GitHub Release, with its `CHANGELOG.md` entry as the notes, and makes the ones missing for older tags
+- Deploys: after tagging a release, the deploy also publishes it as a GitHub Release, with its `CHANGELOG.md` entry as the notes
 
 ### Version 3.55.0
 
