@@ -23,34 +23,25 @@
     </h3>
 
     <template v-if="chat.isOpen">
-      <!-- landscape side panel (PanelTabs.vue): the conversations in a
-           drop-down, like the official app -->
-      <div class="side-bar">
-        <div class="channels" ref="channels">
-          <a class="current" @click="isChannelsOpen = !isChannelsOpen">
-            <font-awesome-icon
-              icon="users"
-              :style="{ color: currentTab.color || null }"
-            />
-            <span>{{ currentTab.label }}</span>
-            <em class="badge" v-if="otherUnread">{{ otherUnread }}</em>
-            <font-awesome-icon icon="caret-down" />
-          </a>
-          <ul v-if="isChannelsOpen">
-            <li
-              v-for="tab in tabs"
-              :key="tab.id"
-              :class="{ active: tab.id === chat.tab }"
-              :style="{ borderLeftColor: tab.color }"
-              @click="pickChannel(tab.id)"
-            >
-              <span>{{ tab.label }}</span>
-              <em class="badge" v-if="chat.unread[tab.id]">{{
-                chat.unread[tab.id]
-              }}</em>
-            </li>
-          </ul>
-        </div>
+      <!-- the conversations; in the landscape side panel (PanelTabs.vue)
+           they scroll sideways with the mouse wheel, the storyteller's
+           "clear" at the end -->
+      <div class="tabs-row">
+        <ul class="tabs" @wheel="scrollTabs">
+          <li
+            v-for="tab in tabs"
+            :key="tab.id"
+            :class="{ active: tab.id === chat.tab }"
+            :style="{ borderColor: tab.color }"
+            :title="tab.label"
+            @click="setTab(tab.id)"
+          >
+            <span>{{ tab.label }}</span>
+            <em class="badge" v-if="chat.unread[tab.id]">{{
+              chat.unread[tab.id]
+            }}</em>
+          </li>
+        </ul>
         <font-awesome-icon
           v-if="isStoryteller"
           icon="trash-alt"
@@ -59,22 +50,6 @@
           @click.stop="clear"
         />
       </div>
-
-      <ul class="tabs">
-        <li
-          v-for="tab in tabs"
-          :key="tab.id"
-          :class="{ active: tab.id === chat.tab }"
-          :style="{ borderColor: tab.color }"
-          :title="tab.label"
-          @click="setTab(tab.id)"
-        >
-          <span>{{ tab.label }}</span>
-          <em class="badge" v-if="chat.unread[tab.id]">{{
-            chat.unread[tab.id]
-          }}</em>
-        </li>
-      </ul>
 
       <div class="messages" ref="messages">
         <p v-if="!messages.length" class="empty">{{ $t("chat.empty") }}</p>
@@ -136,7 +111,6 @@
 <script>
 import { mapGetters, mapState } from "vuex";
 import peerNames from "../voice/peerNames";
-import closeOnOutsideClick from "../closeOnOutsideClick";
 import { PLACE_TAB, isRoleCard } from "../store/modules/chat";
 import { STORYTELLER } from "../store/modules/voice";
 import { partsOf } from "../cards";
@@ -147,22 +121,10 @@ import { announcementText } from "../announcements";
  * channel(s) with the storyteller.
  */
 export default {
-  mixins: [
-    peerNames,
-    closeOnOutsideClick({
-      isOpen: "isChannelsOpen",
-      inside() {
-        return [this.$refs.channels];
-      },
-      close() {
-        this.isChannelsOpen = false;
-      },
-    }),
-  ],
+  mixins: [peerNames],
   data() {
     return {
       text: "",
-      isChannelsOpen: false,
     };
   },
   computed: {
@@ -185,15 +147,6 @@ export default {
           };
         }),
       ];
-    },
-    currentTab: function () {
-      return this.tabs.find(({ id }) => id === this.chat.tab) || this.tabs[0];
-    },
-    // unread messages in the conversations not showing
-    otherUnread: function () {
-      return this.tabs
-        .filter(({ id }) => id !== this.chat.tab)
-        .reduce((sum, { id }) => sum + (this.chat.unread[id] || 0), 0);
     },
     messages: function () {
       return this.messagesOf(this.chat.tab);
@@ -238,9 +191,12 @@ export default {
     setTab(tab) {
       this.$store.commit("chat/setTab", tab);
     },
-    pickChannel(tab) {
-      this.setTab(tab);
-      this.isChannelsOpen = false;
+    // a mouse wheel scrolls the row of conversations sideways
+    scrollTabs(event) {
+      const row = event.currentTarget;
+      if (row.scrollWidth <= row.clientWidth) return;
+      row.scrollLeft += event.deltaY || event.deltaX;
+      event.preventDefault();
     },
 
     send() {
@@ -546,104 +502,72 @@ export default {
   }
 }
 
-// the conversations' drop-down: only in the landscape side panel
-.side-bar {
-  display: none;
+.tabs-row {
+  display: flex;
+  align-items: flex-start;
+  .tabs {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  // only in the landscape side panel: elsewhere it's in the title
+  .clear {
+    display: none;
+    flex-shrink: 0;
+    margin: 2px 4px 0;
+    cursor: pointer;
+    &:hover {
+      color: red;
+    }
+  }
 }
 
-// landscape screens: a panel out of the "Text" tab on the left edge
+// landscape screens: a compact panel out of the "Text" tab on the left edge
 // (PanelTabs.vue), only while that tab is open
 @media (orientation: landscape) {
   .has-side .chat {
     @include side-panel;
-    padding-right: 10px;
     z-index: 79;
-    h3,
-    .tabs {
+    padding: 6px 8px 8px calc(var(--side-tabs) + 6px);
+    font-size: 85%;
+    h3 {
       display: none;
+    }
+    .clear {
+      display: block;
     }
   }
   .has-side:not(.side-chat) .chat {
     display: none;
   }
-  .has-side .side-bar {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 14px;
-    padding: 0 4px 8px;
-    margin-bottom: 6px;
-    border-bottom: var(--side-border);
-    font-family: PiratesBay, sans-serif;
-    letter-spacing: 1px;
-    .clear {
-      cursor: pointer;
-      &:hover {
-        color: red;
-      }
+  .has-side .tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 0 0 4px;
+    font-size: 80%;
+    &::-webkit-scrollbar {
+      display: none;
     }
-  }
-  .channels {
-    .current {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      color: #ffd88a;
-      cursor: pointer;
-      span {
-        max-width: 260px;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-      }
-      &:hover {
-        color: red;
-      }
-    }
-    ul {
-      position: absolute;
-      right: 0;
-      top: calc(100% + 4px);
-      z-index: 2;
-      min-width: 200px;
-      max-height: 50vh;
-      overflow-y: auto;
-      background: rgba(0, 0, 0, 0.95);
-      border: var(--side-border);
-      border-radius: 6px;
-      box-shadow: 0 0 10px black;
-      li {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 8px;
-        padding: 4px 10px;
-        border-left: 4px solid transparent;
-        cursor: pointer;
-        &:hover {
-          color: red;
-        }
-        &.active {
-          background: rgba(255, 255, 255, 0.15);
-        }
-      }
+    li {
+      flex-shrink: 0;
     }
   }
   .has-side .messages,
   .has-side .chat:focus-within .messages {
-    height: 40vh;
+    height: 32vh;
     margin: 0;
+    padding: 2px 4px;
     font-size: 85%;
     background: none;
   }
   .has-side .input {
-    margin: 8px 0 0;
+    margin: 4px 0 0;
     input {
       font-size: 85%;
-      padding: 4px 8px;
+      padding: 2px 8px;
     }
     button {
-      padding: 0 12px;
+      padding: 0 10px;
     }
   }
 }

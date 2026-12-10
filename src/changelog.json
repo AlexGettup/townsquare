@@ -1,5 +1,23 @@
 [
   {
+    "version": "3.47.0",
+    "date": "2026-12-10",
+    "title": {
+      "en": "Side panels open at their tab, compact text chat",
+      "es": "Los paneles laterales se abren junto a su pestaña y chat de texto más compacto"
+    },
+    "en": [
+      "Side tabs (computers): each panel opens at its own tab's height and the other tabs stay where they are",
+      "Text chat (computers): more compact, with its conversations back as tabs in one row that scrolls sideways with the mouse wheel",
+      "Guided night (computers): the character's reminder text gets more room before it scrolls"
+    ],
+    "es": [
+      "Pestañas laterales (ordenadores): cada panel se abre a la altura de su pestaña y las demás pestañas se quedan donde están",
+      "Chat de texto (ordenadores): más compacto, con las conversaciones otra vez como pestañas en una fila que se desplaza de lado con la rueda del ratón",
+      "Noche guiada (ordenadores): el texto de recordatorio del personaje tiene más espacio antes de tener que desplazarse"
+    ]
+  },
+  {
     "version": "3.46.0",
     "date": "2026-12-10",
     "title": {

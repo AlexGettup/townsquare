@@ -41,6 +41,13 @@ import { isTouchScreen } from "../touch";
 
 const STORAGE_KEY = "portraitDock";
 const PORTRAIT = "(orientation: portrait)";
+// landscape: each side tab's panel, in its own component
+const PANELS = {
+  voice: ".voice-corner .menu.side",
+  chat: ".chat",
+  bluffs: "#townsquare > .bluffs",
+  npcs: "#townsquare > .npcs",
+};
 
 /**
  * The tabs that open the side panels: voice and text chat, demon bluffs, NPCs
@@ -202,6 +209,9 @@ export default {
       },
       immediate: true,
     },
+    sideCurrent() {
+      this.$nextTick(() => this.placePanel());
+    },
     isChatShown() {
       this.syncChat();
     },
@@ -237,7 +247,10 @@ export default {
     this.query = window.matchMedia ? window.matchMedia(PORTRAIT) : null;
     this.onTurn = () => {
       this.isPortrait = !!this.query && this.query.matches;
-      this.$nextTick(() => this.reportHeight());
+      this.$nextTick(() => {
+        this.reportHeight();
+        this.placePanel();
+      });
     };
     if (this.query) {
       this.query.addEventListener
@@ -246,6 +259,11 @@ export default {
     }
     window.addEventListener("resize", this.onTurn);
     this.onTurn();
+    // the open panel changes height (people joining the voice chat…)
+    this.panelObserver =
+      typeof ResizeObserver !== "undefined"
+        ? new ResizeObserver(() => this.placePanel())
+        : null;
     // landscape from the start: the side tabs, all closed
     if (!this.isPortrait) this.$store.commit("setSideTab", "");
     this.syncChat();
@@ -260,6 +278,7 @@ export default {
         : this.query.removeListener(this.onTurn);
     }
     window.removeEventListener("resize", this.onTurn);
+    if (this.panelObserver) this.panelObserver.disconnect();
     this.appClasses.forEach((name) =>
       document.documentElement.classList.remove(name),
     );
@@ -293,6 +312,31 @@ export default {
       if (this.chat.isOpen !== this.isChatShown) {
         this.$store.commit("chat/setOpen", this.isChatShown);
       }
+    },
+    // landscape: the open panel starts at its tab's height, like the
+    // official app, moved up as needed to fit on the screen
+    placePanel() {
+      const root = document.documentElement;
+      if (this.panelObserver) this.panelObserver.disconnect();
+      const tab =
+        this.$el && this.$el.querySelector
+          ? this.$el.querySelector(".side-tabs li.open")
+          : null;
+      const panel =
+        this.sideCurrent && document.querySelector(PANELS[this.sideCurrent]);
+      if (this.isPortrait || !tab || !panel) {
+        root.style.removeProperty("--side-panel-top");
+        return;
+      }
+      const top = Math.max(
+        10,
+        Math.min(
+          tab.getBoundingClientRect().top - 12,
+          window.innerHeight - panel.offsetHeight - 10,
+        ),
+      );
+      root.style.setProperty("--side-panel-top", Math.round(top) + "px");
+      if (this.panelObserver) this.panelObserver.observe(panel);
     },
     // the room the strip takes at the bottom (0 in landscape, where it's
     // hidden): the town square is laid out above it (App.vue)
@@ -332,7 +376,7 @@ export default {
   --side-border: 1px solid rgba(255, 255, 255, 0.18);
 }
 html.side-chat {
-  --side-w: min(520px, 100vw - 90px);
+  --side-w: min(420px, 100vw - 90px);
 }
 html.side-bluffs {
   --side-w: calc(3 * 15vh + var(--side-tabs) + 30px);
@@ -389,11 +433,9 @@ html.dock-night {
         text-shadow: 0 0 6px $townsfolk;
       }
 
-      // the open one: on its panel's right edge, the panel behind it
+      // the open one: on its panel's right edge, at its own height
       &.open {
-        position: fixed;
-        top: calc(var(--side-top) + 12px);
-        left: calc(min(var(--side-w), 100vw - 50px) - 1px);
+        transform: translateX(calc(min(var(--side-w), 100vw - 50px) - 1px));
         color: white;
         box-shadow: 6px 0 10px rgba(0, 0, 0, 0.6);
       }
