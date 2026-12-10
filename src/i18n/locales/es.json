@@ -316,6 +316,9 @@
     "demonBluffs": "Faroles del Demonio",
     "demonBluffsShort": "Faroles",
     "voiceTab": "Voz",
+    "charactersTab": "Personajes",
+    "charactersWide": "Ver las habilidades",
+    "charactersNarrow": "Solo los nombres",
     "textTab": "Texto",
     "npcs": "NPCs"
   },

@@ -44,6 +44,7 @@
     <AlertNotices />
     <ChatPanel v-if="players.length" />
     <PanelTabs />
+    <CharacterSheet v-if="players.length" />
     <InfoCardModal />
     <ChoosePlayers />
     <GuidedNight />
@@ -83,6 +84,7 @@ import VoicePrompts from "@/components/VoicePrompts";
 import AlertNotices from "@/components/AlertNotices";
 import ChatPanel from "@/components/ChatPanel";
 import PanelTabs from "@/components/PanelTabs";
+import CharacterSheet from "@/components/CharacterSheet";
 import InfoCardModal from "@/components/modals/InfoCardModal";
 import InfoCardComposer from "@/components/modals/InfoCardComposer";
 import GrimoireEditor from "@/components/modals/GrimoireEditor";
@@ -100,6 +102,7 @@ export default {
     AlertNotices,
     ChatPanel,
     PanelTabs,
+    CharacterSheet,
     InfoCardModal,
     InfoCardComposer,
     GrimoireEditor,
@@ -152,7 +155,7 @@ export default {
           this.$refs.menu.joinSession();
           break;
         case "r":
-          this.$store.commit("toggleModal", "reference");
+          this.$store.commit("requestCharacterSheet");
           break;
         case "n":
           this.$store.commit("toggleModal", "nightOrder");

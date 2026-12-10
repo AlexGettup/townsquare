@@ -316,6 +316,9 @@
     "demonBluffs": "Demon Bluffs",
     "demonBluffsShort": "Bluffs",
     "voiceTab": "Voice",
+    "charactersTab": "Characters",
+    "charactersWide": "Show the abilities",
+    "charactersNarrow": "Only the names",
     "textTab": "Text",
     "npcs": "NPCs"
   },
