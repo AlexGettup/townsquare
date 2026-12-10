@@ -4,7 +4,7 @@ Versions follow [Semantic Versioning](https://semver.org): a new feature bumps t
 version (3.1.0), fixes only bump the patch version (3.0.1). Version 3.0.0 is the first
 release of this fork; older versions belong to the original project.
 
-### Next version
+### Version 3.56.0
 
 - Avatars: the picker has two sections, "Animals" (79 photos: cats, dogs and other animals, many of them funny or gothic) and "Museums" (39 works from The Met, the Rijksmuseum, the Cleveland Museum of Art and Spanish collections, with devils, fools, monks, skulls and caricatures), all public domain. Pictures chosen in an earlier version are gone, so players pick again
 - Avatars: 23 more animals (owls, goats, a lion, a bear, monkeys, koalas, red pandas...) and 13 more museum faces (portraits by Vermeer, Rembrandt and El Greco, among others), each showing one face from the front
