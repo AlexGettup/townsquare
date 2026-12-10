@@ -81,8 +81,55 @@ import DayPhase from "./DayPhase";
 import GameOver from "./GameOver";
 import ShownGrimoire from "./ShownGrimoire";
 
+// upright phones: the box as a strip in the top left corner
+const PHONE = "(orientation: portrait) and (max-width: 767.98px)";
+
 export default {
   components: { DayPhase, GameOver, ShownGrimoire },
+  mounted() {
+    window.addEventListener("resize", this.fit);
+    // the room beside the menu buttons changes with how many there are
+    const controls = document.getElementById("controls");
+    if (controls) {
+      this.observer = new ResizeObserver(() => this.fit());
+      this.observer.observe(controls);
+    }
+    this.fit();
+    // the text gets wider once its font has loaded
+    if (document.fonts) document.fonts.ready.then(() => this.fit());
+  },
+  updated() {
+    this.fit();
+  },
+  beforeDestroy() {
+    window.removeEventListener("resize", this.fit);
+    if (this.observer) this.observer.disconnect();
+  },
+  methods: {
+    /**
+     * Phones: a box whose lines wrap is as wide as it may be, with room left
+     * over on the right; it gets the width of its longest line instead.
+     */
+    fit() {
+      const el = this.$el;
+      el.style.width = "";
+      if (!window.matchMedia(PHONE).matches) return;
+      const style = getComputedStyle(el);
+      const box = el.getBoundingClientRect();
+      const padLeft =
+        parseFloat(style.borderLeftWidth) + parseFloat(style.paddingLeft);
+      const padRight =
+        parseFloat(style.borderRightWidth) + parseFloat(style.paddingRight);
+      let right = box.left + padLeft;
+      el.querySelectorAll("li > *, li.game-over").forEach((node) => {
+        const rect = node.getBoundingClientRect();
+        if (rect.width) right = Math.max(right, rect.right);
+      });
+      let width = Math.ceil(right - box.left - padLeft) + 1;
+      if (style.boxSizing === "border-box") width += padLeft + padRight;
+      el.style.width = width + "px";
+    },
+  },
   computed: {
     teams: function () {
       const { players } = this.$store.state.players;
@@ -243,7 +290,6 @@ export default {
     li.game-over,
     li.shown-grimoire {
       order: 4;
-      flex-basis: 100%;
     }
     li span + span {
       margin-left: 6px;
