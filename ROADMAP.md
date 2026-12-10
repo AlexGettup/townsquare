@@ -140,6 +140,10 @@ None chosen yet: the owner picks the next one.
       priority.
 - [ ] **Video** _(official)_: optional camera with thumbnails on the seats, hidden at night.
       Fits the Cloudflare free tier; heavy on phones' data and battery.
+- [ ] **Seat portraits** _(official)_: a square picture per seat (a photo, or the camera
+      with Video) with the name centred on its outer edge and the character token on its
+      inner corner. Mockups (desktop and phone) in the project files, "B-con-avatar". The
+      circle has to shrink a bit (about 16% on computers, 20% on phones).
 - [ ] **Storyteller reads every chat**, not only the place they are in. To decide.
 
 ## Not planned

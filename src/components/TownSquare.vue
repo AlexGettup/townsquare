@@ -383,6 +383,11 @@ export default {
   // around them (the zoom in the menu still adds to it)
   @media (orientation: landscape) {
     --token-scale: 0.85;
+    // the names of the top half go above their tokens: a name's height off
+    // the circle (with room for pronouns), moved down to leave it at the top
+    --circle-size: calc(100vmin - 40px - (2em + 6px));
+    height: calc(100% - (2em + 6px));
+    margin-top: calc(2em + 6px);
   }
 
   @media (orientation: portrait) {
@@ -390,12 +395,13 @@ export default {
     --circle-size: 100vmin;
   }
   // above the strip of panels (PanelTabs.vue): the whole width, unless
-  // the screen is too short for it, leaving room for the menu buttons
+  // the screen is too short for it, leaving room for the menu buttons and
+  // the names above the top tokens
   @media (orientation: portrait) {
     .has-dock & {
       --circle-size: min(
         100vw,
-        var(--app-height) - var(--dock-space, 0px) - 50px
+        var(--app-height) - var(--dock-space, 0px) - 50px - 24px
       );
       height: var(--circle-size);
     }
@@ -540,6 +546,20 @@ export default {
               top: 0;
             }
           }
+        }
+      }
+
+      // top half of the circle: the name goes above the token, on the outer
+      // side like the official app, so the reminders sit right next to it
+      @if $rot < 90 or $rot > 270 {
+        .player > .name {
+          position: absolute;
+          top: auto;
+          bottom: 100%;
+          margin-bottom: 5px;
+          right: auto;
+          left: 50%;
+          transform: translateX(-50%);
         }
       }
 
