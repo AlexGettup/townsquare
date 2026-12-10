@@ -475,10 +475,10 @@
     "avatar": {
       "title": "Elige tu avatar",
       "none": "Sin avatar",
-      "credit": "Imágenes de dominio público: fotos de gatos de Wikimedia Commons y retratos del Met",
+      "credit": "Imágenes de dominio público: fotos de animales de Wikimedia Commons, y obras del Met, el Rijksmuseum, el Museo de Arte de Cleveland y colecciones españolas de Europeana",
       "sections": {
-        "cat": "Gatos",
-        "met": "Met"
+        "animal": "Animales",
+        "museum": "Museos"
       }
     },
     "reminder": {

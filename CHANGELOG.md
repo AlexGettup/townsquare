@@ -6,6 +6,7 @@ release of this fork; older versions belong to the original project.
 
 ### Next version
 
+- Avatars: the picker has two sections, "Animals" (79 photos: cats, dogs and other animals, many of them funny or gothic) and "Museums" (39 works from The Met, the Rijksmuseum, the Cleveland Museum of Art and Spanish collections, with devils, fools, monks, skulls and caricatures), all public domain. Pictures chosen in an earlier version are gone, so players pick again
 - Releases: there is no `develop` branch any more. Changes go through a pull request into `main`, and merging it publishes nothing; a release is a pull request that bumps the version, and merging it deploys the Worker and the app, tags the version and publishes a GitHub Release with its `CHANGELOG.md` entry as the notes
 
 ### Version 3.55.0

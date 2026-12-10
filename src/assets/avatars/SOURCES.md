@@ -1,70 +1,140 @@
 # Avatar pictures
 
-Two sections, by file name prefix: `cat-` (Cats) and `met-` (The Met).
+Two sections, by file name prefix: `animal-` (Animals) and `museum-` (Museums). Every picture is
+in the public domain and cropped to a 192px square. To add more, keep to the same rules and list
+them here.
 
-## Cats
+## Animals
 
-Photos of real cats, all released into the public domain (CC0) on Wikimedia Commons and
-uploaded before 2022, so none of them is AI-made. Each one is cropped to a 192px square.
-To add more, keep to the same rules and list them here.
+Photos of real animals released into the public domain (CC0) on Wikimedia Commons and uploaded
+before 2022, so none of them is AI-made.
 
 | File | Source | Author | Uploaded |
 | --- | --- | --- | --- |
-| cat-01.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Cat_face_in_sunlight_(Unsplash).jpg) | Alicja Koczaska photosynteza | 2017-09-04 |
-| cat-02.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Traditional_Persian_cat_%27Matata%27.JPG) | Rudolph.A.furtado | 2013-06-25 |
-| cat-03.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Whisker_Face_(Unsplash).jpg) | Kevin Knezic kknezic | 2017-09-02 |
-| cat-04.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:3129Black_and_white_cat_portraits_in_the_Philippines_16.jpg) | Judgefloro | 2020-12-04 |
-| cat-05.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:9728Yellow-eyed_cinnamon_and_white_cats_in_the_Philippines_portrait_19.jpg) | Judgefloro | 2020-11-22 |
-| cat-06.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:9935Black_tortoiseshell_and_white_cat_portraits_in_the_Philippines_07.jpg) | Judgefloro | 2021-01-02 |
-| cat-07.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:9935Black_tortoiseshell_and_white_cat_portraits_in_the_Philippines_14.jpg) | Judgefloro | 2021-01-02 |
-| cat-08.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Cat_portrait_(Unsplash).jpg) | Anton Petrov aptrov | 2017-09-04 |
-| cat-09.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Siamese_cat_HD.jpg) | Aquinassixthway | 2019-07-24 |
-| cat-10.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Tabby_cat_with_blue_eyes-3336579.jpg) | AdinaVoicu | 2018-04-27 |
-| cat-11.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:9568Black_and_white_kitten_portraits_in_the_Philippines_18.jpg) | Judgefloro | 2020-12-05 |
-| cat-12.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:A_curious_kitten_(Pixabay).jpg) | Dimitri Houtteman | 2021-04-24 |
-| cat-13.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:A_focused_kitten_(Pixabay).jpg) | Ty Swartz | 2021-04-24 |
-| cat-14.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:A_kitten_in_the_hand_(Flickr).jpg) | Leo Rodman | 2020-10-09 |
-| cat-15.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:A_seemingly_innocent_kitten_(Pixabay).jpg) | ksphotofive | 2021-04-24 |
-| cat-16.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Kitten_6.jpg) | Lisafern | 2013-08-16 |
-| cat-17.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Kitten_in_blanket.jpg) | AllNikArt | 2019-04-18 |
-| cat-18.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Mellow_kitten_(Unsplash).jpg) | Erik-Jan Leusink ejleusink | 2017-09-02 |
-| cat-19.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Shleter_kitten_6.jpg) | Lisafern | 2013-08-16 |
-| cat-20.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:White_kitten_2.jpg) | Lisafern | 2013-08-16 |
-| cat-21.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Orange_tabby_cat_closeup.jpg) | Miscellaneous contributor | 2018-05-22 |
-| cat-22.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Red_tabby_DLH_cat_in_snow.jpg) | COOLPIX P530 | 2021-02-02 |
-| cat-23.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Tabby_cat-3337027.jpg) | pasja1000 | 2018-04-27 |
-| cat-24.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Yellow_Tabby_Cat_Lying_on_the_Floor.jpg) | Asabae2752 | 2021-03-16 |
-| cat-25.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Black_Cat_(22553764744).jpg) | Image Catalog | 2018-07-07 |
-| cat-26.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Black_cat_20211102_111314.jpg) | GALAXY 2018 A7 | 2021-11-04 |
-| cat-27.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Midina_19x6X2019_5.jpg) | GALAXY 2018 A7 | 2019-06-22 |
-| cat-28.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Browny_the_cat.jpg) | User:Octahedron80 | 2011-05-31 |
-| cat-29.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Furry_gray_cat_(Unsplash).jpg) | Kamonnat Onnom artiistz | 2017-09-04 |
-| cat-30.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Gato_Siam%C3%A9s_Tradicional.png) | User:Turkmenistan | 2010-12-03 |
-| cat-31.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Loki_the_Siamese_cat.jpg) | Hanawasakura | 2012-08-27 |
-| cat-32.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Cat_napping_by_the_window_(Unsplash).jpg) | Yanko Peyankov peyankov | 2017-09-02 |
-| cat-33.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ginger_and_white_cat.jpg) | Karin Laurila | 2019-07-15 |
-| cat-34.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ginger_long-haired_cat_(Unsplash).jpg) | dorota dylka dylka | 2017-08-18 |
+| animal-01.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:A_focused_kitten_(Pixabay).jpg) | Ty Swartz | 2021-04-24 |
+| animal-02.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:A_seemingly_innocent_kitten_(Pixabay).jpg) | ksphotofive | 2021-04-24 |
+| animal-03.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:A_white_kitten.jpg) | Firman MPH | 2021-06-26 |
+| animal-04.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Tabby_cat_with_blue_eyes-3336579.jpg) | AdinaVoicu | 2018-04-27 |
+| animal-05.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:A_cat_yawn_on_a_%27Motorcycle%27..JPG) | Rudolph.A.Furtado | 2014-01-15 |
+| animal-06.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Cat_on_laptop_yawning.jpg) | acebrand | 2019-10-02 |
+| animal-07.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Chat_domestique.JPG) | Isasza | 2014-02-08 |
+| animal-08.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Pixella15649_(23697728423).jpg) | www.Pixel.la Free Stock Photos | 2016-09-16 |
+| animal-09.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Cat_grooming.jpg) | TeamK (Karin Laurila) https://pixabay.com/en/users/TeamK-222368/ | 2018-08-26 |
+| animal-10.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Midina_19x6X2019_5.jpg) | GALAXY 2018 A7 | 2019-06-22 |
+| animal-11.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Solid_black_cat_beside_a_red_clay-block_wall_on_Margarita_Island,_Venezuela.jpg) | Wilfredo Rodríguez (Wilfredor) | 2013-11-24 |
+| animal-12.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Cat-1044750.jpg) | Alexandra | 2017-08-02 |
+| animal-13.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Cat_unsplash.jpg) | Photo by Mikhail Vasilyev on Unsplash | 2019-02-14 |
+| animal-14.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:My_calico_cat.jpg) | Jimis919 | 2016-07-13 |
+| animal-15.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Cat_Matahari.jpg) | Rudolph.A.furtado | 2018-02-13 |
+| animal-16.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Cat_%27Christina%27_in_birthday_costume..JPG) | Rudolph.A.furtado | 2016-04-16 |
+| animal-17.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Cat-1508613_340.jpg) | cocoparisienne | 2020-07-25 |
+| animal-18.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Cat_eyes_up_close_(Unsplash).jpg) | Lucia Velez luciaf1 | 2017-09-04 |
+| animal-19.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:GreekSphynxCat1.png) | George Balatsos | 2020-07-25 |
+| animal-20.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Hairless_cat_(Unsplash).jpg) | Linnea Sandbakk linneasandbakk | 2017-08-22 |
+| animal-21.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Cat_resting_on_a_couch_(Unsplash).jpg) | Erik-Jan Leusink ejleusink | 2017-08-25 |
+| animal-22.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Staring_Cat.jpg) | Zied Mnif via Snapwire | 2019-04-02 |
+| animal-23.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Wide-eyed_tiger_cat_(Unsplash).jpg) | Caleb Woods caleb_woods | 2017-09-04 |
+| animal-24.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Traditional_Persian_cat_%27Matata%27.JPG) | Rudolph.A.furtado | 2013-06-25 |
+| animal-25.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Whisker_Face_(Unsplash).jpg) | Kevin Knezic kknezic | 2017-09-02 |
+| animal-26.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:3129Black_and_white_cat_portraits_in_the_Philippines_16.jpg) | Judgefloro | 2020-12-04 |
+| animal-27.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Cat_portrait_(Unsplash).jpg) | Anton Petrov aptrov | 2017-09-04 |
+| animal-28.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Siamese_cat_HD.jpg) | Aquinassixthway | 2019-07-24 |
+| animal-29.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:9568Black_and_white_kitten_portraits_in_the_Philippines_18.jpg) | Judgefloro | 2020-12-05 |
+| animal-30.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:A_kitten_in_the_hand_(Flickr).jpg) | Leo Rodman | 2020-10-09 |
+| animal-31.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Kitten_6.jpg) | Lisafern | 2013-08-16 |
+| animal-32.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Kitten_in_blanket.jpg) | AllNikArt | 2019-04-18 |
+| animal-33.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Shleter_kitten_6.jpg) | Lisafern | 2013-08-16 |
+| animal-34.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:White_kitten_2.jpg) | Lisafern | 2013-08-16 |
+| animal-35.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Red_tabby_DLH_cat_in_snow.jpg) | COOLPIX P530 | 2021-02-02 |
+| animal-36.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Tabby_cat-3337027.jpg) | pasja1000 | 2018-04-27 |
+| animal-37.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Yellow_Tabby_Cat_Lying_on_the_Floor.jpg) | Asabae2752 | 2021-03-16 |
+| animal-38.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Black_Cat_(22553764744).jpg) | Image Catalog | 2018-07-07 |
+| animal-39.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Black_cat_20211102_111314.jpg) | GALAXY 2018 A7 | 2021-11-04 |
+| animal-40.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Browny_the_cat.jpg) | User:Octahedron80 | 2011-05-31 |
+| animal-41.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Furry_gray_cat_(Unsplash).jpg) | Kamonnat Onnom artiistz | 2017-09-04 |
+| animal-42.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Cat_napping_by_the_window_(Unsplash).jpg) | Yanko Peyankov peyankov | 2017-09-02 |
+| animal-43.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ginger_long-haired_cat_(Unsplash).jpg) | dorota dylka dylka | 2017-08-18 |
+| animal-44.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Dog-2049033_1280.jpg) | Andris Dumins | 2017-02-09 |
+| animal-45.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Fawn_and_white_Welsh_Corgi_puppy_standing_on_rear_legs_and_sticking_out_the_tongue.jpg) | Huoadg5888Minor edits made by Subsidiary account | 2021-04-22 |
+| animal-46.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Yawn_(194222023).jpeg) | Thomas Marlowe | 2018-08-09 |
+| animal-47.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:A_dog_wrapped_up_into_a_blanket.jpg) | Free-Photos | 2020-02-23 |
+| animal-48.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Cute-puppy-dog-13626627873wL.jpg) | Karen Arnold | 2016-01-20 |
+| animal-49.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Golden-retriever-1827903_1920.jpg) | RetyiRetyi | 2017-07-17 |
+| animal-50.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:White-2433_640.jpg) | https://pixabay.com/es/users/PublicDomainPictures-14/ | 2016-01-10 |
+| animal-51.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Beagle_con_lengua.jpg) | Álvaro de la Paz Franco | 2020-11-20 |
+| animal-52.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Dog_in_disguise_(Unsplash).jpg) | Braydon Anderson braydona | 2017-08-22 |
+| animal-53.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Black-german-shepherd-29944091920.jpg) | Yama Zsuzsanna Márkus | 2019-12-17 |
+| animal-54.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Pug_after_bath.jpg) | HTO | 2011-06-02 |
+| animal-55.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Pug_in_a_blanket_(Unsplash).jpg) | Matthew Henry matthewhenry | 2017-05-12 |
+| animal-56.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Barlow_Ganj_dog_(Unsplash).jpg) | Akshay Madan iamdesignerr | 2017-09-04 |
+| animal-57.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:We_had_adventures_(882129351).jpg) | cogdogblog | 2017-03-10 |
+| animal-58.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:New_Guinea_Singing_Dog_(head).jpg) | Oldsingerman20 | 2011-04-29 |
+| animal-59.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:English_Bulldog_Puppy.jpg) | Mlbailey2 | 2011-04-27 |
+| animal-60.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Elegant_Husky_(258733199).jpeg) | Naviera | 2018-08-02 |
+| animal-61.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Photo-nic.co.uk_nic_2017-03-19_(Unsplash_zc4MEZMdXhc).jpg) | photo-nic.co.uk nic chiro | 2017-08-31 |
+| animal-62.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Chihuahua_2.jpg) | Historytoby | 2017-05-06 |
+| animal-63.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:0711Close-up_photographs_of_black_goats_in_Plaridel_paddy_fields_08.jpg) | JFVelasquez Floro | 2021-04-15 |
+| animal-64.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Goat_in_Hainan.jpg) | Anna Frodesiak | 2012-12-17 |
+| animal-65.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Frog_smile.jpg) | user: Couleur on Pixabay | 2018-07-13 |
+| animal-66.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:The_Green_and_Golden_Bell_Frog.jpg) | Bernard Spragg. NZ | 2019-05-26 |
+| animal-67.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Cabeza_de_llama.jpg) | Álvaro de la Paz Franco | 2020-12-08 |
+| animal-68.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Raccoon_on_Log.jpg) | Alexas_Fotos | 2019-03-26 |
+| animal-69.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Llama_o_alpaca.jpg) | Álvaro de la Paz Franco | 2020-12-08 |
+| animal-70.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Alpaca_contemplating_life_(21560205042).jpg) | StockyPics | 2020-12-15 |
+| animal-71.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Blatno_Hedgehog_02.jpg) | Janezdrilc | 2021-06-16 |
+| animal-72.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Raccoon_(16869245759).jpg) | Mathias Appel | 2018-08-13 |
+| animal-73.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Lemur_(36831064433).jpg) | Mathias Appel | 2017-11-20 |
+| animal-74.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Kapybara_Kolm%C3%A5rden.jpg) | This image was produced by me, David Castor (user:dcastor). The pictures I submit to the Wikipedia Project a | 2019-10-23 |
+| animal-75.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Black_Vulture_near_Cumberland_Marsh.jpg) | Donna Fernstrom | 2020-06-14 |
+| animal-76.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:%DA%A9%D9%81%D8%AA%D8%A7%D8%B1.jpg) | Mostafameraji | 2020-08-23 |
+| animal-77.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Mus_Hist_Nat_Lille_Axolotl_12052013_4.jpg) | Vassil | 2013-05-13 |
+| animal-78.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Suricata_suricatta_72333234.jpg) | Sönke Bonde | 2021-10-29 |
+| animal-79.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:D%C3%A4nisches_Sortbroget_Schwein_(3).jpg) | 5snake5 | 2019-10-02 |
 
-## The Met
+## Museums
 
-Painted portraits (mostly self-portraits) from The Metropolitan Museum of Art's Open Access
-collection, public domain (CC0), cropped to a 192px square around the face.
+Works in the public domain from The Met and the Cleveland Museum of Art (Open Access, CC0), the
+Rijksmuseum, and Spanish collections (Memòria Digital de Catalunya, Biblioteca Virtual de Madrid)
+marked as public domain on Europeana.
 
-| File | Source | Painting | Date |
+| File | Source | Work | Date |
 | --- | --- | --- | --- |
-| met-01.webp | [The Met, 435895](https://www.metmuseum.org/art/collection/search/435895) | George Chinnery, *Self-Portrait* | 1825–28 |
-| met-02.webp | [The Met, 441115](https://www.metmuseum.org/art/collection/search/441115) | Anton Raphael Mengs, *Self-Portrait* | 1776 |
-| met-03.webp | [The Met, 437504](https://www.metmuseum.org/art/collection/search/437504) | George Romney, *Self-Portrait* | 1795 |
-| met-04.webp | [The Met, 435856](https://www.metmuseum.org/art/collection/search/435856) | Eugène Carrière, *Self-Portrait* | ca. 1893 |
-| met-05.webp | [The Met, 436258](https://www.metmuseum.org/art/collection/search/436258) | Anthony van Dyck, *Self-Portrait* | ca. 1620–21 |
-| met-06.webp | [The Met, 436297](https://www.metmuseum.org/art/collection/search/436297) | Henri Fantin-Latour, *Self-Portrait* | ca. 1858 |
-| met-07.webp | [The Met, 436158](https://www.metmuseum.org/art/collection/search/436158) | Edgar Degas, *Self-Portrait* | ca. 1855–56 |
-| met-08.webp | [The Met, 437397](https://www.metmuseum.org/art/collection/search/437397) | Rembrandt (Rembrandt van Rijn), *Self-Portrait* | 1660 |
-| met-09.webp | [The Met, 436211](https://www.metmuseum.org/art/collection/search/436211) | Willem Drost, *Portrait of a Man (Self-Portrait?)* | 1653 or 1655 |
-| met-10.webp | [The Met, 437874](https://www.metmuseum.org/art/collection/search/437874) | Velázquez (Diego Rodríguez de Silva y Velázquez), *Portrait of a Man, Possibly a Self-Portrait* | ca. 1635 |
-| met-11.webp | [The Met, 435994](https://www.metmuseum.org/art/collection/search/435994) | Richard Cosway, *Self-Portrait* | ca. 1770–75 |
-| met-12.webp | [The Met, 436289](https://www.metmuseum.org/art/collection/search/436289) | John Faed, *Self-Portrait* | ca. 1850 |
-| met-13.webp | [The Met, 436631](https://www.metmuseum.org/art/collection/search/436631) | George Henry Harlow, *Self-Portrait* | — |
-| met-14.webp | [The Met, 437508](https://www.metmuseum.org/art/collection/search/437508) | Salvator Rosa, *Self-Portrait* | ca. 1647 |
-| met-15.webp | [The Met, 436210](https://www.metmuseum.org/art/collection/search/436210) | Gerrit Dou, *Self-Portrait* | ca. 1665 |
-| met-16.webp | [The Met, 436749](https://www.metmuseum.org/art/collection/search/436749) | Lucia Anguissola, *Portrait of a Man* | ca. 1560 |
+| museum-01.webp | [The Met](https://www.metmuseum.org/art/collection/search/467263) | unknown, *Glass Fragment of a Devil* | 1200–1215 |
+| museum-02.webp | [The Met](https://www.metmuseum.org/art/collection/search/400260) | Werner van den Valckert, *Laughing Fool* | ca. 1612 |
+| museum-03.webp | [The Met](https://www.metmuseum.org/art/collection/search/402941) | Werner van den Valckert, *Fool with a Girl Looking Through Her Fingers* | — |
+| museum-04.webp | [The Met](https://www.metmuseum.org/art/collection/search/436838) | Georges de La Tour, *The Fortune-Teller* | probably 1630s |
+| museum-05.webp | [The Met](https://www.metmuseum.org/art/collection/search/436522) | Hugo van der Goes, *A Benedictine Monk* | — |
+| museum-06.webp | [The Met](https://www.metmuseum.org/art/collection/search/464366) | Etienne Bobillet, *Mourner* | ca. 1453 |
+| museum-07.webp | [The Met](https://www.metmuseum.org/art/collection/search/22176) | Myōchin Munesuke, *Okimono in the Form of a Raven* | early 18th century |
+| museum-08.webp | [The Met](https://www.metmuseum.org/art/collection/search/268709) | Julia Margaret Cameron, *Christabel* | 1866 |
+| museum-09.webp | [Cleveland Museum of Art](https://clevelandart.org/art/1965.235) | William Michael Harnett (American, 1848–1892), *Memento Mori, "To This Favour"* | 1879 |
+| museum-10.webp | [Cleveland Museum of Art](https://clevelandart.org/art/1961.219) | Jusepe de Ribera (Spanish, 1591–1652), *Saint Jerome* | c. 1638–40 |
+| museum-11.webp | [Rijksmuseum](https://www.europeana.eu/item/90402/SK_A_134) | unknown, *The Lute Player* | — |
+| museum-12.webp | [Cleveland Museum of Art](https://clevelandart.org/art/1942.632) | Gerard David (Netherlandish, 1450/60–1523), *Portrait of a Monk* | early 1500s |
+| museum-13.webp | [Rijksmuseum](https://www.europeana.eu/item/90402/SK_C_163) | unknown, *Poes met jongen* | 1844 |
+| museum-14.webp | [Rijksmuseum](https://www.europeana.eu/item/90402/SK_A_2257) | unknown, *Hondenkop* | — |
+| museum-15.webp | [Cleveland Museum of Art](https://clevelandart.org/art/1927.477.4) | Odilon Redon (French, 1840–1916), *And a Large Bird, Descending from the Sky, Hurls Itself against the Topmost Point of Her Hair* | 1888 |
+| museum-16.webp | [Rijksmuseum](https://www.europeana.eu/item/90402/SK_A_265) | unknown, *De kluizenaar* | 1721 |
+| museum-17.webp | [Rijksmuseum](https://www.europeana.eu/item/90402/AK_MAK_125) | unknown, *Yase onna* | — |
+| museum-18.webp | [Cleveland Museum of Art](https://clevelandart.org/art/1916.998) | Samuel Lovett Waldo (American, 1783–1861), *"Old Pat," The Independent Beggar* | c. 1819 |
+| museum-19.webp | [Cleveland Museum of Art](https://clevelandart.org/art/2010.628) | William Nicholson (British, 1872–1949), *An Alphabet: B is for Beggar* | 1897 |
+| museum-20.webp | [Europeana](https://www.europeana.eu/item/773/https___catalonica_bnc_cat_catalonicahub_lod_oai_mdc_csuc_cat_vidresfilmo____453_ent0) | Desconegut / Digital Memory of Catalonia, *Il·lustració d'una caricatura* | — |
+| museum-21.webp | [Europeana](https://www.europeana.eu/item/546/https___hispana_mcu_es_lod_oai_bibliotecavirtualmadrid_comunidad_madrid_600843_ent0) | https://hispana.mcu.es/lod/oai:bibliotecavirtualmadrid.comunidad.madrid:600843#ent2 / Digital Library of Madrid, *[Sagasta] : [caricatura]* | 1900 |
+| museum-22.webp | [Europeana](https://www.europeana.eu/item/773/https___catalonica_bnc_cat_catalonicahub_lod_oai_mdc_csuc_cat_vidresfilmo____396_ent0) | Desconegut / Digital Memory of Catalonia, *Il·lustració d'una caricatura* | — |
+| museum-23.webp | [Europeana](https://www.europeana.eu/item/773/https___catalonica_bnc_cat_catalonicahub_lod_oai_mdc_csuc_cat_vidresfilmo____476_ent0) | Desconegut / Digital Memory of Catalonia, *Il·lustració d'una caricatura* | — |
+| museum-24.webp | [The Met, 435895](https://www.metmuseum.org/art/collection/search/435895) | George Chinnery, *Self-Portrait* | 1825–28 |
+| museum-25.webp | [The Met, 441115](https://www.metmuseum.org/art/collection/search/441115) | Anton Raphael Mengs, *Self-Portrait* | 1776 |
+| museum-26.webp | [The Met, 437504](https://www.metmuseum.org/art/collection/search/437504) | George Romney, *Self-Portrait* | 1795 |
+| museum-27.webp | [The Met, 435856](https://www.metmuseum.org/art/collection/search/435856) | Eugène Carrière, *Self-Portrait* | ca. 1893 |
+| museum-28.webp | [The Met, 436258](https://www.metmuseum.org/art/collection/search/436258) | Anthony van Dyck, *Self-Portrait* | ca. 1620–21 |
+| museum-29.webp | [The Met, 436297](https://www.metmuseum.org/art/collection/search/436297) | Henri Fantin-Latour, *Self-Portrait* | ca. 1858 |
+| museum-30.webp | [The Met, 436158](https://www.metmuseum.org/art/collection/search/436158) | Edgar Degas, *Self-Portrait* | ca. 1855–56 |
+| museum-31.webp | [The Met, 437397](https://www.metmuseum.org/art/collection/search/437397) | Rembrandt (Rembrandt van Rijn), *Self-Portrait* | 1660 |
+| museum-32.webp | [The Met, 436211](https://www.metmuseum.org/art/collection/search/436211) | Willem Drost, *Portrait of a Man (Self-Portrait?)* | 1653 or 1655 |
+| museum-33.webp | [The Met, 437874](https://www.metmuseum.org/art/collection/search/437874) | Velázquez (Diego Rodríguez de Silva y Velázquez), *Portrait of a Man, Possibly a Self-Portrait* | ca. 1635 |
+| museum-34.webp | [The Met, 435994](https://www.metmuseum.org/art/collection/search/435994) | Richard Cosway, *Self-Portrait* | ca. 1770–75 |
+| museum-35.webp | [The Met, 436289](https://www.metmuseum.org/art/collection/search/436289) | John Faed, *Self-Portrait* | ca. 1850 |
+| museum-36.webp | [The Met, 436631](https://www.metmuseum.org/art/collection/search/436631) | George Henry Harlow, *Self-Portrait* | — |
+| museum-37.webp | [The Met, 437508](https://www.metmuseum.org/art/collection/search/437508) | Salvator Rosa, *Self-Portrait* | ca. 1647 |
+| museum-38.webp | [The Met, 436210](https://www.metmuseum.org/art/collection/search/436210) | Gerrit Dou, *Self-Portrait* | ca. 1665 |
+| museum-39.webp | [The Met, 436749](https://www.metmuseum.org/art/collection/search/436749) | Lucia Anguissola, *Portrait of a Man* | ca. 1560 |
