@@ -10,20 +10,12 @@
       picking: isPicking,
     }"
     :style="{
-      backgroundImage: grimoire.background
-        ? `url('${grimoire.background}')`
-        : edition.background && grimoire.isImageOptIn
+      backgroundImage:
+        edition.background && grimoire.isImageOptIn
           ? `url('${edition.background}')`
           : '',
     }"
   >
-    <video
-      id="background"
-      v-if="grimoire.background && grimoire.background.match(/\.(mp4|webm)$/i)"
-      :src="grimoire.background"
-      autoplay
-      loop
-    ></video>
     <div class="backdrop"></div>
     <transition name="blur">
       <Intro v-if="!players.length"></Intro>
@@ -427,14 +419,6 @@ ul {
       inset 0 1px 1px #9c0000,
       0 0 10px #000;
   }
-}
-
-/* video background */
-video#background {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
 }
 
 /* Night phase backdrop */

@@ -159,7 +159,6 @@ export default new Vuex.Store({
       isArtUnofficial: false,
       isImageOptIn: false,
       zoom: 0,
-      background: "",
       locale: DEFAULT_LOCALE,
     },
     modals: {
@@ -297,7 +296,6 @@ export default new Vuex.Store({
   },
   mutations: {
     setZoom: set("zoom"),
-    setBackground: set("background"),
     setLocale({ grimoire }, locale) {
       if (isSupportedLocale(locale)) {
         grimoire.locale = locale;
