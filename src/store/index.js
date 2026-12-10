@@ -189,8 +189,12 @@ export default new Vuex.Store({
     // storyteller: the players of the guided night's current step
     guidedPlayers: [],
     // storyteller: the guided night panel is showing (a tab of its own on
-    // upright screens, PortraitDock.vue)
+    // upright screens, PanelTabs.vue)
     isGuidedNightShown: false,
+    // landscape screens: the side tab whose panel is open ("" for none), or
+    // null on upright screens, where the strip at the bottom is used instead
+    // (PanelTabs.vue)
+    sideTab: null,
     otherTravellers: getTravellersNotInEdition(),
     otherNpcs: getNpcs(),
     jinxes,
@@ -308,6 +312,14 @@ export default new Vuex.Store({
     },
     setGuidedNightShown(state, isShown) {
       state.isGuidedNightShown = isShown;
+    },
+    setSideTab(state, tab) {
+      state.sideTab = tab;
+    },
+    // landscape: open the side tab given, or close it when it's the open one
+    toggleSideTab(state, tab) {
+      if (state.sideTab === null) return;
+      state.sideTab = state.sideTab === tab ? "" : tab;
     },
     setNightCount({ grimoire }, count) {
       grimoire.nightCount = count;

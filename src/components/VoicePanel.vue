@@ -23,7 +23,7 @@
     </div>
 
     <!-- touch screens: who talks in private, with the panel closed -->
-    <ul class="private-now" v-if="showPrivateNow" @click="isOpen = true">
+    <ul class="private-now" v-if="showPrivateNow" @click="open">
       <li
         v-for="{ location } in conversations"
         :key="location"
@@ -38,9 +38,13 @@
       </li>
     </ul>
 
-    <component :is="isTouch ? 'BottomSheet' : 'div'" v-if="isOpen">
-      <ul class="menu" ref="menu" :class="{ floating: !isTouch }">
-        <li class="sheet-header" v-if="isTouch">
+    <component :is="isSheet ? 'BottomSheet' : 'div'" v-if="isShown">
+      <ul
+        class="menu"
+        ref="menu"
+        :class="{ floating: !isTouch && !inSide, side: inSide }"
+      >
+        <li class="sheet-header" v-if="isSheet">
           <strong>{{ $t("voice.title") }}</strong>
           <span
             class="sheet-x"
@@ -270,7 +274,7 @@ export default {
       // on a computer it stays open beside the game; on a touch screen it
       // would cover the game
       close() {
-        if (this.isTouch) this.isOpen = false;
+        if (this.isSheet) this.isOpen = false;
       },
     }),
   ],
@@ -284,6 +288,18 @@ export default {
     };
   },
   computed: {
+    // landscape: the panel opens from the "Voice" tab on the left edge
+    // (PanelTabs.vue)
+    inSide: function () {
+      return this.sideTab !== null;
+    },
+    isShown: function () {
+      return this.inSide ? this.sideTab === "voice" : this.isOpen;
+    },
+    // touch screens, upright: the bottom panel
+    isSheet: function () {
+      return this.isTouch && !this.inSide;
+    },
     icon: function () {
       if (!this.isConnected) return "headset";
       return this.voice.muted ? "microphone-slash" : "microphone";
@@ -336,7 +352,7 @@ export default {
         ...FIXED_ROOMS.map((location) => place(location, ROOM_ICONS[location])),
       ];
     },
-    ...mapState(["voice", "grimoire"]),
+    ...mapState(["voice", "grimoire", "sideTab"]),
     ...mapGetters("voice", [
       "isConnected",
       "isStoryteller",
@@ -367,7 +383,12 @@ export default {
       return { speaking, muted, awake, wakeable: this.canWake(person) };
     },
     toggle() {
-      this.isOpen = !this.isOpen;
+      if (this.inSide) this.$store.commit("toggleSideTab", "voice");
+      else this.isOpen = !this.isOpen;
+    },
+    open() {
+      if (this.inSide) this.$store.commit("setSideTab", "voice");
+      else this.isOpen = true;
     },
     join() {
       this.$store.dispatch("voice/join");
@@ -457,7 +478,7 @@ export default {
   watch: {
     // on a computer it opens beside the game; on a touch screen only when asked
     isConnected(isConnected) {
-      if (isConnected && !this.isTouch) this.isOpen = true;
+      if (isConnected && !this.isTouch && !this.inSide) this.isOpen = true;
     },
   },
 };
@@ -592,6 +613,17 @@ export default {
     // the mute button's larger tap area must not make the panel scroll
     overflow: hidden;
     box-sizing: border-box;
+  }
+}
+
+.menu.side {
+  @include side-panel;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  list-style-type: none;
+  li {
+    min-height: 30px;
+    padding: 2px 0;
   }
 }
 

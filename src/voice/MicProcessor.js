@@ -1,8 +1,3 @@
-import {
-  RnnoiseWorkletNode,
-  loadRnnoise,
-} from "@sapphi-red/web-noise-suppressor";
-
 /**
  * What we send to voice chat instead of the raw microphone, like Discord:
  *
@@ -26,16 +21,25 @@ const DRY_MIX = 0.3;
 // so the original lines up with it
 const RNNOISE_DELAY = (512 + 480) / 48000;
 
+// loaded only when voice starts: the library extends AudioWorkletNode, which
+// browsers leave out on pages without https, and importing it up front would
+// stop the whole app there
+const loadSuppressor = () => import("@sapphi-red/web-noise-suppressor");
+
 let rnnoiseBinary = null;
 const loadRnnoiseBinary = () => {
   if (!rnnoiseBinary) {
-    rnnoiseBinary = loadRnnoise({
-      url: FILES + "rnnoise.wasm",
-      simdUrl: FILES + "rnnoise_simd.wasm",
-    }).catch((error) => {
-      rnnoiseBinary = null;
-      throw error;
-    });
+    rnnoiseBinary = loadSuppressor()
+      .then(({ loadRnnoise }) =>
+        loadRnnoise({
+          url: FILES + "rnnoise.wasm",
+          simdUrl: FILES + "rnnoise_simd.wasm",
+        }),
+      )
+      .catch((error) => {
+        rnnoiseBinary = null;
+        throw error;
+      });
   }
   return rnnoiseBinary;
 };
@@ -91,6 +95,7 @@ export default class MicProcessor {
     }
     const [, , wasmBinary] = await Promise.all(loading);
     if (withRnnoise) {
+      const { RnnoiseWorkletNode } = await loadSuppressor();
       this.rnnoise = new RnnoiseWorkletNode(context, {
         wasmBinary,
         maxChannels: 1,

@@ -99,6 +99,7 @@ const faIcons = [
   "UserFriends",
   "UserTag",
   "Users",
+  "CaretDown",
   "VenusMars",
   "VolumeUp",
   "VolumeMute",

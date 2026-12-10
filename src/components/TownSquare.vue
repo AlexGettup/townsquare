@@ -361,7 +361,7 @@ export default {
     height: 100vw;
     --circle-size: 100vmin;
   }
-  // above the strip of panels (PortraitDock.vue): the whole width, unless
+  // above the strip of panels (PanelTabs.vue): the whole width, unless
   // the screen is too short for it, leaving room for the menu buttons
   @media (orientation: portrait) {
     .has-dock & {
@@ -644,7 +644,7 @@ export default {
 }
 
 // upright screens: the bluffs and NPCs fill the strip at the bottom, the one
-// whose tab is chosen (PortraitDock.vue)
+// whose tab is chosen (PanelTabs.vue)
 @media (orientation: portrait) {
   .has-dock #townsquare > .bluffs,
   .has-dock #townsquare > .npcs {
@@ -692,6 +692,65 @@ export default {
   .has-dock:not(.dock-npcs) #townsquare > .npcs,
   .has-dock.dock-closed #townsquare > .bluffs,
   .has-dock.dock-closed #townsquare > .npcs {
+    display: none;
+  }
+}
+
+// landscape screens: a panel out of their tab on the left edge
+// (PanelTabs.vue), only while that tab is open
+@media (orientation: landscape) {
+  .has-side #townsquare > .bluffs,
+  .has-side #townsquare > .npcs {
+    @include side-panel;
+    z-index: 79;
+    opacity: 1;
+    h3 {
+      margin: 0 0 8px;
+      justify-content: flex-start;
+      svg {
+        display: none !important;
+      }
+    }
+    ul {
+      flex-wrap: wrap;
+      justify-content: flex-start;
+      gap: 1vh;
+      li {
+        margin: 0;
+      }
+    }
+    // the panel's own "close" doesn't apply here: the tab closes it
+    &.closed ul li {
+      width: 14vh;
+      height: 14vh;
+      .night-order {
+        opacity: 1;
+      }
+      .token {
+        border-width: 3px;
+      }
+    }
+  }
+  // against the left edge: the tooltips open to the right
+  .has-side #townsquare > .npcs ul li .token .ability {
+    left: 120%;
+    right: auto;
+    &:before {
+      border-left-color: transparent;
+      border-right-color: black;
+      left: auto;
+      right: 100%;
+    }
+  }
+  .has-side #townsquare > .npcs .night-order.first .description {
+    left: 120%;
+    right: auto;
+    &:after {
+      display: none;
+    }
+  }
+  .has-side:not(.side-bluffs) #townsquare > .bluffs,
+  .has-side:not(.side-npcs) #townsquare > .npcs {
     display: none;
   }
 }
