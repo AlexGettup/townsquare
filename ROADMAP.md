@@ -94,6 +94,8 @@ Ideas move from here to a `feature/<name>` branch once we decide to build them.
   slide out like a drawer
 - **3.49.0** Practice options folded under a cog; NPC abilities shown above the side tabs; two
   taps to remove an NPC on touch screens
+- **3.50.0** Voice chat closer to the official app: microphone button top right, "Chats" panel
+  with places, mute icons on the seats, "Voice" tab on upright phones
 
 ## Planned
 

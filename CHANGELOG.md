@@ -4,7 +4,7 @@ Versions follow [Semantic Versioning](https://semver.org): a new feature bumps t
 version (3.1.0), fixes only bump the patch version (3.0.1). Version 3.0.0 is the first
 release of this fork; older versions belong to the original project.
 
-### Next version
+### Version 3.50.0
 
 - Voice chat, closer to the official app: your microphone button moves to the top right, beside the options cog (with the voice problems button next to it). Tapping it joins voice, then mutes and unmutes you; it glows green while you're heard
 - The voice panel is now "Chats", like the official app: the private conversations come first (yours on top, your name in yellow), only with names, then the places in purple (Town Square, Tavern, Church, Graveyard) with who is in each in small print. Tapping a place takes you there, tapping a name shows their volume, "Invite to talk" and, for the Storyteller, "Mute their microphone". "Voice chat problems?" and "Leave voice chat" are at the bottom
