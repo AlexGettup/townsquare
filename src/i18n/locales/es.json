@@ -475,7 +475,11 @@
     "avatar": {
       "title": "Elige tu avatar",
       "none": "Sin avatar",
-      "credit": "Imágenes de dominio público, de Wikimedia Commons"
+      "credit": "Imágenes de dominio público: fotos de gatos de Wikimedia Commons y retratos del Met",
+      "sections": {
+        "cat": "Gatos",
+        "met": "Met"
+      }
     },
     "reminder": {
       "title": "Elige una ficha de recordatorio:",

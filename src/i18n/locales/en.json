@@ -475,7 +475,11 @@
     "avatar": {
       "title": "Choose your avatar",
       "none": "No avatar",
-      "credit": "Public domain pictures, from Wikimedia Commons"
+      "credit": "Public domain pictures: cat photos from Wikimedia Commons and portraits from The Met",
+      "sections": {
+        "cat": "Cats",
+        "met": "Met"
+      }
     },
     "reminder": {
       "title": "Choose a reminder token:",

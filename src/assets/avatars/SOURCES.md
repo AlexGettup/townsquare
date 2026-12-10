@@ -1,5 +1,9 @@
 # Avatar pictures
 
+Two sections, by file name prefix: `cat-` (Cats) and `met-` (The Met).
+
+## Cats
+
 Photos of real cats, all released into the public domain (CC0) on Wikimedia Commons and
 uploaded before 2022, so none of them is AI-made. Each one is cropped to a 192px square.
 To add more, keep to the same rules and list them here.
@@ -40,3 +44,27 @@ To add more, keep to the same rules and list them here.
 | cat-32.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Cat_napping_by_the_window_(Unsplash).jpg) | Yanko Peyankov peyankov | 2017-09-02 |
 | cat-33.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ginger_and_white_cat.jpg) | Karin Laurila | 2019-07-15 |
 | cat-34.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ginger_long-haired_cat_(Unsplash).jpg) | dorota dylka dylka | 2017-08-18 |
+
+## The Met
+
+Painted portraits (mostly self-portraits) from The Metropolitan Museum of Art's Open Access
+collection, public domain (CC0), cropped to a 192px square around the face.
+
+| File | Source | Painting | Date |
+| --- | --- | --- | --- |
+| met-01.webp | [The Met, 435895](https://www.metmuseum.org/art/collection/search/435895) | George Chinnery, *Self-Portrait* | 1825–28 |
+| met-02.webp | [The Met, 441115](https://www.metmuseum.org/art/collection/search/441115) | Anton Raphael Mengs, *Self-Portrait* | 1776 |
+| met-03.webp | [The Met, 437504](https://www.metmuseum.org/art/collection/search/437504) | George Romney, *Self-Portrait* | 1795 |
+| met-04.webp | [The Met, 435856](https://www.metmuseum.org/art/collection/search/435856) | Eugène Carrière, *Self-Portrait* | ca. 1893 |
+| met-05.webp | [The Met, 436258](https://www.metmuseum.org/art/collection/search/436258) | Anthony van Dyck, *Self-Portrait* | ca. 1620–21 |
+| met-06.webp | [The Met, 436297](https://www.metmuseum.org/art/collection/search/436297) | Henri Fantin-Latour, *Self-Portrait* | ca. 1858 |
+| met-07.webp | [The Met, 436158](https://www.metmuseum.org/art/collection/search/436158) | Edgar Degas, *Self-Portrait* | ca. 1855–56 |
+| met-08.webp | [The Met, 437397](https://www.metmuseum.org/art/collection/search/437397) | Rembrandt (Rembrandt van Rijn), *Self-Portrait* | 1660 |
+| met-09.webp | [The Met, 436211](https://www.metmuseum.org/art/collection/search/436211) | Willem Drost, *Portrait of a Man (Self-Portrait?)* | 1653 or 1655 |
+| met-10.webp | [The Met, 437874](https://www.metmuseum.org/art/collection/search/437874) | Velázquez (Diego Rodríguez de Silva y Velázquez), *Portrait of a Man, Possibly a Self-Portrait* | ca. 1635 |
+| met-11.webp | [The Met, 435994](https://www.metmuseum.org/art/collection/search/435994) | Richard Cosway, *Self-Portrait* | ca. 1770–75 |
+| met-12.webp | [The Met, 436289](https://www.metmuseum.org/art/collection/search/436289) | John Faed, *Self-Portrait* | ca. 1850 |
+| met-13.webp | [The Met, 436631](https://www.metmuseum.org/art/collection/search/436631) | George Henry Harlow, *Self-Portrait* | — |
+| met-14.webp | [The Met, 437508](https://www.metmuseum.org/art/collection/search/437508) | Salvator Rosa, *Self-Portrait* | ca. 1647 |
+| met-15.webp | [The Met, 436210](https://www.metmuseum.org/art/collection/search/436210) | Gerrit Dou, *Self-Portrait* | ca. 1665 |
+| met-16.webp | [The Met, 436749](https://www.metmuseum.org/art/collection/search/436749) | Lucia Anguissola, *Portrait of a Man* | ca. 1560 |

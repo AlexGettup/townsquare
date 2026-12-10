@@ -6,7 +6,7 @@ release of this fork; older versions belong to the original project.
 
 ### Next version
 
-- Town square: each seat has a square picture on the outer side of the circle, like botc.app, with the name on it, and the character tokens sit closer together around the centre. Players choose their picture from their seat's menu ("Choose avatar"), and the storyteller can set any seat's; the choice syncs to everyone and is remembered on that device for the next games. The pictures are 34 public-domain cat photos (CC0, from Wikimedia Commons). On phones the circle sits higher so names aren't covered
+- Town square: each seat has a square picture on the outer side of the circle, like botc.app, with the name on it, and the character tokens sit closer together around the centre. Players choose their picture from their seat's menu ("Choose avatar"), and the storyteller can set any seat's; the choice syncs to everyone and is remembered on that device for the next games. The picker has two sections: "Cats", 34 cat photos from Wikimedia Commons, and "Met", 16 painted portraits from The Met, all public domain. On phones the circle sits higher so names aren't covered
 
 ### Version 3.54.0
 

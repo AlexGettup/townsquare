@@ -1,6 +1,16 @@
 <template>
   <Modal class="avatar-modal" v-if="isDisplayed" @close="close">
     <h3>{{ $t("modals.avatar.title") }}</h3>
+    <div class="sections" v-if="sections.length > 1">
+      <button
+        v-for="item in sections"
+        :key="item.id"
+        :class="{ active: item.id === section }"
+        @click="section = item.id"
+      >
+        {{ $t(`modals.avatar.sections.${item.id}`) }}
+      </button>
+    </div>
     <ul class="avatars">
       <li :class="{ selected: !player.avatar }" class="none" @click="pick('')">
         {{ $t("modals.avatar.none") }}
@@ -20,7 +30,7 @@
 <script>
 import { mapMutations, mapState } from "vuex";
 import Modal from "./Modal";
-import { AVATARS, avatarUrl } from "../../avatars";
+import { AVATAR_SECTIONS, avatarUrl } from "../../avatars";
 
 /**
  * The picture for a seat: players choose theirs, the storyteller any seat's.
@@ -33,10 +43,15 @@ export default {
     return {
       // kept while open: the seats can move during the game
       player: null,
-      avatars: AVATARS,
+      sections: AVATAR_SECTIONS,
+      section: AVATAR_SECTIONS.length ? AVATAR_SECTIONS[0].id : "",
     };
   },
   computed: {
+    avatars() {
+      const shown = this.sections.find(({ id }) => id === this.section);
+      return shown ? shown.avatars : [];
+    },
     isDisplayed() {
       return !!(this.modals.avatar && this.player);
     },
@@ -48,6 +63,12 @@ export default {
       immediate: true,
       handler(isOpen) {
         this.player = isOpen ? this.players[this.playerIndex] || null : null;
+        // open on the section of the picture the seat has
+        const current = this.player && this.player.avatar;
+        const owner = this.sections.find(({ avatars }) =>
+          avatars.includes(current),
+        );
+        if (owner) this.section = owner.id;
       },
     },
   },
@@ -82,9 +103,35 @@ export default {
 </script>
 
 <style scoped lang="scss">
+.sections {
+  display: flex;
+  gap: 6px;
+  margin-top: 10px;
+
+  button {
+    flex: 1;
+    padding: 6px 12px;
+    border: 1px solid #555;
+    border-radius: 6px;
+    background: transparent;
+    color: #ccc;
+    font: inherit;
+    cursor: pointer;
+
+    &.active {
+      border-color: #e8b04a;
+      background: rgba(232, 176, 74, 0.15);
+      color: white;
+    }
+  }
+}
+
 .avatars {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(68px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  @media (orientation: portrait) {
+    grid-template-columns: repeat(auto-fill, minmax(68px, 1fr));
+  }
   gap: 8px;
   align-content: start;
   width: min(620px, 84vw);
