@@ -163,7 +163,6 @@ How to run it locally, the project structure and how releases are made.
 - Night reminders and other auxiliary text written by [Ben Finney](http://bignose.whitetree.org/projects/botc/diy/)
 - Spanish game texts from the official translations of The Pandemonium Institute
 - Iconography by [Font Awesome](https://fontawesome.com/)
-- Background image copyright and permission granted by [Ryan Maloney](https://www.artstation.com/maloney94)
 - Webfonts by [Google Fonts](https://fonts.google.com/) and [Online Web Fonts](https://www.onlinewebfonts.com/)
 - Voice chat audio through [Cloudflare Realtime](https://developers.cloudflare.com/realtime/)
 - All other images and icons are copyright to their respective owners
