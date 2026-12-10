@@ -4,6 +4,10 @@ Versions follow [Semantic Versioning](https://semver.org): a new feature bumps t
 version (3.1.0), fixes only bump the patch version (3.0.1). Version 3.0.0 is the first
 release of this fork; older versions belong to the original project.
 
+### Next version
+
+- Characters: opening the options menu closes the Characters panel and hides its tab, which used to show over the menu (and on phones lying down the panel starts below the top buttons)
+
 ### Version 3.54.0
 
 - Characters: a "Characters" tab on the right edge, like the official app, replaces the full-screen character reference. It opens a narrow parchment panel with each character's icon and name (with the English name in Spanish), grouped by team; a tap widens it to show the abilities and the jinxes under the script's title. On upright phones it's a tab in the bottom strip. The card button and the R key open and close it

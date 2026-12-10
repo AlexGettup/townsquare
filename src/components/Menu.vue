@@ -1,5 +1,5 @@
 <template>
-  <div id="controls">
+  <div id="controls" :class="{ 'menu-open': grimoire.isMenuOpen }">
     <!-- players: the diary of the game (its votes included) -->
     <span
       class="nomlog-summary diary"
@@ -735,6 +735,11 @@ export default {
   text-align: right;
   padding-right: 50px;
   z-index: 75;
+  // the open menu goes over the side panels and tabs (the characters tab on
+  // the right edge among them)
+  &.menu-open {
+    z-index: 85;
+  }
   // phones: the practice badge is top left; buttons that don't fit wrap to a
   // second row on the right instead of covering it
   @media (max-width: 767.98px) {
