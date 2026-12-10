@@ -1,248 +1,213 @@
 <template>
   <div class="voice-panel">
-    <div class="buttons">
-      <span
-        class="toggle"
-        :class="[
-          'status-' + voice.status,
-          { muted: voice.muted, speaking: !!voice.speaking[selfPeerId] },
-        ]"
-        @click="toggle"
-        :title="$t('voice.title')"
-      >
-        <font-awesome-icon :icon="icon" />
-      </span>
-      <!-- trouble: receive everyone again, reconnect or report it -->
-      <span
-        class="toggle help"
-        @click="toggleModal('voiceHelp')"
-        :title="$t('voice.help.title')"
-      >
-        <font-awesome-icon icon="exclamation-triangle" />
-      </span>
-    </div>
+    <ul
+      v-if="isShown"
+      class="menu"
+      ref="menu"
+      :class="inSide ? 'side' : 'dock'"
+    >
+      <li class="headline">{{ $t("voice.chats") }}</li>
 
-    <!-- touch screens: who talks in private, with the panel closed -->
-    <ul class="private-now" v-if="showPrivateNow" @click="open">
-      <li
-        v-for="{ location } in conversations"
-        :key="location"
-        :class="{ mine: location === voice.location }"
-        :style="{ borderLeftColor: placeColor(location) }"
-      >
-        <font-awesome-icon
-          icon="comments"
-          :style="{ color: placeColor(location) }"
-        />
-        <span>{{ placeName(location) }}</span>
-      </li>
-    </ul>
-
-    <component :is="isSheet ? 'BottomSheet' : 'div'" v-if="isShown">
-      <ul
-        class="menu"
-        ref="menu"
-        :class="{ floating: !isTouch && !inSide, side: inSide }"
-      >
-        <li class="sheet-header" v-if="isSheet">
-          <strong>{{ $t("voice.title") }}</strong>
-          <span
-            class="sheet-x"
-            :title="$t('player.closeMenu')"
-            @click="isOpen = false"
-          >
-            <font-awesome-icon icon="times" />
-          </span>
+      <template v-if="!isConnected">
+        <li class="error" v-if="voice.status === 'error'">
+          <small>{{ errorMessage }}</small>
         </li>
-        <li class="headline" v-else>{{ $t("voice.title") }}</li>
+        <li v-if="voice.status === 'connecting'" class="disabled">
+          {{ $t("voice.connecting") }}
+        </li>
+        <li v-else class="action" @click="join">
+          {{ $t("voice.join") }}
+          <em><font-awesome-icon icon="headset" /></em>
+        </li>
+      </template>
 
-        <template v-if="!isConnected">
-          <li class="error" v-if="voice.status === 'error'">
-            <small>{{ errorMessage }}</small>
-          </li>
-          <li v-if="voice.status === 'connecting'" class="disabled">
-            {{ $t("voice.connecting") }}
-          </li>
-          <li v-else class="action" @click="join">
-            {{ $t("voice.join") }}
-            <em><font-awesome-icon icon="headset" /></em>
-          </li>
-        </template>
-
-        <template v-else>
-          <!-- our own controls -->
-          <li class="action" @click="toggleMute">
-            {{ $t("voice.muteMicrophone") }}
+      <!-- Night: one list, where the storyteller wakes people up -->
+      <template v-else-if="grimoire.isNight">
+        <li class="subhead">{{ $t("voice.night") }}</li>
+        <template v-if="isStoryteller">
+          <li class="action" @click="toggleBroadcast">
+            {{ $t("voice.broadcast") }}
             <em>
-              <template v-if="!isTouch">[M]</template>
               <font-awesome-icon
-                :icon="['fas', voice.muted ? 'check-square' : 'square']"
+                :icon="['fas', voice.broadcast ? 'check-square' : 'square']"
               />
             </em>
           </li>
-          <li class="action" @click="leave">
-            {{ $t("voice.leave") }}
-            <em><font-awesome-icon icon="sign-out-alt" /></em>
+          <li class="hint">
+            <small>{{ $t("voice.wakeHint") }}</small>
           </li>
-
-          <!-- Night: one list, where the storyteller wakes people up -->
-          <template v-if="grimoire.isNight">
-            <li class="headline">{{ $t("voice.night") }}</li>
-            <template v-if="isStoryteller">
-              <li class="action" @click="toggleBroadcast">
-                {{ $t("voice.broadcast") }}
-                <em>
-                  <font-awesome-icon
-                    :icon="['fas', voice.broadcast ? 'check-square' : 'square']"
-                  />
-                </em>
-              </li>
-              <li class="hint">
-                <small>{{ $t("voice.wakeHint") }}</small>
-              </li>
-            </template>
-            <li v-else class="night-status" :class="{ awake: canHearHost }">
-              <font-awesome-icon :icon="nightStatus.icon" />
-              <small>{{ $t(nightStatus.key) }}</small>
-            </li>
-            <template v-for="person in everyone">
-              <li
-                :key="person.peerId"
-                class="person"
-                :class="[
-                  personClass(person),
-                  { hasOptions: hasOptions(person) },
-                ]"
-                :title="wakeTitle(person)"
-                @click="onNightTap(person)"
-              >
-                <span class="name">
-                  <font-awesome-icon
-                    v-if="canWake(person)"
-                    :icon="person.awake ? 'eye' : 'bed'"
-                    class="night-state"
-                  />
-                  {{ person.name }}
-                </span>
-                <em
-                  :class="{ mutable: canMute(person) }"
-                  :title="canMute(person) ? $t('voice.mutePlayer') : ''"
-                  @click.stop="mute(person)"
-                >
-                  <font-awesome-icon
-                    :icon="person.muted ? 'microphone-slash' : 'microphone'"
-                  />
-                </em>
-              </li>
-              <VoiceVolume
-                v-if="optionsFor === person.peerId && hasOptions(person)"
-                :key="person.peerId + '-volume'"
-                :peer-id="person.peerId"
+        </template>
+        <li v-else class="night-status" :class="{ awake: canHearHost }">
+          <font-awesome-icon :icon="nightStatus.icon" />
+          <small>{{ $t(nightStatus.key) }}</small>
+        </li>
+        <template v-for="person in everyone">
+          <li
+            :key="person.peerId"
+            class="person"
+            :class="[personClass(person), { hasOptions: hasOptions(person) }]"
+            :title="wakeTitle(person)"
+            @click="onNightTap(person)"
+          >
+            <span class="name">
+              <font-awesome-icon
+                v-if="canWake(person)"
+                :icon="person.awake ? 'eye' : 'bed'"
+                class="night-state"
               />
-            </template>
-          </template>
-
-          <!-- Day: the places, each with the people in it -->
-          <template v-else>
-            <li class="action" v-if="isStoryteller" @click="gather">
-              {{ $t("voice.gather") }}
-              <em><font-awesome-icon icon="bell" /></em>
-            </li>
-            <template v-for="place in dayPlaces">
-              <li
-                :key="place.location"
-                class="place"
-                :class="{ mine: place.location === voice.location }"
-                :style="{ borderLeftColor: place.color }"
-              >
-                <span class="place-name">
-                  <font-awesome-icon
-                    :icon="place.icon"
-                    :style="{ color: place.color }"
-                  />
-                  {{ place.name }}
-                </span>
-                <span class="actions">
-                  <template v-if="place.location === voice.location">
-                    <a
-                      v-if="place.location !== 'plaza'"
-                      @click="moveTo('plaza')"
-                    >
-                      {{ $t("voice.leaveConversation") }}
-                    </a>
-                  </template>
-                  <a
-                    v-else-if="!place.isPrivate || isStoryteller"
-                    @click="moveTo(place.location)"
-                  >
-                    {{ $t("voice.enter") }}
-                  </a>
-                  <template v-else-if="voice.requesting === place.location">
-                    <small>{{ $t("voice.requested") }}</small>
-                    <a @click="cancelRequest">{{ $t("voice.cancel") }}</a>
-                  </template>
-                  <a v-else @click="requestToJoin(place.location)">
-                    {{ $t("voice.askToJoin") }}
-                  </a>
-                </span>
-              </li>
-              <template v-for="person in place.people">
-                <li
-                  :key="place.location + person.peerId"
-                  class="person in-place"
-                  :class="[
-                    personClass(person),
-                    { hasOptions: hasOptions(person) },
-                  ]"
-                  @click="toggleOptions(person)"
-                >
-                  <span class="name">{{ person.name }}</span>
-                  <em
-                    :class="{ mutable: canMute(person) }"
-                    :title="canMute(person) ? $t('voice.mutePlayer') : ''"
-                    @click.stop="mute(person)"
-                  >
-                    <font-awesome-icon
-                      :icon="person.muted ? 'microphone-slash' : 'microphone'"
-                    />
-                  </em>
-                </li>
-                <!-- the options of the person tapped -->
-                <VoiceVolume
-                  v-if="optionsFor === person.peerId && hasOptions(person)"
-                  :key="place.location + person.peerId + '-volume'"
-                  :peer-id="person.peerId"
-                />
-                <li
-                  v-if="optionsFor === person.peerId && canInvite(person)"
-                  :key="place.location + person.peerId + '-invite'"
-                  class="action option"
-                  @click="invite(person)"
-                >
-                  <span>
-                    <font-awesome-icon icon="user-plus" />
-                    {{ $t("voice.invite") }}
-                  </span>
-                </li>
-              </template>
-            </template>
-            <li class="hint">
-              <small>{{ $t("voice.inviteHint") }}</small>
+              <font-awesome-icon
+                v-if="person.muted"
+                icon="microphone-slash"
+                class="muted-icon"
+              />
+              {{ person.name }}
+            </span>
+            <!-- storyteller: a tap here mutes them (a tap on the name wakes) -->
+            <em
+              v-if="canMute(person)"
+              class="mutable"
+              :title="$t('voice.mutePlayer')"
+              @click.stop="mute(person)"
+            >
+              <font-awesome-icon icon="microphone" />
+            </em>
+          </li>
+          <template v-if="optionsFor === person.peerId">
+            <VoiceVolume
+              v-if="hasOptions(person)"
+              :key="person.peerId + '-volume'"
+              :peer-id="person.peerId"
+            />
+            <li
+              v-if="canMute(person)"
+              :key="person.peerId + '-mute'"
+              class="action option"
+              @click="mute(person)"
+            >
+              <span>
+                <font-awesome-icon icon="microphone-slash" />
+                {{ $t("voice.mutePlayer") }}
+              </span>
             </li>
           </template>
         </template>
-      </ul>
-    </component>
+      </template>
+
+      <!-- Day, like the official app: the private conversations (ours
+           first), then the places -->
+      <template v-else>
+        <template v-for="group in groups">
+          <li
+            :key="group.location"
+            class="group"
+            :class="{ mine: group.isMine }"
+          >
+            <span class="names">
+              <template v-for="(person, i) in group.people">
+                <span
+                  :key="person.peerId"
+                  class="who"
+                  :class="personClass(person)"
+                  @click="toggleOptions(person)"
+                  ><font-awesome-icon
+                    v-if="person.muted"
+                    icon="microphone-slash"
+                    class="muted-icon"
+                  />{{ person.name }}</span
+                ><template v-if="i < group.people.length - 1">, </template>
+              </template>
+            </span>
+            <span class="actions">
+              <a v-if="group.isMine" @click="moveTo('plaza')">
+                {{ $t("voice.leaveConversation") }}
+              </a>
+              <a v-else-if="isStoryteller" @click="moveTo(group.location)">
+                {{ $t("voice.enter") }}
+              </a>
+              <template v-else-if="voice.requesting === group.location">
+                <small>{{ $t("voice.requested") }}</small>
+                <a @click="cancelRequest">{{ $t("voice.cancel") }}</a>
+              </template>
+              <a v-else @click="requestToJoin(group.location)">
+                {{ $t("voice.askToJoin") }}
+              </a>
+            </span>
+          </li>
+          <VoiceOptions
+            v-if="optionsIn(group.people)"
+            :key="group.location + '-options'"
+            :person="optionsIn(group.people)"
+            :can-invite="canInvite(optionsIn(group.people))"
+            :can-mute="canMute(optionsIn(group.people))"
+            @invite="invite"
+            @mute="mute"
+          />
+        </template>
+        <li class="separator" v-if="groups.length"></li>
+
+        <template v-for="place in places">
+          <li
+            :key="place.location"
+            class="place"
+            :class="{ mine: place.isMine }"
+            @click="moveTo(place.location)"
+          >
+            <span class="place-name">{{ place.name }}</span>
+            <small v-if="place.isMine">{{ $t("voice.here") }}</small>
+          </li>
+          <li
+            v-if="place.people.length"
+            :key="place.location + '-people'"
+            class="people"
+          >
+            <span>
+              <template v-for="(person, i) in place.people">
+                <span
+                  :key="person.peerId"
+                  class="who"
+                  :class="personClass(person)"
+                  @click="toggleOptions(person)"
+                  ><font-awesome-icon
+                    v-if="person.muted"
+                    icon="microphone-slash"
+                    class="muted-icon"
+                  />{{ person.name }}</span
+                ><template v-if="i < place.people.length - 1">, </template>
+              </template>
+            </span>
+          </li>
+          <VoiceOptions
+            v-if="optionsIn(place.people)"
+            :key="place.location + '-options'"
+            :person="optionsIn(place.people)"
+            :can-invite="canInvite(optionsIn(place.people))"
+            :can-mute="canMute(optionsIn(place.people))"
+            @invite="invite"
+            @mute="mute"
+          />
+        </template>
+        <li class="action" v-if="isStoryteller" @click="gather">
+          {{ $t("voice.gather") }}
+          <em><font-awesome-icon icon="bell" /></em>
+        </li>
+      </template>
+
+      <li class="footer" v-if="isConnected">
+        <a @click="toggleModal('voiceHelp')">{{ $t("voice.help.short") }}</a>
+        <a @click="leave">
+          {{ $t("voice.leave") }}
+          <font-awesome-icon icon="sign-out-alt" />
+        </a>
+      </li>
+    </ul>
   </div>
 </template>
 
 <script>
 import { mapGetters, mapState } from "vuex";
-import BottomSheet from "./BottomSheet";
 import VoiceVolume from "./VoiceVolume";
+import VoiceOptions from "./VoiceOptions";
 import peerNames from "../voice/peerNames";
-import { isTouchScreen } from "../touch";
-import closeOnOutsideClick from "../closeOnOutsideClick";
 import {
   FIXED_ROOMS,
   PLAZA,
@@ -250,71 +215,38 @@ import {
   isConversation,
 } from "../store/modules/voice";
 
-const ROOM_ICONS = {
-  tavern: "beer",
-  church: "church",
-  graveyard: "cross",
-};
-
 /**
- * Everything about voice chat, in one panel below the voice button: your own
- * controls and, below, the places with the people in each one. At night, one
- * list where the storyteller wakes people up and puts them back to sleep.
- * Below the button on computers, the bottom panel on touch screens.
+ * The voice panel, like the official app's "Chats": the private
+ * conversations (ours first, our name in yellow), then the places in purple,
+ * each with the people in it. Tapping a name shows its options (volume,
+ * invite, and for the storyteller mute). At night, one list where the
+ * storyteller wakes people up and puts them back to sleep.
+ *
+ * Our microphone is top right (VoiceButtons.vue). The panel opens from the
+ * "Voice" tab: on the left edge in landscape, in the bottom strip upright
+ * (PanelTabs.vue).
  */
 export default {
-  components: { BottomSheet, VoiceVolume },
-  mixins: [
-    peerNames,
-    closeOnOutsideClick({
-      isOpen: "isOpen",
-      inside() {
-        return [this.$el, this.$refs.menu];
-      },
-      // on a computer it stays open beside the game; on a touch screen it
-      // would cover the game
-      close() {
-        if (this.isSheet) this.isOpen = false;
-      },
-    }),
-  ],
+  components: { VoiceVolume, VoiceOptions },
+  mixins: [peerNames],
   data() {
     return {
-      isOpen: false,
-      isTouch: isTouchScreen(),
       // the person whose options are showing
       optionsFor: null,
-      // computers: the microphone and speaker choices are showing
     };
   },
   computed: {
-    // landscape: the panel opens from the "Voice" tab on the left edge
-    // (PanelTabs.vue)
+    // landscape: the panel opens from the "Voice" tab on the left edge;
+    // upright, the strip at the bottom shows it while its tab is chosen
     inSide: function () {
       return this.sideTab !== null;
     },
     isShown: function () {
-      return this.inSide ? this.sideTab === "voice" : this.isOpen;
-    },
-    // touch screens, upright: the bottom panel
-    isSheet: function () {
-      return this.isTouch && !this.inSide;
-    },
-    icon: function () {
-      if (!this.isConnected) return "headset";
-      return this.voice.muted ? "microphone-slash" : "microphone";
+      return this.inSide ? this.sideTab === "voice" : true;
     },
     errorMessage: function () {
       const key = `voice.errors.${this.voice.error}`;
       return this.$te(key) ? this.$t(key) : this.$t("voice.errors.generic");
-    },
-    showPrivateNow: function () {
-      return (
-        this.isTouch &&
-        this.isConnected &&
-        !this.grimoire.isNight &&
-        this.conversations.length > 0
-      );
     },
     canHearHost: function () {
       return this.canHear(STORYTELLER);
@@ -328,29 +260,28 @@ export default {
         : { icon: "bed", key: "voice.youAreAsleep" };
     },
     everyone: function () {
-      return this.peopleIn(Object.values(this.places).flat());
+      return this.peopleIn(Object.values(this.voicePlaces).flat());
     },
-    dayPlaces: function () {
-      const place = (location, icon, extra = {}) => ({
+    // the private conversations, ours first
+    groups: function () {
+      const groups = this.conversations.map(({ location, members }) => ({
         location,
-        icon,
-        color: this.placeColor(location),
-        name: this.$t(`voice.places.${location}`),
-        people: this.peopleIn(this.places[location] || []),
-        ...extra,
-      });
+        isMine: location === this.voice.location,
+        people: this.peopleIn(members),
+      }));
       return [
-        place(PLAZA, "users"),
-        ...this.conversations.map(({ location, members }) => ({
-          location,
-          icon: "comments",
-          color: this.placeColor(location),
-          name: this.$t("chat.privateConversation"),
-          people: this.peopleIn(members),
-          isPrivate: true,
-        })),
-        ...FIXED_ROOMS.map((location) => place(location, ROOM_ICONS[location])),
+        ...groups.filter(({ isMine }) => isMine),
+        ...groups.filter(({ isMine }) => !isMine),
       ];
+    },
+    // the plaza and the rooms
+    places: function () {
+      return [PLAZA, ...FIXED_ROOMS].map((location) => ({
+        location,
+        isMine: location === this.voice.location,
+        name: this.$t(`voice.places.${location}`),
+        people: this.peopleIn(this.voicePlaces[location] || []),
+      }));
     },
     ...mapState(["voice", "grimoire", "sideTab"]),
     ...mapGetters("voice", [
@@ -360,8 +291,8 @@ export default {
       "night",
       "canHear",
       "showSpeaking",
-      "places",
     ]),
+    ...mapGetters({ voicePlaces: "voice/places" }),
   },
   methods: {
     /** The people given, in seat order, with what the list shows of each. */
@@ -371,7 +302,7 @@ export default {
         return {
           peerId,
           isSelf,
-          name: this.peerLabel(peerId),
+          name: this.peerName(peerId),
           muted: isSelf ? this.voice.muted : this.voice.peers[peerId].muted,
           awake: !isSelf && this.isAwake(peerId),
           // at night players don't see who is talking unless they hear them
@@ -379,16 +310,24 @@ export default {
         };
       });
     },
-    personClass({ speaking, muted, awake, ...person }) {
-      return { speaking, muted, awake, wakeable: this.canWake(person) };
+    personClass({ speaking, muted, awake, isSelf, ...person }) {
+      return {
+        speaking,
+        muted,
+        awake,
+        self: isSelf,
+        wakeable: this.canWake({ isSelf, ...person }),
+        hasOptions: this.hasOptions({ isSelf, ...person }),
+      };
     },
-    toggle() {
-      if (this.inSide) this.$store.commit("toggleSideTab", "voice");
-      else this.isOpen = !this.isOpen;
-    },
-    open() {
-      if (this.inSide) this.$store.commit("setSideTab", "voice");
-      else this.isOpen = true;
+    // the person of these whose options are showing
+    optionsIn(people) {
+      return (
+        people.find(
+          (person) =>
+            person.peerId === this.optionsFor && this.hasOptions(person),
+        ) || null
+      );
     },
     join() {
       this.$store.dispatch("voice/join");
@@ -399,14 +338,12 @@ export default {
     toggleModal(name) {
       this.$store.commit("toggleModal", name);
     },
-    toggleMute() {
-      this.$store.dispatch("voice/toggleMute");
-    },
     canMute({ isSelf, muted }) {
       return this.isStoryteller && !isSelf && !muted;
     },
     mute(person) {
       if (this.canMute(person)) {
+        this.optionsFor = null;
         this.$store.dispatch("voice/mutePeer", person.peerId);
       }
     },
@@ -438,7 +375,7 @@ export default {
     },
     // day: anyone but ourselves and whoever already is in our conversation
     canInvite({ isSelf, peerId }) {
-      if (isSelf) return false;
+      if (isSelf || this.grimoire.isNight) return false;
       return !(
         isConversation(this.voice.location) &&
         this.locationOf(peerId) === this.voice.location
@@ -466,6 +403,9 @@ export default {
       this.$store.dispatch("voice/invite", peerId);
     },
     moveTo(location) {
+      if (location === this.voice.location) return;
+      // a private conversation: only the storyteller walks in
+      if (isConversation(location) && !this.isStoryteller) return;
       this.$store.dispatch("voice/moveTo", location);
     },
     requestToJoin(location) {
@@ -475,145 +415,19 @@ export default {
       this.$store.dispatch("voice/cancelRequest");
     },
   },
-  watch: {
-    // on a computer it opens beside the game; on a touch screen only when asked
-    isConnected(isConnected) {
-      if (isConnected && !this.isTouch && !this.inSide) this.isOpen = true;
-    },
-  },
 };
 </script>
 
 <style scoped lang="scss">
 @import "../vars.scss";
 
+// like the official app
+$self: #f5c542;
+$place: #b39cf5;
+
 .voice-panel {
   position: relative;
   text-align: left;
-}
-
-.buttons {
-  display: flex;
-  gap: 6px;
-}
-
-// boxed like the options cog
-.toggle {
-  &.help {
-    color: #ffb347;
-    &:hover {
-      color: red;
-    }
-  }
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-  width: 40px;
-  height: 40px;
-  font-size: 20px;
-  cursor: pointer;
-  background: rgba(0, 0, 0, 0.5);
-  border: 3px solid black;
-  border-radius: 10px;
-  transition:
-    color 250ms,
-    box-shadow 250ms;
-
-  svg {
-    filter: drop-shadow(0 0 5px rgba(0, 0, 0, 1));
-  }
-
-  &:hover {
-    color: red;
-  }
-  &.status-connecting {
-    animation: blink 1s infinite;
-  }
-  &.status-connected {
-    color: $voice-speaking;
-    &.muted {
-      color: $demon;
-    }
-    &.speaking {
-      box-shadow: 0 0 10px 3px $voice-speaking;
-    }
-  }
-  &.status-error {
-    color: $demon;
-  }
-}
-
-@keyframes blink {
-  50% {
-    opacity: 0.5;
-    color: gray;
-  }
-}
-
-// small, in the corner: it must leave the seats alone
-.private-now {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 2px;
-  width: max-content;
-  max-width: 42vw;
-  margin: 3px 0 0;
-  padding: 0;
-  list-style-type: none;
-  font-size: 12px;
-  line-height: 1.3;
-
-  li {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    max-width: 100%;
-    box-sizing: border-box;
-    padding: 2px 5px;
-    background: rgba(0, 0, 0, 0.7);
-    border-left: 3px solid transparent;
-    border-radius: 4px;
-
-    &.mine {
-      background: rgba(255, 255, 255, 0.2);
-      font-weight: bold;
-    }
-    svg {
-      flex-shrink: 0;
-    }
-    span {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-  }
-}
-
-// on computers: a side panel below the button, scrolling if it doesn't fit
-.menu.floating {
-  width: 280px;
-  max-width: calc(100vw - 20px);
-  max-height: calc(100vh - 60px);
-  margin: 3px 0 0;
-  padding: 0;
-  overflow-y: auto;
-  scrollbar-width: thin;
-  list-style-type: none;
-  box-shadow: 0 0 10px black;
-  border: 3px solid black;
-  border-radius: 0 10px 10px 10px;
-
-  li {
-    min-height: 30px;
-    padding: 2px 6px;
-    // other panels can sit below it: they must not show through
-    background: rgba(0, 0, 0, 0.92);
-    // the mute button's larger tap area must not make the panel scroll
-    overflow: hidden;
-    box-sizing: border-box;
-  }
 }
 
 .menu.side {
@@ -621,10 +435,27 @@ export default {
   overflow-y: auto;
   scrollbar-width: thin;
   list-style-type: none;
-  li {
-    min-height: 30px;
-    padding: 2px 0;
-  }
+}
+
+// upright screens: the strip at the bottom, while its tab is chosen
+// (PanelTabs.vue)
+.menu.dock {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--dock-bar) + env(safe-area-inset-bottom, 0px));
+  height: var(--dock-body);
+  margin: 0;
+  padding: 6px max(12px, env(safe-area-inset-right, 0px)) 6px
+    max(12px, env(safe-area-inset-left, 0px));
+  box-sizing: border-box;
+  overflow-y: auto;
+  list-style-type: none;
+  background: var(--side-bg);
+}
+.has-dock:not(.dock-voice) .menu.dock,
+.has-dock.dock-closed .menu.dock {
+  display: none;
 }
 
 .menu li {
@@ -632,11 +463,11 @@ export default {
   align-items: center;
   justify-content: space-between;
   gap: 6px;
+  min-height: 28px;
+  padding: 2px 0;
   color: white;
 
-  &.action:hover,
-  &.wakeable:hover,
-  &.hasOptions:hover {
+  &.action:hover {
     cursor: pointer;
     color: red;
   }
@@ -651,39 +482,78 @@ export default {
     color: $demon;
   }
 
-  &.night-status {
-    justify-content: flex-start;
-    gap: 8px;
-    color: gray;
-    cursor: default;
-    &.awake {
-      color: white;
-    }
-  }
-
   em {
     flex-shrink: 0;
     font-style: normal;
     font-size: 80%;
   }
 
-  &.place {
-    margin-top: 2px;
-    border-left: 4px solid rgba(255, 255, 255, 0.2);
+  &.headline {
+    font-size: 120%;
     font-weight: bold;
-    cursor: default;
+  }
 
-    &.mine {
-      background: rgba(255, 255, 255, 0.15);
+  &.subhead {
+    color: gray;
+    font-size: 90%;
+  }
+
+  &.night-status {
+    justify-content: flex-start;
+    gap: 8px;
+    color: gray;
+    &.awake {
+      color: white;
     }
   }
 
-  .place-name {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    overflow: hidden;
-    text-overflow: ellipsis;
+  // a private conversation: only names, like the official app
+  &.group {
+    align-items: baseline;
+    &.mine {
+      font-weight: bold;
+    }
+  }
+
+  &.separator {
+    min-height: 0;
+    margin: 4px 0;
+    padding: 0;
+    border-top: 1px dashed rgba(255, 255, 255, 0.4);
+  }
+
+  // the plaza and the rooms, in purple
+  &.place {
+    margin-top: 2px;
+    padding: 2px 8px;
+    color: $place;
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 6px;
+    cursor: pointer;
+    &:hover {
+      color: white;
+    }
+    &.mine {
+      cursor: default;
+      background: rgba(179, 156, 245, 0.2);
+      color: white;
+    }
+    small {
+      color: gray;
+      font-size: 75%;
+    }
+  }
+
+  // who is in a place, small, below it
+  &.people {
+    min-height: 0;
+    padding: 0 8px 2px 16px;
+    font-size: 80%;
+    color: gray;
+  }
+
+  .names {
+    min-width: 0;
   }
 
   .actions {
@@ -691,50 +561,47 @@ export default {
     flex-shrink: 0;
     align-items: center;
     gap: 6px;
-    font-size: 85%;
+    font-size: 80%;
     font-weight: normal;
-
-    a {
-      cursor: pointer;
-      color: $outsider;
-      &:hover {
-        color: red;
-      }
-    }
     small {
       color: gray;
     }
   }
 
+  a {
+    cursor: pointer;
+    color: $outsider;
+    &:hover {
+      color: red;
+    }
+  }
+
   &.person {
     cursor: default;
-
-    &.in-place {
-      padding-left: 20px;
-    }
     .name {
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
     }
-    &.speaking {
-      .name {
-        color: $voice-speaking;
-      }
-      em {
-        color: $voice-speaking;
-        filter: drop-shadow(0 0 4px $voice-speaking);
-      }
+    &.self .name {
+      color: $self;
     }
-    &.muted em {
-      color: $demon;
+    &.speaking .name {
+      color: $voice-speaking;
     }
     em.mutable {
       // easy to hit with a finger
       padding: 6px;
       margin: -6px;
+      cursor: pointer;
       &:hover {
-        cursor: pointer;
+        color: red;
+      }
+    }
+    &.wakeable,
+    &.hasOptions {
+      cursor: pointer;
+      &:hover {
         color: red;
       }
     }
@@ -749,24 +616,47 @@ export default {
   }
 
   &.option {
-    padding-left: 32px;
+    padding-left: 12px;
     font-size: 90%;
     color: $outsider;
+    cursor: pointer;
+    &:hover {
+      color: red;
+    }
   }
 
-  &.headline {
-    justify-content: center;
-    font-family: PiratesBay, sans-serif;
-    letter-spacing: 1px;
-    text-align: center;
-    background: linear-gradient(
-      to right,
-      $townsfolk 0%,
-      rgba(0, 0, 0, 0.5) 20%,
-      rgba(0, 0, 0, 0.5) 80%,
-      $demon 100%
-    );
-    cursor: default;
+  &.footer {
+    flex-wrap: wrap;
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+    font-size: 80%;
+    a {
+      color: #ccc;
+    }
   }
+}
+
+// a name in a list
+.who {
+  white-space: nowrap;
+  &.self {
+    color: $self;
+  }
+  &.speaking {
+    color: $voice-speaking;
+  }
+  &.hasOptions {
+    cursor: pointer;
+    &:hover {
+      color: red;
+    }
+  }
+}
+
+.muted-icon {
+  margin-right: 3px;
+  font-size: 80%;
+  color: $demon;
 }
 </style>

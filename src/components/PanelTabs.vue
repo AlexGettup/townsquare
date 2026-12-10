@@ -60,7 +60,7 @@ const PANELS = {
  *
  * Upright screens: the panels share a strip at the bottom, one at a time,
  * picked with tabs below it. Tapping the open tab folds the strip and the
- * town square grows. The voice panel stays in the top left corner there.
+ * town square grows.
  *
  * The panels keep their own components: the classes this sets on <html>
  * (has-side, side-<tab>; has-dock, dock-<tab>, dock-closed) place them, see
@@ -118,6 +118,9 @@ export default {
       // storyteller: the guided night, first while it's on
       if (this.isGuidedNightShown) {
         tabs.push({ id: "night", label: this.$t("guidedNight.tab") });
+      }
+      if (this.voice.isAvailable && this.session.sessionId) {
+        tabs.push({ id: "voice", label: this.$t("townSquare.voiceTab") });
       }
       if (this.hasChat) {
         tabs.push({ ...this.chatTab, label: this.$t("townSquare.textTab") });

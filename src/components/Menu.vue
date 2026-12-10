@@ -90,6 +90,8 @@
     >
       <font-awesome-icon icon="address-card" />
     </span>
+    <!-- voice chat: problems and our microphone, beside the cog -->
+    <VoiceButtons />
     <div class="menu" ref="menu" :class="{ open: grimoire.isMenuOpen }">
       <font-awesome-icon icon="cog" @click="toggleMenu" />
       <ul>
@@ -455,9 +457,10 @@ import closeOnOutsideClick from "../closeOnOutsideClick";
 import { isTouchScreen } from "../touch";
 import VoiceDevices from "./VoiceDevices";
 import VoiceNoise from "./VoiceNoise";
+import VoiceButtons from "./VoiceButtons";
 
 export default {
-  components: { VoiceDevices, VoiceNoise },
+  components: { VoiceDevices, VoiceNoise, VoiceButtons },
   mixins: [
     closeOnOutsideClick({
       isOpen: "grimoire.isMenuOpen",
@@ -727,8 +730,8 @@ export default {
   text-align: right;
   padding-right: 50px;
   z-index: 75;
-  // phones: the voice button (or the practice badge) is top left; buttons
-  // that don't fit wrap to a second row on the right instead of covering it
+  // phones: the practice badge is top left; buttons that don't fit wrap to a
+  // second row on the right instead of covering it
   @media (max-width: 767.98px) {
     max-width: calc(100vw - 70px);
     box-sizing: border-box;
