@@ -3,11 +3,11 @@
 // people (public domain), see assets/avatars/SOURCES.md.
 const images = require.context("./assets/avatars", false, /\.webp$/);
 
-/** Ids of every picture, in order */
+/** Ids of every picture, in number order (animal-99 before animal-100) */
 export const AVATARS = images
   .keys()
   .map((key) => key.replace(/^\.\/(.*)\.webp$/, "$1"))
-  .sort();
+  .sort((a, b) => a.localeCompare(b, "en", { numeric: true }));
 
 /**
  * URL of a picture, or "" if there is no such one (an old or unknown id)
