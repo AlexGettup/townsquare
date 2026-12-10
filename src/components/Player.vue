@@ -599,7 +599,8 @@ import { PERSONALITIES } from "../practicePersonality";
 
 // Token sizes as a share of the circle's diameter, measured on 11 screen sizes
 // so that with up to 13 players neither tokens nor names touch each other.
-// few players: the middle of the circle and the reminders need room too
+// few players: the middle of the circle and the reminders need room too.
+// Computers with 5 to 8 players raise it with --token-max (TownSquare.vue)
 const MAX_TOKEN_SIZE = 0.19;
 // many players: below this characters can't be read or tapped, so names may
 // touch their neighbours instead
@@ -620,7 +621,7 @@ const tokenWidth = (playerCount, zoom) => {
   const size =
     `clamp(${circle} * ${MIN_TOKEN_SIZE}, ` +
     `${circle} * ${fit} - var(--name-room), ` +
-    `${circle} * ${MAX_TOKEN_SIZE})`;
+    `${circle} * var(--token-max, ${MAX_TOKEN_SIZE}))`;
   // --token-scale: smaller on screens lying down (TownSquare.vue)
   return `calc(${size} * var(--token-scale, 1) + ${zoom}vmin)`;
 };
@@ -1855,9 +1856,10 @@ li.picking-seat .reminderHoverTarget {
 the direction outwards for each seat: --out-x, --out-y, --name-side) *****/
 .circle .player {
   // the picture's side, and how far its centre is from the token's centre,
-  // in token widths
-  --avatar: 1.27;
-  --reach: 0.85;
+  // in token widths. A token bigger than usual (--token-grow, TownSquare.vue)
+  // grows inwards only: its picture and name stay the same size and place
+  --avatar: calc(1.27 / var(--token-grow, 1));
+  --reach: calc(0.5 + 0.35 / var(--token-grow, 1));
 
   > .avatar {
     position: absolute;

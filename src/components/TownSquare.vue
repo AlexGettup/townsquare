@@ -433,11 +433,13 @@ export default {
       margin-left: calc(-25% - 2.5px);
       width: 50%;
       pointer-events: all;
-      // computers: reminders at about 60% of the token, like on phones
+      // computers: reminders at about 60% of the token, like on phones; as
+      // big as usual when the token is bigger (--token-grow), or two
+      // reminders a seat would meet in the middle of the circle
       @media (orientation: landscape) {
-        margin-left: calc(-27% - 2.5px);
-        width: 54%;
-        padding-bottom: 54%;
+        margin-left: calc(-27% / var(--token-grow, 1) - 2.5px);
+        width: calc(54% / var(--token-grow, 1));
+        padding-bottom: calc(54% / var(--token-grow, 1));
       }
     }
   }
@@ -592,6 +594,23 @@ export default {
 @for $i from 1 through 20 {
   .circle.size-#{$i} > li {
     @include on-circle($item-count: $i);
+  }
+}
+
+// computers with 5 to 8 players: bigger tokens (Player.vue), growing inwards,
+// as far as two reminders a seat still don't meet in the middle (measured on
+// 1920x1080 and 1366x768). Phones keep them as they are: their circle is
+// too small for that
+.circle {
+  @media (orientation: landscape) {
+    &.size-5,
+    &.size-6,
+    &.size-7,
+    &.size-8 {
+      --token-max: 0.22;
+      // how much bigger than usual (0.19, see Player.vue)
+      --token-grow: calc(0.22 / 0.19);
+    }
   }
 }
 
