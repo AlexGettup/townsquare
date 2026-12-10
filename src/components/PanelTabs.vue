@@ -391,6 +391,20 @@ html.dock-night {
 }
 
 /***** landscape: tabs on the left edge *****/
+@keyframes side-tab-out {
+  from {
+    transform: none;
+  }
+}
+@keyframes side-panel-in {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: none;
+  }
+}
+
 .side-tabs {
   display: none;
 }
@@ -436,6 +450,7 @@ html.dock-night {
       // the open one: on its panel's right edge, at its own height
       &.open {
         transform: translateX(calc(min(var(--side-w), 100vw - 50px) - 1px));
+        animation: side-tab-out 200ms ease-out;
         color: white;
         box-shadow: 6px 0 10px rgba(0, 0, 0, 0.6);
       }

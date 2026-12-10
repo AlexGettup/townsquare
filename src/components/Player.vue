@@ -597,7 +597,8 @@ const tokenWidth = (playerCount, zoom) => {
     `clamp(${circle} * ${MIN_TOKEN_SIZE}, ` +
     `${circle} * ${fit} - var(--name-room), ` +
     `${circle} * ${MAX_TOKEN_SIZE})`;
-  return `calc(${size} + ${zoom}vmin)`;
+  // --token-scale: smaller on screens lying down (TownSquare.vue)
+  return `calc(${size} * var(--token-scale, 1) + ${zoom}vmin)`;
 };
 
 export default {

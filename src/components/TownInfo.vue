@@ -179,6 +179,42 @@ export default {
     }
   }
 
+  // computers: out of the middle, in the bottom right corner like the
+  // official app, so the reminders around the seats don't run into it
+  @media (orientation: landscape) {
+    position: fixed;
+    right: 10px;
+    bottom: 10px;
+    z-index: 20;
+    width: auto;
+    height: auto;
+    max-width: 40vw;
+    padding: 6px 12px 8px;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: flex-end;
+    gap: 2px;
+    background: rgba(12, 8, 10, 0.97);
+    border: var(--side-border);
+    border-radius: 10px;
+    box-shadow: 0 0 10px black;
+    font-size: 75%;
+
+    li {
+      width: auto;
+      justify-content: flex-end;
+    }
+    // stronger than the rule for the middle, which comes later in the file
+    li.edition.edition {
+      position: static;
+      max-height: none;
+      width: 190px;
+      height: 80px;
+      background-position: right center;
+      background-size: contain;
+    }
+  }
+
   li.edition {
     width: 220px;
     height: 200px;

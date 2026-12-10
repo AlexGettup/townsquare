@@ -29,4 +29,7 @@ $voice-speaking: #3ddc84;
   box-shadow: 0 0 20px black;
   filter: none;
   transform: none;
+  // slides out of the left edge, like a drawer (keyframes in PanelTabs.vue)
+  transition: none;
+  animation: side-panel-in 200ms ease-out;
 }
