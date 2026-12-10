@@ -99,6 +99,8 @@ Ideas move from here to a `feature/<name>` branch once we decide to build them.
 - **3.51.0** Audio tab in the menu; voice problems button only there and in the voice panel
 - **3.52.0** Unread text chat count fixed; reminder list scrolls to the top on phones; faster
   practice votes
+- **3.53.0** Violet velvet and mist background; names above the tokens in the top half; bigger
+  tokens and reminders on computers
 
 ## Planned
 

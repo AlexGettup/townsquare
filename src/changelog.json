@@ -1,5 +1,23 @@
 [
   {
+    "version": "3.53.0",
+    "date": "2026-12-10",
+    "title": {
+      "en": "New background, names above the tokens",
+      "es": "Nuevo fondo y nombres encima de las fichas"
+    },
+    "en": [
+      "Background: a plain violet velvet by day that fades into a violet mist at night, replacing the old town image. The menu's \"Background image\" option is gone",
+      "Town square: in the top half of the circle the names sit above the tokens, so reminders stay next to their token",
+      "Computers: reminders are bigger (about 60% of a token, like on phones), and with up to 12 players the character tokens are bigger too"
+    ],
+    "es": [
+      "Fondo: un terciopelo violeta liso de día que se funde en una niebla violeta de noche, en lugar de la antigua imagen del pueblo. Desaparece la opción «Imagen de fondo» del menú",
+      "Plaza: en la mitad de arriba del círculo los nombres van encima de las fichas, así los recordatorios quedan junto a su ficha",
+      "Ordenadores: los recordatorios son más grandes (más o menos un 60 % de una ficha, como en el móvil) y, con 12 jugadores o menos, las fichas de personaje también"
+    ]
+  },
+  {
     "version": "3.52.0",
     "date": "2026-12-10",
     "title": {
