@@ -6,6 +6,9 @@ release of this fork; older versions belong to the original project.
 
 ### Next version
 
+- Characters: opening the options menu closes the Characters panel and hides its tab, which used to show over the menu (and on phones lying down the panel starts below the top buttons)
+- Menu: the full-screen character reference is back in the Help tab, above the night order sheet
+- Town square: each seat has a square picture on the outer side of the circle, like botc.app, with the name on it, and the character tokens sit closer together around the centre. Players choose their picture from their seat's menu ("Choose avatar"), and the storyteller can set any seat's; the choice syncs to everyone and is remembered on that device for the next games. The picker has two sections: "Cats", 34 cat photos from Wikimedia Commons, and "Met", 16 painted portraits from The Met, all public domain. On phones the circle sits higher so names aren't covered
 - Upright phones: the game info (players, alive, votes, day and timer on one line, teams on the other) leaves the middle of the circle for a strip in the top left corner, beside the menu buttons, without the script logo. The practice game's badge moves to the bottom right corner, above the bottom strip, and its options open upwards
 
 ### Version 3.54.0

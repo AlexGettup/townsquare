@@ -1,5 +1,5 @@
 <template>
-  <div id="controls">
+  <div id="controls" :class="{ 'menu-open': grimoire.isMenuOpen }">
     <!-- players: the diary of the game (its votes included) -->
     <span
       class="nomlog-summary diary"
@@ -430,6 +430,12 @@
         <template v-if="tab === 'help'">
           <!-- Help -->
           <li class="headline">{{ $t("menu.help") }}</li>
+          <!-- the full-screen character sheet; the Characters tab on the
+               right edge is the quick one -->
+          <li @click="toggleModal('reference')">
+            {{ $t("menu.referenceSheet") }}
+            <em><font-awesome-icon icon="address-card" /></em>
+          </li>
           <li @click="toggleModal('nightOrder')">
             {{ $t("menu.nightOrderSheet") }}
             <em class="key">[N]</em>
@@ -756,6 +762,11 @@ export default {
   text-align: right;
   padding-right: 50px;
   z-index: 75;
+  // the open menu goes over the side panels and tabs (the characters tab on
+  // the right edge among them)
+  &.menu-open {
+    z-index: 85;
+  }
   // phones: the game info is top left (TownInfo.vue); buttons that don't fit wrap to a
   // second row on the right instead of covering it
   @media (max-width: 767.98px) {
