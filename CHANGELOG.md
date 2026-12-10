@@ -7,6 +7,7 @@ release of this fork; older versions belong to the original project.
 ### Next version
 
 - Characters: opening the options menu closes the Characters panel and hides its tab, which used to show over the menu (and on phones lying down the panel starts below the top buttons)
+- Menu: the full-screen character reference is back in the Help tab, above the night order sheet
 
 ### Version 3.54.0
 

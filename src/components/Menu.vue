@@ -430,6 +430,12 @@
         <template v-if="tab === 'help'">
           <!-- Help -->
           <li class="headline">{{ $t("menu.help") }}</li>
+          <!-- the full-screen character sheet; the Characters tab on the
+               right edge is the quick one -->
+          <li @click="toggleModal('reference')">
+            {{ $t("menu.referenceSheet") }}
+            <em><font-awesome-icon icon="address-card" /></em>
+          </li>
           <li @click="toggleModal('nightOrder')">
             {{ $t("menu.nightOrderSheet") }}
             <em class="key">[N]</em>
