@@ -356,6 +356,11 @@ export default {
   // what to leave for a name, from its height: it follows the text size
   --circle-size: calc(100vmin - 40px);
   --name-room: calc((1.44em + 6px) * 0.8);
+  // computers: a bit smaller, like the official app, so the reminders fit
+  // around them (the zoom in the menu still adds to it)
+  @media (orientation: landscape) {
+    --token-scale: 0.85;
+  }
 
   @media (orientation: portrait) {
     height: 100vw;
@@ -397,6 +402,12 @@ export default {
       margin-left: calc(-25% - 2.5px);
       width: 50%;
       pointer-events: all;
+      // computers: smaller reminders
+      @media (orientation: landscape) {
+        margin-left: calc(-21% - 2.5px);
+        width: 42%;
+        padding-bottom: 42%;
+      }
     }
   }
 }
