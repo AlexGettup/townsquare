@@ -429,13 +429,9 @@ ul {
   bottom: 0;
   top: 0;
   pointer-events: none;
-  background: black;
-  background: linear-gradient(
-    180deg,
-    rgba(0, 0, 0, 1) 0%,
-    rgba(1, 22, 46, 1) 50%,
-    rgba(0, 39, 70, 1) 100%
-  );
+  // night: the violet mist fades in over the daytime velvet
+  background: url("assets/background-night.webp") center center;
+  background-size: cover;
   opacity: 0;
   transition: opacity 1s ease-in-out;
   &:after {
@@ -447,11 +443,11 @@ ul {
     // and everything slower at night
     background: url("assets/clouds.webp") repeat;
     background-size: 2000px auto;
-    opacity: 0.3;
+    opacity: 0.15;
   }
 }
 
 #app.night > .backdrop {
-  opacity: 0.5;
+  opacity: 1;
 }
 </style>
