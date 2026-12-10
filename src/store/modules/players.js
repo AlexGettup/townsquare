@@ -18,6 +18,8 @@ const NEWPLAYER = {
   hasNominated: false,
   wasNominated: false,
   pronouns: "",
+  // picture chosen by the player (src/avatars.js), "" for none
+  avatar: "",
 };
 
 const state = () => ({
@@ -127,13 +129,16 @@ const actions = {
         return player;
       });
     } else {
-      players = state.players.map(({ name, id, pronouns, connected }) => ({
-        ...NEWPLAYER,
-        name,
-        id,
-        pronouns,
-        connected,
-      }));
+      players = state.players.map(
+        ({ name, id, pronouns, avatar, connected }) => ({
+          ...NEWPLAYER,
+          name,
+          id,
+          pronouns,
+          avatar,
+          connected,
+        }),
+      );
     }
     commit("set", players);
     commit("setBluff", undefined, { root: true });

@@ -304,11 +304,10 @@ ul {
     padding-bottom: var(--dock-space, 0px);
     transition: padding-bottom 200ms;
   }
-  // with the strip, the circle starts below the menu buttons, and the names
-  // above the top tokens (TownSquare.vue) too
+  // with the strip, the circle starts below the menu buttons
   @media (orientation: portrait) {
     .has-dock & {
-      padding-top: calc(48px + 24px);
+      padding-top: 48px;
     }
   }
   @media (orientation: portrait) and (max-width: 767.98px) {

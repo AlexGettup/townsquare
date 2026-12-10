@@ -170,6 +170,7 @@ export default new Vuex.Store({
       messages: false,
       nightOrder: false,
       note: false,
+      avatar: false,
       reference: false,
       reminder: false,
       role: false,

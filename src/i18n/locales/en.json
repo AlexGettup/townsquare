@@ -350,6 +350,7 @@
     "changeRole": "Change Character",
     "sendCharacter": "Send their character",
     "changePronouns": "Change Pronouns",
+    "changeAvatar": "Choose avatar",
     "rename": "Rename",
     "voteValue": "Vote: {value}",
     "movePlayer": "Move Player",
@@ -470,6 +471,15 @@
       "placeholder": "Claims Chef, saw a 1…",
       "hint": "Only you can see it. Saved on this device.",
       "clearAll": "Clear all notes"
+    },
+    "avatar": {
+      "title": "Choose your avatar",
+      "none": "No avatar",
+      "credit": "Public domain pictures: cat photos from Wikimedia Commons and portraits from The Met",
+      "sections": {
+        "cat": "Cats",
+        "met": "Met"
+      }
     },
     "reminder": {
       "title": "Choose a reminder token:",
