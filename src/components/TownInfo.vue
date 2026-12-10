@@ -53,6 +53,7 @@
           :icon="teams.outsider > 1 ? 'user-friends' : 'user'"
         />
       </span>
+      <span class="break"></span>
       <span>
         {{ teams.minion }}
         <font-awesome-icon
@@ -229,7 +230,8 @@ export default {
     }
   }
 
-  li.toggle {
+  li.toggle,
+  li .break {
     display: none;
   }
 
@@ -291,6 +293,24 @@ export default {
     }
     &.collapsed li.counts {
       display: none;
+    }
+    // good (townsfolk, outsiders) and evil (minions, demons) on two lines,
+    // for a narrower box
+    li .break {
+      display: block;
+      flex-basis: 100%;
+      height: 0;
+    }
+    li .break + span {
+      margin-left: 0;
+    }
+    // the day or night row (DayPhase.vue) closer together
+    li.day-phase {
+      gap: 2px 6px;
+      margin-top: 1px;
+    }
+    li.day-phase ::v-deep svg {
+      margin-right: 2px !important;
     }
   }
   @media (orientation: portrait) and (min-width: 768px) {
