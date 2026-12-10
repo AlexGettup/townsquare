@@ -1,4 +1,8 @@
 name: Deploy (voice server, then GitHub Pages)
+# Merging into main publishes nothing by itself. A release is a pull request that
+# bumps package.json's version (CONTRIBUTING.md, "Releases"): once it is merged,
+# its version has no tag yet, so this deploys the Worker and the app, tags vX.Y.Z
+# and publishes the GitHub Release. Running it by hand redeploys main as it is.
 on:
   push:
     branches:
@@ -7,9 +11,48 @@ on:
 permissions:
   contents: write
 jobs:
+  # is there a version to publish? (package.json's version without its tag)
+  check-release:
+    runs-on: ubuntu-latest
+    outputs:
+      deploy: ${{ steps.check.outputs.deploy }}
+      version: ${{ steps.check.outputs.version }}
+    steps:
+      - name: Checkout 🛎️
+        uses: actions/checkout@v4
+
+      - name: New version? 🔢
+        id: check
+        run: |
+          version=$(node -p "require('./package.json').version")
+          if ! echo "$version" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'; then
+            echo "::error::package.json has no valid version ($version)"
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if [ -n "$(git ls-remote --tags origin "refs/tags/v$version")" ]; then
+            if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+              echo "v$version is already out: redeploying main as asked"
+              echo "deploy=true" >> "$GITHUB_OUTPUT"
+            else
+              echo "v$version is already out and the version wasn't bumped: nothing to publish"
+              echo "deploy=false" >> "$GITHUB_OUTPUT"
+            fi
+            exit 0
+          fi
+          # a release needs its notes before anything goes out
+          if ! grep -qxF "### Version $version" CHANGELOG.md; then
+            echo "::error::package.json says $version but CHANGELOG.md has no \"### Version $version\" entry: nothing was published"
+            exit 1
+          fi
+          echo "New version $version: publishing it"
+          echo "deploy=true" >> "$GITHUB_OUTPUT"
+
   # the Cloudflare Worker (voice, chat and live session) goes first: the app
   # it serves may need what this version of the Worker adds
   deploy-voice-server:
+    needs: check-release
+    if: needs.check-release.outputs.deploy == 'true'
     concurrency: voice-server
     runs-on: ubuntu-latest
     env:
@@ -44,7 +87,8 @@ jobs:
         run: echo "::warning::CLOUDFLARE_API_TOKEN is not set, the voice server was not deployed (see voice-server/README.md)"
 
   build-and-deploy:
-    needs: deploy-voice-server
+    needs: [check-release, deploy-voice-server]
+    if: needs.check-release.outputs.deploy == 'true'
     concurrency: ci-${{ github.ref }}
     runs-on: ubuntu-latest
     steps:
@@ -83,23 +127,37 @@ jobs:
           branch: gh-pages
           folder: dist
 
-      # every deploy to main is a release: tag it with package.json's version,
-      # on the commit that was actually published (only once it went out)
+      # tag the version on the commit that was actually published (only once it
+      # went out); a redeploy of a version that is already tagged leaves the tag
       - name: Tag the release 🏷️
+        env:
+          VERSION: ${{ needs.check-release.outputs.version }}
         run: |
-          version=$(node -p "require('./package.json').version")
-          if ! echo "$version" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'; then
-            echo "::error::package.json has no valid version ($version)"
-            exit 1
-          fi
-          tag="v$version"
-          # the commit it points to (an annotated tag's "^{}" line comes last)
-          tagged=$(git ls-remote --tags origin "refs/tags/$tag" "refs/tags/$tag^{}" | tail -n 1 | cut -f 1)
-          if [ -z "$tagged" ]; then
+          tag="v$VERSION"
+          if [ -z "$(git ls-remote --tags origin "refs/tags/$tag")" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git tag -a "$tag" -m "Version ${tag#v}"
+            git tag -a "$tag" -m "Version $VERSION"
             git push origin "$tag"
-          elif [ "$tagged" != "$GITHUB_SHA" ]; then
-            echo "::warning::$tag already exists on another commit ($tagged): was the version bumped? The tag was left as it was"
+          else
+            echo "$tag already exists: left as it was"
           fi
+
+      # and publish it as a GitHub Release, with its CHANGELOG.md entry as the notes
+      - name: Publish the GitHub Release 📣
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          VERSION: ${{ needs.check-release.outputs.version }}
+        run: |
+          tag="v$VERSION"
+          if gh release view "$tag" > /dev/null 2>&1; then
+            echo "$tag already has a GitHub Release"
+            exit 0
+          fi
+          awk -v h="### Version $VERSION" '$0 == h { f = 1; next } f && /^### / { exit } f' CHANGELOG.md > release-notes.md
+          if ! grep -q '[^[:space:]]' release-notes.md; then
+            echo "::warning::$tag has no entry in CHANGELOG.md: no GitHub Release made for it"
+            exit 0
+          fi
+          gh release create "$tag" --verify-tag --title "Version $VERSION" --notes-file release-notes.md

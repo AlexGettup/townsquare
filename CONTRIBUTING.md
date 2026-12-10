@@ -17,10 +17,10 @@ Before submitting your contribution, please make sure to take a moment and read 
 
 ## Pull Request Guidelines
 
-- The `main` branch is what is currently deployed to the website. All development should be done in dedicated branches.
-
-- The `develop` branch contains the changes that will be deployed to main next. In order to prepare a release, development
-  branches should have their Pull Request against `develop` and only releases should be merged from `develop` into `main`. 
+- The `main` branch holds the latest reviewed code. All development is done in dedicated
+  branches (`feature/<name>` or `bug/<name>`) off `main`, with their Pull Request against `main`.
+  Merging into `main` doesn't publish anything: only a release does (see below). Merged branches
+  are deleted by GitHub.
 
 - Work in the `src` folder and **DO NOT** checkin `dist` in the commits.
 
@@ -44,22 +44,24 @@ Every deploy to `main` is a release, numbered with [Semantic Versioning](https:/
 - **Patch** (3.0.1): the release only contains `fix` (or `chore`, `docs`…) commits.
 - **Major** (4.0.0): only for big changes that break saved games or sessions.
 
-To release, on a `feature/release-x.y.z` branch off `develop`:
+Merged changes wait on `main` until a release. To release, on a `release/x.y.z` branch off `main`:
 
 1. Bump the version (shown at the bottom right of the app):
    `npm version x.y.z --no-git-tag-version`
-2. Add a `### Version x.y.z` entry at the top of `CHANGELOG.md`, listing the
-   `feat` and `fix` commits since the last tag (`git log vA.B.C..develop --no-merges --oneline`).
-   If there is a `### Next version` section (changes merged before the release, with nothing
-   for players), fold it into that entry.
+2. Turn the `### Next version` section at the top of `CHANGELOG.md` into a `### Version x.y.z`
+   entry, adding the `feat` and `fix` commits since the last tag that it lacks
+   (`git log vA.B.C..main --no-merges --oneline`).
 3. Add the same version at the top of `src/changelog.json`, in English and Spanish, with a
    short `title` summing up its features and fixes: it is what players see in the menu
    ("What's New"). Leave out notes that only matter to developers.
-4. Commit as `chore(release): x.y.z`, merge into `develop`, then fast-forward `main`
-   to `develop` and push both.
-5. The deploy tags the release by itself (`vx.y.z`, from `package.json`) on the commit it
-   published, once the Worker and the app went out. If that version is tagged on another
-   commit already (the version wasn't bumped), the tag stays and the deploy warns.
+4. Add a one-line entry for it to the "Done" list of `ROADMAP.md`.
+5. Commit as `chore(release): x.y.z` and open a Pull Request against `main`.
+6. Merging it publishes the release: the deploy sees a version in `package.json` that has no
+   tag yet, so it deploys the Worker, checks it serves `/live/`, publishes the app, tags
+   `vx.y.z` on that commit and publishes a GitHub Release with its `CHANGELOG.md` entry as the
+   notes. It refuses to start if `CHANGELOG.md` has no entry for that version. A merge that
+   doesn't change the version deploys nothing; running the "Deploy" workflow by hand
+   redeploys `main` as it is.
 
 ## Development Setup
 
