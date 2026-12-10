@@ -102,6 +102,8 @@ Ideas move from here to a `feature/<name>` branch once we decide to build them.
 - **3.53.0** Violet velvet and mist background; names above the tokens in the top half; bigger
   tokens and reminders on computers
 - **3.54.0** "Characters" tab on the right edge replaces the full-screen character reference
+- **3.55.0** Avatars on the seats (cats and Met portraits); game info top left on upright phones;
+  character reference back in Help
 
 ## Planned
 

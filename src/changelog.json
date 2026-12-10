@@ -1,5 +1,23 @@
 [
   {
+    "version": "3.55.0",
+    "date": "2026-12-10",
+    "title": {
+      "en": "Avatars on the seats",
+      "es": "Avatares en los asientos"
+    },
+    "en": [
+      "Town square: each seat has a square picture on the outer side of the circle, with the name on it. Players choose theirs from their seat's menu (\"Choose avatar\"), and the Storyteller can set any seat's. There are two sections: \"Cats\", 34 cat photos, and \"Met\", 16 painted portraits, all public domain",
+      "Upright phones: the game info leaves the middle of the circle for a strip in the top left corner, and the practice game's badge moves to the bottom right corner",
+      "Menu: the full-screen character reference is back in the Help tab, and opening the menu closes the Characters panel"
+    ],
+    "es": [
+      "Plaza: cada asiento tiene una imagen cuadrada en el lado de fuera del círculo, con el nombre encima. Cada jugador elige la suya desde el menú de su asiento («Elegir avatar») y el Narrador puede poner la de cualquier asiento. Hay dos secciones: «Gatos», con 34 fotos de gatos, y «Met», con 16 retratos pintados, todo de dominio público",
+      "Móviles en vertical: la información de la partida deja el centro del círculo y pasa a una franja en la esquina superior izquierda, y la insignia de la partida de práctica pasa a la esquina inferior derecha",
+      "Menú: la referencia de personajes a pantalla completa vuelve a la pestaña Ayuda, y al abrir el menú se cierra el panel de Personajes"
+    ]
+  },
+  {
     "version": "3.54.0",
     "date": "2026-12-10",
     "title": {
