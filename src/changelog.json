@@ -1,5 +1,25 @@
 [
   {
+    "version": "3.50.0",
+    "date": "2026-12-10",
+    "title": {
+      "en": "Voice chat closer to the official app",
+      "es": "Chat de voz más parecido a la app oficial"
+    },
+    "en": [
+      "Your microphone button moves to the top right, beside the options cog. Tapping it joins voice, then mutes and unmutes you; it glows green while you're heard",
+      "The voice panel is now \"Chats\": the private conversations first, then the places (Town Square, Tavern, Church, Graveyard) with who is in each. Tapping a place takes you there; tapping a name shows their volume, \"Invite to talk\" and, for the Storyteller, \"Mute their microphone\"",
+      "Phones upright: the voice panel is a \"Voice\" tab in the bottom strip, next to Text",
+      "A player's microphone off shows before their name on the seat, and the player menu has a volume slider for that player while you're both in voice"
+    ],
+    "es": [
+      "El botón de tu micrófono pasa arriba a la derecha, junto al engranaje de opciones. Al tocarlo entras en la voz y después te silencias o vuelves a hablar; brilla en verde mientras se te oye",
+      "El panel de voz ahora es \"Chats\": primero las conversaciones privadas y después los lugares (Plaza, Taberna, Iglesia, Cementerio) con quién está en cada uno. Al tocar un lugar vas allí; al tocar un nombre ves su volumen, \"Invitar a hablar\" y, para el Narrador, \"Silenciar su micrófono\"",
+      "Móviles en vertical: el panel de voz es una pestaña \"Voz\" en la franja de abajo, junto a Texto",
+      "El micrófono apagado de un jugador se ve antes de su nombre en el asiento, y el menú del jugador tiene un control de volumen para ese jugador mientras los dos estáis en la voz"
+    ]
+  },
+  {
     "version": "3.49.0",
     "date": "2026-12-10",
     "title": {
