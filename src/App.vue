@@ -10,20 +10,12 @@
       picking: isPicking,
     }"
     :style="{
-      backgroundImage: grimoire.background
-        ? `url('${grimoire.background}')`
-        : edition.background && grimoire.isImageOptIn
+      backgroundImage:
+        edition.background && grimoire.isImageOptIn
           ? `url('${edition.background}')`
           : '',
     }"
   >
-    <video
-      id="background"
-      v-if="grimoire.background && grimoire.background.match(/\.(mp4|webm)$/i)"
-      :src="grimoire.background"
-      autoplay
-      loop
-    ></video>
     <div class="backdrop"></div>
     <transition name="blur">
       <Intro v-if="!players.length"></Intro>
@@ -429,14 +421,6 @@ ul {
   }
 }
 
-/* video background */
-video#background {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
 /* Night phase backdrop */
 #app > .backdrop {
   position: absolute;
@@ -445,13 +429,9 @@ video#background {
   bottom: 0;
   top: 0;
   pointer-events: none;
-  background: black;
-  background: linear-gradient(
-    180deg,
-    rgba(0, 0, 0, 1) 0%,
-    rgba(1, 22, 46, 1) 50%,
-    rgba(0, 39, 70, 1) 100%
-  );
+  // night: the violet mist fades in over the daytime velvet
+  background: url("assets/background-night.webp") center center;
+  background-size: cover;
   opacity: 0;
   transition: opacity 1s ease-in-out;
   &:after {
@@ -463,11 +443,11 @@ video#background {
     // and everything slower at night
     background: url("assets/clouds.webp") repeat;
     background-size: 2000px auto;
-    opacity: 0.3;
+    opacity: 0.15;
   }
 }
 
 #app.night > .backdrop {
-  opacity: 0.5;
+  opacity: 1;
 }
 </style>

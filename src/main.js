@@ -62,7 +62,6 @@ const faIcons = [
   "HandPointUp",
   "Headset",
   "Heartbeat",
-  "Image",
   "Link",
   "Microphone",
   "Moon",

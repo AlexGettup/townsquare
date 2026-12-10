@@ -206,10 +206,6 @@
               />
             </em>
           </li>
-          <li @click="setBackground">
-            {{ $t("menu.backgroundImage") }}
-            <em><font-awesome-icon icon="image" /></em>
-          </li>
           <li @click="toggleUnofficial">
             <small>{{ $t("menu.useUnofficialArt") }}</small>
             <em
@@ -534,12 +530,6 @@ export default {
         ({ code }) => code === this.grimoire.locale,
       );
       this.setLocale(this.locales[(index + 1) % this.locales.length].code);
-    },
-    setBackground() {
-      const background = prompt(this.$t("dialogs.backgroundUrl"));
-      if (background || background === "") {
-        this.$store.commit("setBackground", background);
-      }
     },
     hostSession() {
       if (this.session.sessionId) return;
