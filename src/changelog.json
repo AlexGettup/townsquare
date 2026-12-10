@@ -1,5 +1,21 @@
 [
   {
+    "version": "3.54.0",
+    "date": "2026-12-10",
+    "title": {
+      "en": "Characters tab on the right edge",
+      "es": "Pestaña Personajes en el borde derecho"
+    },
+    "en": [
+      "A \"Characters\" tab on the right edge replaces the full-screen character reference. It opens a narrow panel with each character's icon and name, grouped by team; a tap widens it to show the abilities and the jinxes",
+      "Phones upright: it's a tab in the bottom strip. The card button and the R key open and close it"
+    ],
+    "es": [
+      "Una pestaña «Personajes» en el borde derecho sustituye a la referencia de personajes a pantalla completa. Abre un panel estrecho con el icono y el nombre de cada personaje, agrupados por equipo; al tocarlo se ensancha para mostrar las habilidades y los jinxes",
+      "Móviles en vertical: es una pestaña en la franja de abajo. El botón de la carta y la tecla R la abren y la cierran"
+    ]
+  },
+  {
     "version": "3.53.0",
     "date": "2026-12-10",
     "title": {
