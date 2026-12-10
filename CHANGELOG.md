@@ -4,6 +4,11 @@ Versions follow [Semantic Versioning](https://semver.org): a new feature bumps t
 version (3.1.0), fixes only bump the patch version (3.0.1). Version 3.0.0 is the first
 release of this fork; older versions belong to the original project.
 
+### Version 3.48.0
+
+- Computers: the game info (script, players, alive, votes, teams, day and timer) moves from the middle of the circle to a box in the bottom right corner, like the official app, so the reminders no longer run into it. Tokens and reminders are a bit smaller by default (the zoom in the menu still changes them)
+- Side tabs (computers): the panels slide out from the left edge, like a drawer, instead of dropping from above
+
 ### Version 3.47.0
 
 - Side tabs (computers): each panel opens at its own tab's height and the other tabs stay where they are, like the official app. The text chat is more compact, with its conversations back as tabs in one row that scrolls sideways with the mouse wheel instead of a drop-down
