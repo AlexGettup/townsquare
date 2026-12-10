@@ -123,6 +123,11 @@
             @click="tab = 'settings'"
           />
           <font-awesome-icon
+            icon="headset"
+            :title="$t('menu.audio')"
+            @click="tab = 'audio'"
+          />
+          <font-awesome-icon
             icon="question"
             :title="$t('menu.help')"
             @click="tab = 'help'"
@@ -232,13 +237,6 @@
                 :icon="['fas', grimoire.isStatic ? 'check-square' : 'square']"
             /></em>
           </li>
-          <li @click="toggleMuted">
-            {{ $t("menu.muteSounds") }}
-            <em
-              ><font-awesome-icon
-                :icon="['fas', grimoire.isMuted ? 'volume-mute' : 'volume-up']"
-            /></em>
-          </li>
           <li class="language" @click="cycleLocale">
             {{ $t("menu.language") }}
             <em>
@@ -252,9 +250,18 @@
               >
             </em>
           </li>
+        </template>
 
-          <!-- Audio: voice chat settings (muting stays in the voice panel) -->
+        <template v-if="tab === 'audio'">
+          <!-- Audio: the game's sounds and voice chat (muting is top right) -->
           <li class="headline">{{ $t("menu.audio") }}</li>
+          <li @click="toggleMuted">
+            {{ $t("menu.muteSounds") }}
+            <em
+              ><font-awesome-icon
+                :icon="['fas', grimoire.isMuted ? 'volume-mute' : 'volume-up']"
+            /></em>
+          </li>
           <li @click="isNoise = !isNoise">
             {{ $t("voice.noise") }}
             <em>
@@ -275,6 +282,14 @@
             </li>
             <VoiceDevices v-if="isDevices" />
           </template>
+          <!-- voice chat trouble: receive again, reconnect or report -->
+          <li
+            v-if="voice.isAvailable && session.sessionId"
+            @click="toggleModal('voiceHelp')"
+          >
+            {{ $t("voice.help.title") }}
+            <em><font-awesome-icon icon="exclamation-triangle" /></em>
+          </li>
         </template>
 
         <template v-if="tab === 'session'">
@@ -893,6 +908,7 @@ export default {
         &.grimoire .fa-book-open,
         &.players .fa-users,
         &.settings .fa-tools,
+        &.audio .fa-headset,
         &.characters .fa-theater-masks,
         &.session .fa-broadcast-tower,
         &.help .fa-question {

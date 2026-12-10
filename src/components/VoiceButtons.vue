@@ -1,7 +1,9 @@
 <template>
   <span class="voice-buttons" v-if="voice.isAvailable && session.sessionId">
-    <!-- trouble: receive everyone again, reconnect or report it -->
+    <!-- trouble: receive everyone again, reconnect or report it. Phones and
+         tablets find it in the menu's Audio tab (and the voice panel) -->
     <span
+      v-if="!isTouch"
       class="voice-button help"
       @click="toggleModal('voiceHelp')"
       :title="$t('voice.help.title')"
@@ -26,12 +28,16 @@
 
 <script>
 import { mapGetters, mapState } from "vuex";
+import { isTouchScreen } from "../touch";
 
 /**
  * Top right, beside the options cog: the voice chat's problems button and our
  * own microphone. The voice panel itself opens from its tab (PanelTabs.vue).
  */
 export default {
+  data() {
+    return { isTouch: isTouchScreen() };
+  },
   computed: {
     icon: function () {
       if (!this.isConnected) return "headset";
