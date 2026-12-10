@@ -2,7 +2,10 @@
   <aside
     class="character-sheet"
     v-if="roles.size"
-    :class="['step-' + step, { portrait: isPortrait }]"
+    :class="[
+      'step-' + step,
+      { portrait: isPortrait, 'menu-open': grimoire.isMenuOpen },
+    ]"
   >
     <!-- landscape: the tab on the right edge, like the official app; while
          open it sticks to the panel's left edge -->
@@ -173,15 +176,26 @@ export default {
     ...mapState([
       "roles",
       "edition",
+      "grimoire",
       "jinxes",
       "characterSheet",
       "characterSheetRequest",
     ]),
   },
   watch: {
+    // the options menu and the panel share the top right corner: one at a
+    // time
+    "grimoire.isMenuOpen"(isOpen) {
+      if (isOpen && this.characterSheet) {
+        this.$store.commit("setCharacterSheet", 0);
+      }
+    },
     // the menu's button or the R key: open with the abilities, or close
     characterSheetRequest() {
       if (this.isPortrait) return;
+      if (!this.characterSheet && this.grimoire.isMenuOpen) {
+        this.$store.commit("toggleMenu");
+      }
       this.$store.commit("setCharacterSheet", this.characterSheet ? 0 : 2);
     },
   },
@@ -202,6 +216,9 @@ export default {
       return role.name && role.name !== name ? role.name : "";
     },
     toggle() {
+      if (!this.characterSheet && this.grimoire.isMenuOpen) {
+        this.$store.commit("toggleMenu");
+      }
       this.$store.commit("setCharacterSheet", this.characterSheet ? 0 : 1);
     },
     expand() {
@@ -414,6 +431,10 @@ export default {
   .sheet-tab {
     display: none;
   }
+  // the tab would show through the open options menu
+  &.menu-open .sheet-tab {
+    visibility: hidden;
+  }
 
   /***** landscape: tab and panel on the right edge *****/
   @media (orientation: landscape) {
@@ -497,15 +518,15 @@ export default {
       color: white;
     }
   }
-  // phones lying down: smaller tab, the panel reaches the top
+  // phones lying down: smaller tab, the panel starts below the top buttons
   @media (orientation: landscape) and (max-height: 500px) {
     .sheet-tab {
       font-size: 15px;
       padding: 10px 0;
-      top: 60px;
+      top: 74px;
     }
     .sheet {
-      top: 6px;
+      top: 54px;
       bottom: 6px;
     }
     header h3 {

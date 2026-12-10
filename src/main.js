@@ -93,6 +93,7 @@ const faIcons = [
   "TrashAlt",
   "Undo",
   "Ghost",
+  "Image",
   "User",
   "UserGraduate",
   "UserEdit",
