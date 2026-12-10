@@ -11,6 +11,25 @@ import { isPracticeId, restoreView } from "./modules/practice";
 export default (store) => {
   const isActive = () => store.state.practice.active;
 
+  // votes go by faster in practice (half a second per hand by default);
+  // the storyteller's own speed comes back when it ends
+  const PRACTICE_VOTING_SPEED = 500;
+  let votingSpeed = store.state.session.votingSpeed;
+  let practicing = isActive();
+  if (practicing) {
+    store.commit("session/setVotingSpeed", PRACTICE_VOTING_SPEED);
+  }
+  store.subscribe(({ type, payload }) => {
+    if (type !== "practice/setActive" || !payload === !practicing) return;
+    practicing = !!payload;
+    if (practicing) {
+      votingSpeed = store.state.session.votingSpeed;
+      store.commit("session/setVotingSpeed", PRACTICE_VOTING_SPEED);
+    } else {
+      store.commit("session/setVotingSpeed", votingSpeed);
+    }
+  });
+
   // the page reloaded while viewing as a player: the grimoire comes back
   try {
     const view = JSON.parse(localStorage.getItem("practiceView"));
