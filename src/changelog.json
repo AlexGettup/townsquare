@@ -1,5 +1,23 @@
 [
   {
+    "version": "3.48.0",
+    "date": "2026-12-10",
+    "title": {
+      "en": "Game info in the corner, smaller tokens on computers",
+      "es": "Información de la partida en la esquina y fichas más pequeñas en ordenadores"
+    },
+    "en": [
+      "Computers: the game info (script, players, alive, votes, teams, day and timer) moves from the middle of the circle to a box in the bottom right corner, so the reminders no longer run into it",
+      "Computers: tokens and reminders are a bit smaller by default (the zoom in the menu still changes them)",
+      "Side tabs (computers): the panels slide out from the left edge, like a drawer"
+    ],
+    "es": [
+      "Ordenadores: la información de la partida (guion, jugadores, vivos, votos, equipos, día y temporizador) pasa del centro del círculo a un recuadro en la esquina inferior derecha, así los recordatorios ya no se le echan encima",
+      "Ordenadores: las fichas y los recordatorios son un poco más pequeños por defecto (el zoom del menú los sigue cambiando)",
+      "Pestañas laterales (ordenadores): los paneles salen deslizándose desde el borde izquierdo, como un cajón"
+    ]
+  },
+  {
     "version": "3.47.0",
     "date": "2026-12-10",
     "title": {
