@@ -431,11 +431,11 @@ export default {
       margin-left: calc(-25% - 2.5px);
       width: 50%;
       pointer-events: all;
-      // computers: smaller reminders
+      // computers: reminders at about 60% of the token, like on phones
       @media (orientation: landscape) {
-        margin-left: calc(-21% - 2.5px);
-        width: 42%;
-        padding-bottom: 42%;
+        margin-left: calc(-27% - 2.5px);
+        width: 54%;
+        padding-bottom: 54%;
       }
     }
   }

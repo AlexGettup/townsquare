@@ -7,7 +7,7 @@ release of this fork; older versions belong to the original project.
 ### Next version
 
 - Background: a plain violet velvet by day that fades into a violet mist at night (with the clouds, softer), replacing the old town image; the menu's "Background image" option is gone
-- Town square: in the top half of the circle the names sit above the tokens, on the outer side like botc.app, so reminders stay next to their token instead of beyond the name
+- Town square: in the top half of the circle the names sit above the tokens, on the outer side like botc.app, so reminders stay next to their token instead of beyond the name. On computers reminders are bigger again (about 60% of a token, like on phones)
 
 ### Version 3.52.0
 
