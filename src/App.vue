@@ -51,7 +51,7 @@
     <VoicePrompts />
     <AlertNotices />
     <ChatPanel v-if="players.length" />
-    <PortraitDock />
+    <PanelTabs />
     <InfoCardModal />
     <ChoosePlayers />
     <GuidedNight />
@@ -90,7 +90,7 @@ import VoiceCorner from "@/components/VoiceCorner";
 import VoicePrompts from "@/components/VoicePrompts";
 import AlertNotices from "@/components/AlertNotices";
 import ChatPanel from "@/components/ChatPanel";
-import PortraitDock from "@/components/PortraitDock";
+import PanelTabs from "@/components/PanelTabs";
 import InfoCardModal from "@/components/modals/InfoCardModal";
 import InfoCardComposer from "@/components/modals/InfoCardComposer";
 import GrimoireEditor from "@/components/modals/GrimoireEditor";
@@ -107,7 +107,7 @@ export default {
     VoicePrompts,
     AlertNotices,
     ChatPanel,
-    PortraitDock,
+    PanelTabs,
     InfoCardModal,
     InfoCardComposer,
     GrimoireEditor,
@@ -303,7 +303,7 @@ ul {
   // counters, the vote) centred in the room above a bottom sheet (the guided
   // night, see GuidedNight.vue), as far as the space at the top allows
   // upright screens: and above the strip of panels at the bottom (see
-  // PortraitDock.vue), whichever takes more room
+  // PanelTabs.vue), whichever takes more room
   @media (orientation: portrait) {
     box-sizing: border-box;
     padding-bottom: var(--dock-space, 0px);

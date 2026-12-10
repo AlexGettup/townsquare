@@ -23,6 +23,43 @@
     </h3>
 
     <template v-if="chat.isOpen">
+      <!-- landscape side panel (PanelTabs.vue): the conversations in a
+           drop-down, like the official app -->
+      <div class="side-bar">
+        <div class="channels" ref="channels">
+          <a class="current" @click="isChannelsOpen = !isChannelsOpen">
+            <font-awesome-icon
+              icon="users"
+              :style="{ color: currentTab.color || null }"
+            />
+            <span>{{ currentTab.label }}</span>
+            <em class="badge" v-if="otherUnread">{{ otherUnread }}</em>
+            <font-awesome-icon icon="caret-down" />
+          </a>
+          <ul v-if="isChannelsOpen">
+            <li
+              v-for="tab in tabs"
+              :key="tab.id"
+              :class="{ active: tab.id === chat.tab }"
+              :style="{ borderLeftColor: tab.color }"
+              @click="pickChannel(tab.id)"
+            >
+              <span>{{ tab.label }}</span>
+              <em class="badge" v-if="chat.unread[tab.id]">{{
+                chat.unread[tab.id]
+              }}</em>
+            </li>
+          </ul>
+        </div>
+        <font-awesome-icon
+          v-if="isStoryteller"
+          icon="trash-alt"
+          class="clear"
+          :title="$t('chat.clear')"
+          @click.stop="clear"
+        />
+      </div>
+
       <ul class="tabs">
         <li
           v-for="tab in tabs"
@@ -99,6 +136,7 @@
 <script>
 import { mapGetters, mapState } from "vuex";
 import peerNames from "../voice/peerNames";
+import closeOnOutsideClick from "../closeOnOutsideClick";
 import { PLACE_TAB, isRoleCard } from "../store/modules/chat";
 import { STORYTELLER } from "../store/modules/voice";
 import { partsOf } from "../cards";
@@ -109,10 +147,22 @@ import { announcementText } from "../announcements";
  * channel(s) with the storyteller.
  */
 export default {
-  mixins: [peerNames],
+  mixins: [
+    peerNames,
+    closeOnOutsideClick({
+      isOpen: "isChannelsOpen",
+      inside() {
+        return [this.$refs.channels];
+      },
+      close() {
+        this.isChannelsOpen = false;
+      },
+    }),
+  ],
   data() {
     return {
       text: "",
+      isChannelsOpen: false,
     };
   },
   computed: {
@@ -135,6 +185,15 @@ export default {
           };
         }),
       ];
+    },
+    currentTab: function () {
+      return this.tabs.find(({ id }) => id === this.chat.tab) || this.tabs[0];
+    },
+    // unread messages in the conversations not showing
+    otherUnread: function () {
+      return this.tabs
+        .filter(({ id }) => id !== this.chat.tab)
+        .reduce((sum, { id }) => sum + (this.chat.unread[id] || 0), 0);
     },
     messages: function () {
       return this.messagesOf(this.chat.tab);
@@ -179,6 +238,11 @@ export default {
     setTab(tab) {
       this.$store.commit("chat/setTab", tab);
     },
+    pickChannel(tab) {
+      this.setTab(tab);
+      this.isChannelsOpen = false;
+    },
+
     send() {
       this.$store.dispatch("chat/send", this.text);
       this.text = "";
@@ -421,7 +485,7 @@ export default {
 }
 
 // upright screens: the strip at the bottom, while its tab is chosen
-// (PortraitDock.vue): its tabs in one row that scrolls sideways, the messages
+// (PanelTabs.vue): its tabs in one row that scrolls sideways, the messages
 // filling the rest
 @media (orientation: portrait) {
   .has-dock .chat {
@@ -478,6 +542,108 @@ export default {
     input {
       font-size: 16px; // smaller zooms the page on iPhones
       padding: 4px 8px;
+    }
+  }
+}
+
+// the conversations' drop-down: only in the landscape side panel
+.side-bar {
+  display: none;
+}
+
+// landscape screens: a panel out of the "Text" tab on the left edge
+// (PanelTabs.vue), only while that tab is open
+@media (orientation: landscape) {
+  .has-side .chat {
+    @include side-panel;
+    padding-right: 10px;
+    z-index: 79;
+    h3,
+    .tabs {
+      display: none;
+    }
+  }
+  .has-side:not(.side-chat) .chat {
+    display: none;
+  }
+  .has-side .side-bar {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 14px;
+    padding: 0 4px 8px;
+    margin-bottom: 6px;
+    border-bottom: var(--side-border);
+    font-family: PiratesBay, sans-serif;
+    letter-spacing: 1px;
+    .clear {
+      cursor: pointer;
+      &:hover {
+        color: red;
+      }
+    }
+  }
+  .channels {
+    .current {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #ffd88a;
+      cursor: pointer;
+      span {
+        max-width: 260px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      &:hover {
+        color: red;
+      }
+    }
+    ul {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 4px);
+      z-index: 2;
+      min-width: 200px;
+      max-height: 50vh;
+      overflow-y: auto;
+      background: rgba(0, 0, 0, 0.95);
+      border: var(--side-border);
+      border-radius: 6px;
+      box-shadow: 0 0 10px black;
+      li {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 4px 10px;
+        border-left: 4px solid transparent;
+        cursor: pointer;
+        &:hover {
+          color: red;
+        }
+        &.active {
+          background: rgba(255, 255, 255, 0.15);
+        }
+      }
+    }
+  }
+  .has-side .messages,
+  .has-side .chat:focus-within .messages {
+    height: 40vh;
+    margin: 0;
+    font-size: 85%;
+    background: none;
+  }
+  .has-side .input {
+    margin: 8px 0 0;
+    input {
+      font-size: 85%;
+      padding: 4px 8px;
+    }
+    button {
+      padding: 0 12px;
     }
   }
 }

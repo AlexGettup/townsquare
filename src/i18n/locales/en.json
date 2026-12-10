@@ -313,6 +313,8 @@
     "otherCharacters": "Other Characters",
     "demonBluffs": "Demon Bluffs",
     "demonBluffsShort": "Bluffs",
+    "voiceTab": "Voice",
+    "textTab": "Text",
     "npcs": "NPCs"
   },
   "player": {

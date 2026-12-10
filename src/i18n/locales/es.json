@@ -313,6 +313,8 @@
     "otherCharacters": "Otros personajes",
     "demonBluffs": "Faroles del Demonio",
     "demonBluffsShort": "Faroles",
+    "voiceTab": "Voz",
+    "textTab": "Texto",
     "npcs": "NPCs"
   },
   "player": {

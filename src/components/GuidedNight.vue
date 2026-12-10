@@ -164,7 +164,7 @@ export default {
       since: Date.now(),
       isCollapsed: false,
       hiddenNight: null,
-      // upright screens: a tab in the strip at the bottom (PortraitDock.vue),
+      // upright screens: a tab in the strip at the bottom (PanelTabs.vue),
       // which folds it instead of the panel's own button
       isDocked: false,
     };
@@ -389,7 +389,7 @@ export default {
       this.reportHeight();
     },
     reportHeight() {
-      // in the strip, the strip makes the room (PortraitDock.vue)
+      // in the strip, the strip makes the room (PanelTabs.vue)
       const height = this.sheet && !this.isDocked ? this.sheet.offsetHeight : 0;
       document.documentElement.style.setProperty(
         "--bottom-sheet",

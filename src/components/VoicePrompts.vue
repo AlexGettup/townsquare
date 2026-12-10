@@ -93,7 +93,7 @@ export default {
 .voice-prompts {
   position: absolute;
   left: 50%;
-  // above the strip of panels on upright screens (PortraitDock.vue)
+  // above the strip of panels on upright screens (PanelTabs.vue)
   bottom: calc(10px + var(--dock-space, 0px));
   transform: translateX(-50%);
   z-index: 80;
