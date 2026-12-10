@@ -379,10 +379,12 @@ export default {
   // what to leave for a name, from its height: it follows the text size
   --circle-size: calc(100vmin - 40px);
   --name-room: calc((1.44em + 6px) * 0.8);
-  // computers: a bit smaller, like the official app, so the reminders fit
-  // around them (the zoom in the menu still adds to it)
   @media (orientation: landscape) {
-    --token-scale: 0.85;
+    // the names of the top half go above their tokens: a name's height off
+    // the circle (with room for pronouns), moved down to leave it at the top
+    --circle-size: calc(100vmin - 40px - (2em + 6px));
+    height: calc(100% - (2em + 6px));
+    margin-top: calc(2em + 6px);
   }
 
   @media (orientation: portrait) {
@@ -390,12 +392,13 @@ export default {
     --circle-size: 100vmin;
   }
   // above the strip of panels (PanelTabs.vue): the whole width, unless
-  // the screen is too short for it, leaving room for the menu buttons
+  // the screen is too short for it, leaving room for the menu buttons and
+  // the names above the top tokens
   @media (orientation: portrait) {
     .has-dock & {
       --circle-size: min(
         100vw,
-        var(--app-height) - var(--dock-space, 0px) - 50px
+        var(--app-height) - var(--dock-space, 0px) - 50px - 24px
       );
       height: var(--circle-size);
     }
@@ -425,11 +428,11 @@ export default {
       margin-left: calc(-25% - 2.5px);
       width: 50%;
       pointer-events: all;
-      // computers: smaller reminders
+      // computers: reminders at about 60% of the token, like on phones
       @media (orientation: landscape) {
-        margin-left: calc(-21% - 2.5px);
-        width: 42%;
-        padding-bottom: 42%;
+        margin-left: calc(-27% - 2.5px);
+        width: 54%;
+        padding-bottom: 54%;
       }
     }
   }
@@ -543,6 +546,20 @@ export default {
         }
       }
 
+      // top half of the circle: the name goes above the token, on the outer
+      // side like the official app, so the reminders sit right next to it
+      @if $rot < 90 or $rot > 270 {
+        .player > .name {
+          position: absolute;
+          top: auto;
+          bottom: 100%;
+          margin-bottom: 5px;
+          right: auto;
+          left: 50%;
+          transform: translateX(-50%);
+        }
+      }
+
       // animation cascade
       .life,
       .token,
@@ -573,6 +590,16 @@ export default {
 @for $i from 1 through 20 {
   .circle.size-#{$i} > li {
     @include on-circle($item-count: $i);
+  }
+}
+
+// computers, from 13 players: tokens a bit smaller, or the names would run
+// into the neighbouring tokens (the zoom in the menu still adds to it)
+@for $i from 13 through 20 {
+  .circle.size-#{$i} {
+    @media (orientation: landscape) {
+      --token-scale: 0.85;
+    }
   }
 }
 
