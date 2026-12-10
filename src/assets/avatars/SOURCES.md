@@ -90,6 +90,29 @@ before 2022, so none of them is AI-made.
 | animal-77.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Mus_Hist_Nat_Lille_Axolotl_12052013_4.jpg) | Vassil | 2013-05-13 |
 | animal-78.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Suricata_suricatta_72333234.jpg) | Sönke Bonde | 2021-10-29 |
 | animal-79.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:D%C3%A4nisches_Sortbroget_Schwein_(3).jpg) | 5snake5 | 2019-10-02 |
+| animal-80.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Snowy_Owl_Portrait.jpg) | Petr Kratochvil | 2012-08-18 |
+| animal-81.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Adult_goat_face.jpg) | Wilfredo Rodríguez (Wilfredor) | 2014-02-15 |
+| animal-82.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Avon_Valley_Country_Park_Goat.JPG) | Rodw | 2011-04-10 |
+| animal-83.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Baby_Goat_face_in_Margarita_Island.jpg) | Wilfredo Rodríguez (Wilfredor) | 2014-02-15 |
+| animal-84.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Brown-goat-award.jpg) | Martin Vorel | 2021-01-14 |
+| animal-85.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:2010-365-2_A_Face_Only_a_Llama_Mother_Could_Love_(4238580321).jpg) | cogdogblog | 2017-03-09 |
+| animal-86.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Nosy_raccoon_(Unsplash).jpg) | Anna Salisbury koshkagirl | 2017-09-04 |
+| animal-87.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ring-tailed_lemur_looking_through_chain-link_fence_at_Cougar_Mountain_Zoological_Park.jpg) | Dcoetzee | 2009-07-05 |
+| animal-88.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Black-faced_sheep,_Peak_District.JPG) | PookieFugglestein | 2014-01-22 |
+| animal-89.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Rabbit_-_Plush_Lop.jpg) | Mike Bird | 2018-02-13 |
+| animal-90.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Jigokudani_20170406052222_(33931798210).jpg) | Yiannis Theologos Michellis | 2018-12-03 |
+| animal-91.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Red_faced_black_spider_monkey_(Ateles_paniscus)_from_the_rainforests_of_South_America_(A.2366.22)_@mcrmuseum_-NaturesLibrary_(20110900559).jpg) | akhenatenator | 2017-12-18 |
+| animal-92.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Orangutan_in_S%C3%A3o_Paulo_Zoo.jpg) | Wilfredo Rodríguez (Wilfredor) | 2014-08-23 |
+| animal-93.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Lion_Face.jpg) | Wilfredo Rodríguez (Wilfredor) | 2014-12-01 |
+| animal-94.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bear_in_a_zoo_(Unsplash).jpg) | Jessica Weiller jweiller | 2017-05-12 |
+| animal-95.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Monkey_selfie_with_a_stroopwafel.jpg) | Self-portrait by a Macaca nigra on David Slater's camera; composition by Ash Crow | 2014-08-08 |
+| animal-96.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Black_Rooster_Showing_Off_Red_Crest.jpg) | AnnaER | 2019-01-18 |
+| animal-97.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Rooster_in_Filipino.JPG) | Nico 5 M. | 2011-05-05 |
+| animal-98.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Koala-bear-sunlight_(Unsplash).jpg) | Les Anderson lesanderson | 2017-08-23 |
+| animal-99.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Koala_in_NSW.jpg) | Dinkum | 2011-09-17 |
+| animal-100.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Red_Panda_(24685085159).jpg) | Mathias Appel | 2016-11-15 |
+| animal-101.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Red_Panda_(41113085514).jpg) | Mathias Appel | 2018-05-18 |
+| animal-102.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Lizard_Face_(Unsplash).jpg) | Alina Sofia alinasofia | 2017-09-07 |
 
 ## Museums
 
@@ -138,3 +161,16 @@ marked as public domain on Europeana.
 | museum-37.webp | [The Met, 437508](https://www.metmuseum.org/art/collection/search/437508) | Salvator Rosa, *Self-Portrait* | ca. 1647 |
 | museum-38.webp | [The Met, 436210](https://www.metmuseum.org/art/collection/search/436210) | Gerrit Dou, *Self-Portrait* | ca. 1665 |
 | museum-39.webp | [The Met, 436749](https://www.metmuseum.org/art/collection/search/436749) | Lucia Anguissola, *Portrait of a Man* | ca. 1560 |
+| museum-40.webp | [The Met](https://www.metmuseum.org/art/collection/search/437879) | Johannes Vermeer, *Study of a Young Woman* | ca. 1665–67 |
+| museum-41.webp | [The Met](https://www.metmuseum.org/art/collection/search/436309) | Govert Flinck, *Bearded Man with a Velvet Cap* | 1645 |
+| museum-42.webp | [The Met](https://www.metmuseum.org/art/collection/search/437404) | Rembrandt, *Head of Christ* | — |
+| museum-43.webp | [The Met](https://www.metmuseum.org/art/collection/search/436490) | Domenico Ghirlandaio (Domenico Bigordi), *Portrait of a Man* | — |
+| museum-44.webp | [The Met](https://www.metmuseum.org/art/collection/search/436574) | El Greco (Domenikos Theotokopoulos), *Portrait of an Old Man* | ca. 1595–1600 |
+| museum-45.webp | [Rijksmuseum](https://www.europeana.eu/item/90402/SK_A_165) | unknown, *Portret van een man* | — |
+| museum-46.webp | [Rijksmuseum](https://www.europeana.eu/item/90402/SK_A_3037) | unknown, *Portrait of Barthélemy Aneau, Head of the Collège de la Trinité in Lyon* | — |
+| museum-47.webp | [Rijksmuseum](https://www.europeana.eu/item/90402/SK_A_2240) | unknown, *Oude vrouw* | — |
+| museum-48.webp | [Rijksmuseum](https://www.europeana.eu/item/90402/SK_A_3727) | unknown, *Studie van een oude vrouw* | — |
+| museum-49.webp | [Rijksmuseum](https://www.europeana.eu/item/90402/SK_A_3934) | unknown, *Bust of a Laughing Young Man* | — |
+| museum-50.webp | [Rijksmuseum](https://www.europeana.eu/item/90402/SK_A_2783) | unknown, *Democritus* | 1628 |
+| museum-51.webp | [Rijksmuseum](https://www.europeana.eu/item/90402/BK_2007_24) | unknown, *Schreeuwend kind, gestoken door een bij* | 1615 |
+| museum-52.webp | [Europeana](https://www.europeana.eu/item/720/https___hispana_mcu_es_lod_oai_archivo_dip_badajoz_es_00077829_ent0) | Alfonso Trajano (photographer), Archivo de la Diputación de Badajoz, *Cabeza de pastor de la Serena* | 1928 |
