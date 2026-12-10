@@ -308,6 +308,9 @@ input.reminder-search {
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
+  // rows from the top: centred (as in every modal list), the rows that didn't
+  // fit stuck out above the top, where scrolling can't reach them
+  align-content: flex-start;
   // room for a reminder growing on hover at the edges
   padding: 8px 0;
 }

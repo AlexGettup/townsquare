@@ -7,6 +7,7 @@ release of this fork; older versions belong to the original project.
 ### Next version
 
 - Text chat: messages that come in with its tab closed show the number on the Text tab again (it stayed at zero after joining a game), and the browser tab's title says "New message" while the game is in the background
+- Phones: the reminder list scrolls up to its first row again; with many reminders the top rows were cut off under the title
 
 ### Version 3.51.0
 
