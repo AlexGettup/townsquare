@@ -4,6 +4,10 @@ Versions follow [Semantic Versioning](https://semver.org): a new feature bumps t
 version (3.1.0), fixes only bump the patch version (3.0.1). Version 3.0.0 is the first
 release of this fork; older versions belong to the original project.
 
+### Next version
+
+- Characters: a "Characters" tab on the right edge, like the official app, replaces the full-screen character reference. It opens a narrow parchment panel with each character's icon and name (with the English name in Spanish), grouped by team; a tap widens it to show the abilities and the jinxes under the script's title. On upright phones it's a tab in the bottom strip. The card button and the R key open and close it
+
 ### Version 3.53.0
 
 - Background: a plain violet velvet by day that fades into a violet mist at night (with the clouds, softer), replacing the old town image; the menu's "Background image" option is gone

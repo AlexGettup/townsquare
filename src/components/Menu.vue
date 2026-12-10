@@ -85,7 +85,7 @@
     </span>
     <span
       class="reference"
-      @click="toggleModal('reference')"
+      @click="$store.commit('requestCharacterSheet')"
       :title="$t('menu.referenceSheet') + ' [R]'"
     >
       <font-awesome-icon icon="address-card" />
