@@ -565,6 +565,8 @@
       "follower": "Follower"
     },
     "leave": "Leave",
+    "leaveFull": "Leave practice",
+    "options": "Practice options",
     "leaveConfirm": "Leave the practice? The practice game is deleted.",
     "sees": "What {name} sees",
     "count": "And {count} more after this one",

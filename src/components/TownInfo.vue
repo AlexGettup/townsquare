@@ -215,6 +215,16 @@ export default {
     }
   }
 
+  // phones lying down: a smaller box
+  @media (orientation: landscape) and (max-height: 500px) {
+    padding: 4px 8px 6px;
+    font-size: 60%;
+    li.edition.edition {
+      width: 110px;
+      height: 44px;
+    }
+  }
+
   li.edition {
     width: 220px;
     height: 200px;

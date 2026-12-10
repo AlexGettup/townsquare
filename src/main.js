@@ -19,6 +19,8 @@ const faIcons = [
   "DoorOpen",
   "BookDead",
   "BroadcastTower",
+  "CaretDown",
+  "CaretUp",
   "Chair",
   "Check",
   "CheckCircle",

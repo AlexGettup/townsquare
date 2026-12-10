@@ -92,6 +92,8 @@ Ideas move from here to a `feature/<name>` branch once we decide to build them.
 - **3.47.0** Side panels open at their own tab; compact text chat with scrolling tabs
 - **3.48.0** Game info in the bottom right corner and smaller tokens on computers; side panels
   slide out like a drawer
+- **3.49.0** Practice options folded under a cog; NPC abilities shown above the side tabs; two
+  taps to remove an NPC on touch screens
 
 ## Planned
 
