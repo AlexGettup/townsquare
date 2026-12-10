@@ -6,7 +6,7 @@ release of this fork; older versions belong to the original project.
 
 ### Next version
 
-- Upright phones: the game info (players, alive, votes, teams, day and timer) leaves the middle of the circle for a small box in the bottom right corner, above the bottom strip, like on computers. Without the script logo, and a handle on its corner shrinks it to the day or night row
+- Upright phones: the game info (players, alive, votes, day and timer on one line, teams on the other) leaves the middle of the circle for a strip in the top left corner, beside the menu buttons, without the script logo. The practice game's badge moves to the bottom right corner, above the bottom strip, and its options open upwards
 
 ### Version 3.54.0
 

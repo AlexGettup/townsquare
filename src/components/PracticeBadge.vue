@@ -171,6 +171,26 @@ export default {
     }
   }
 
+  // upright phones: bottom right, above the strip of panels (PanelTabs.vue)
+  // or the guided night's sheet (GuidedNight.vue), as the game info takes
+  // the top left corner (TownInfo.vue); its list opens upwards
+  @media (orientation: portrait) and (max-width: 767.98px) {
+    top: auto;
+    left: auto;
+    right: 6px;
+    bottom: calc(6px + max(var(--dock-space, 0px), var(--bottom-sheet, 0px)));
+    position: fixed;
+    align-items: flex-end;
+
+    // stronger than the rule below
+    .options.options {
+      top: auto;
+      bottom: calc(100% + 4px);
+      left: auto;
+      right: -2px;
+    }
+  }
+
   @media (min-width: 768px) {
     .phone-only {
       display: none !important;

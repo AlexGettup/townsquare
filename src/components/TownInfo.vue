@@ -1,12 +1,5 @@
 <template>
-  <ul class="info" :class="{ collapsed }">
-    <li
-      class="toggle"
-      :title="collapsed ? $t('townInfo.expand') : $t('townInfo.collapse')"
-      @click="toggle"
-    >
-      <font-awesome-icon :icon="collapsed ? 'chevron-up' : 'chevron-down'" />
-    </li>
+  <ul class="info">
     <li
       class="edition"
       :class="['edition-' + edition.id]"
@@ -18,7 +11,7 @@
         })`,
       }"
     ></li>
-    <li class="counts" v-if="players.length - teams.traveller < 5">
+    <li class="few" v-if="players.length - teams.traveller < 5">
       {{ $t("townInfo.addMorePlayers") }}
     </li>
     <li class="counts">
@@ -41,7 +34,7 @@
         {{ teams.votes }} <font-awesome-icon class="votes" icon="vote-yea" />
       </span>
     </li>
-    <li class="counts" v-if="players.length - teams.traveller >= 5">
+    <li class="teams" v-if="players.length - teams.traveller >= 5">
       <span>
         {{ teams.townsfolk }}
         <font-awesome-icon class="townsfolk" icon="user-friends" />
@@ -53,7 +46,6 @@
           :icon="teams.outsider > 1 ? 'user-friends' : 'user'"
         />
       </span>
-      <span class="break"></span>
       <span>
         {{ teams.minion }}
         <font-awesome-icon
@@ -89,31 +81,8 @@ import DayPhase from "./DayPhase";
 import GameOver from "./GameOver";
 import ShownGrimoire from "./ShownGrimoire";
 
-// upright phones: the box shrunk to the day or night row
-const STORAGE_KEY = "townInfoCollapsed";
-
 export default {
   components: { DayPhase, GameOver, ShownGrimoire },
-  data() {
-    let collapsed = false;
-    try {
-      collapsed = localStorage.getItem(STORAGE_KEY) === "1";
-    } catch (e) {
-      // no storage: starts open
-    }
-    return { collapsed };
-  },
-  methods: {
-    toggle() {
-      this.collapsed = !this.collapsed;
-      try {
-        if (this.collapsed) localStorage.setItem(STORAGE_KEY, "1");
-        else localStorage.removeItem(STORAGE_KEY);
-      } catch (e) {
-        // not remembered
-      }
-    },
-  },
   computed: {
     teams: function () {
       const { players } = this.$store.state.players;
@@ -230,29 +199,64 @@ export default {
     }
   }
 
-  li.toggle,
-  li .break {
-    display: none;
-  }
-
-  // upright phones and tablets: above the strip of panels at the bottom
-  // (PanelTabs.vue) or the guided night's sheet (GuidedNight.vue), as
-  // small as it goes, in the corner the circle leaves empty
-  @media (orientation: portrait) {
-    right: 4px;
-    bottom: calc(4px + max(var(--dock-space, 0px), var(--bottom-sheet, 0px)));
-    max-width: 45vw;
-    padding: 3px 6px 4px;
-    gap: 0;
+  // upright phones: a strip in the top left corner, beside the menu buttons
+  // (their left edge is --menu-left, see Menu.vue), over the empty space
+  // above the circle: counters and day on the first line, teams on the second
+  @media (orientation: portrait) and (max-width: 767.98px) {
+    top: 6px;
+    left: 6px;
+    right: auto;
+    bottom: auto;
+    max-width: calc(var(--menu-left, 60vw) - 14px);
+    padding: 3px 8px 4px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 1px 8px;
     border-radius: 8px;
-    font-size: 10px;
+    font-size: 11px;
     line-height: 1.3;
-    transition: bottom 200ms;
 
-    li.edition {
-      width: 72px;
-      height: 24px;
+    li {
+      justify-content: flex-start;
     }
+    li.edition {
+      display: none;
+    }
+    li.counts {
+      order: 1;
+    }
+    li.day-phase {
+      order: 2;
+      gap: 2px 6px;
+      margin-top: 0;
+    }
+    li.day-phase ::v-deep svg {
+      margin-right: 2px !important;
+    }
+    li.teams,
+    li.few {
+      order: 3;
+      flex-basis: 100%;
+    }
+    li.game-over,
+    li.shown-grimoire {
+      order: 4;
+      flex-basis: 100%;
+    }
+    li span + span {
+      margin-left: 6px;
+    }
+    li svg {
+      margin-right: 2px;
+    }
+  }
+  // small phones with four buttons leave little room: tighter
+  @media (orientation: portrait) and (max-width: 379.98px) {
+    padding: 3px 6px 4px;
+    gap: 1px 6px;
+    font-size: 10px;
     li span + span {
       margin-left: 4px;
     }
@@ -260,61 +264,10 @@ export default {
       margin-right: 1px;
     }
   }
-  // phones: no script logo (the Characters tab names the script), and a
-  // handle on the top left corner shrinks the box to the day or night row
-  // when it covers a seat
-  @media (orientation: portrait) and (max-width: 767.98px) {
-    li.edition {
-      display: none;
-    }
-    li.toggle {
-      display: flex;
-      position: absolute;
-      top: -9px;
-      left: -9px;
-      width: 20px;
-      height: 20px;
-      align-items: center;
-      justify-content: center;
-      border-radius: 50%;
-      background: rgba(12, 8, 10, 0.97);
-      border: var(--side-border);
-      font-size: 9px;
-      cursor: pointer;
-      svg {
-        margin: 0;
-      }
-      // a bigger area for the finger
-      &::after {
-        content: "";
-        position: absolute;
-        inset: -10px;
-      }
-    }
-    &.collapsed li.counts {
-      display: none;
-    }
-    // good (townsfolk, outsiders) and evil (minions, demons) on two lines,
-    // for a narrower box
-    li .break {
-      display: block;
-      flex-basis: 100%;
-      height: 0;
-    }
-    li .break + span {
-      margin-left: 0;
-    }
-    // the day or night row (DayPhase.vue) closer together
-    li.day-phase {
-      gap: 2px 6px;
-      margin-top: 1px;
-    }
-    li.day-phase ::v-deep svg {
-      margin-right: 2px !important;
-    }
-  }
+  // upright tablets: the box above the strip of panels at the bottom
+  // (PanelTabs.vue) or the guided night's sheet (GuidedNight.vue)
   @media (orientation: portrait) and (min-width: 768px) {
-    font-size: 14px;
+    bottom: calc(10px + max(var(--dock-space, 0px), var(--bottom-sheet, 0px)));
     li.edition {
       width: 140px;
       height: 50px;

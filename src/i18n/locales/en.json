@@ -307,8 +307,6 @@
     "timeUp": "Time's up!"
   },
   "townInfo": {
-    "collapse": "Hide the counters",
-    "expand": "Show the counters",
     "addMorePlayers": "Please add more players!",
     "byAuthor": "by {author}",
     "nightPhase": "Night phase"

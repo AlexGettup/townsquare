@@ -307,8 +307,6 @@
     "timeUp": "¡Tiempo!"
   },
   "townInfo": {
-    "collapse": "Ocultar los contadores",
-    "expand": "Mostrar los contadores",
     "addMorePlayers": "¡Añade más jugadores!",
     "byAuthor": "de {author}",
     "nightPhase": "Fase de noche"
