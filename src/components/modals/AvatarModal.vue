@@ -136,7 +136,7 @@ export default {
   align-content: start;
   width: min(620px, 84vw);
   // the modal is at most 80% of the screen (all of it on phones)
-  max-height: calc(80vh - 140px);
+  max-height: calc(80vh - 165px);
   @media (orientation: portrait) {
     max-height: calc(100vh - 220px);
   }
@@ -170,6 +170,8 @@ export default {
 }
 
 .credit {
+  // as wide as the grid: a long line would stretch the window
+  width: min(620px, 84vw);
   margin: 10px 0 0;
   color: #999;
   font-size: 70%;

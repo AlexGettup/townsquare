@@ -1,5 +1,5 @@
 // Pictures players can choose for their seat: square images in
-// assets/avatars, named by their id (cat-01.webp…). Only free pictures made by
+// assets/avatars, named by their id (animal-01.webp…). Only free pictures made by
 // people (public domain), see assets/avatars/SOURCES.md.
 const images = require.context("./assets/avatars", false, /\.webp$/);
 
@@ -17,7 +17,7 @@ export const avatarUrl = (id) =>
   id && AVATARS.includes(id) ? images(`./${id}.webp`) : "";
 
 /** The picker's sections, by id prefix (their titles are in modals.avatar) */
-export const AVATAR_SECTIONS = ["cat", "met"]
+export const AVATAR_SECTIONS = ["animal", "museum"]
   .map((id) => ({
     id,
     avatars: AVATARS.filter((avatar) => avatar.startsWith(`${id}-`)),

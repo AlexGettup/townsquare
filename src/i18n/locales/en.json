@@ -475,10 +475,10 @@
     "avatar": {
       "title": "Choose your avatar",
       "none": "No avatar",
-      "credit": "Public domain pictures: cat photos from Wikimedia Commons and portraits from The Met",
+      "credit": "Public domain pictures: animal photos from Wikimedia Commons, and works from The Met, the Rijksmuseum, the Cleveland Museum of Art and Spanish collections on Europeana",
       "sections": {
-        "cat": "Cats",
-        "met": "Met"
+        "animal": "Animals",
+        "museum": "Museums"
       }
     },
     "reminder": {
