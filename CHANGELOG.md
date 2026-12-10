@@ -4,7 +4,7 @@ Versions follow [Semantic Versioning](https://semver.org): a new feature bumps t
 version (3.1.0), fixes only bump the patch version (3.0.1). Version 3.0.0 is the first
 release of this fork; older versions belong to the original project.
 
-### Next version
+### Version 3.47.0
 
 - Side tabs (computers): each panel opens at its own tab's height and the other tabs stay where they are, like the official app. The text chat is more compact, with its conversations back as tabs in one row that scrolls sideways with the mouse wheel instead of a drop-down
 - Guided night (computers): the character's reminder text gets more room before it scrolls
