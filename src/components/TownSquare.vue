@@ -63,6 +63,7 @@
         <li
           v-for="(role, index) in npcs"
           :key="index"
+          :class="{ armed: armedNpc === index }"
           @click="removeNpc(index)"
         >
           <div
@@ -127,8 +128,22 @@ import ReminderModal from "./modals/ReminderModal";
 import NoteModal from "./modals/NoteModal";
 import SendCharacterModal from "./modals/SendCharacterModal";
 import RoleModal from "./modals/RoleModal";
+import { isTouchScreen } from "../touch";
+import closeOnOutsideClick from "../closeOnOutsideClick";
 
 export default {
+  mixins: [
+    // touch screens: tapping outside the NPC tapped once disarms it
+    closeOnOutsideClick({
+      isOpen: "armedNpc",
+      inside() {
+        return [this.$el.querySelector(".npcs li.armed")];
+      },
+      close() {
+        this.armedNpc = null;
+      },
+    }),
+  ],
   components: {
     Player,
     Token,
@@ -167,6 +182,9 @@ export default {
       nominate: -1,
       isBluffsOpen: true,
       isNpcsOpen: true,
+      // touch screens: the NPC tapped once, showing its ability; a second
+      // tap removes it
+      armedNpc: null,
     };
   },
   methods: {
@@ -183,6 +201,11 @@ export default {
     },
     removeNpc(index) {
       if (this.session.isSpectator) return;
+      if (isTouchScreen() && this.armedNpc !== index) {
+        this.armedNpc = index;
+        return;
+      }
+      this.armedNpc = null;
       this.$store.commit("setNpcs", { index });
     },
     handleTrigger(playerIndex, [method, params]) {
@@ -699,6 +722,25 @@ export default {
       }
     }
   }
+  // the ability of a token pointed at or tapped: across the screen, just
+  // above the strip, where it isn't cut off at the edges
+  .has-dock #townsquare > .bluffs ul li .token .ability,
+  .has-dock #townsquare > .npcs ul li .token .ability {
+    position: fixed;
+    left: 10px;
+    right: 10px;
+    top: auto;
+    bottom: calc(
+      var(--dock-bar) + var(--dock-body) + env(safe-area-inset-bottom, 0px) +
+        6px
+    );
+    width: auto;
+    font-size: 15px;
+    background: rgba(0, 0, 0, 0.9);
+    &:before {
+      display: none;
+    }
+  }
   .has-dock:not(.dock-bluffs) #townsquare > .bluffs,
   .has-dock:not(.dock-npcs) #townsquare > .npcs,
   .has-dock.dock-closed #townsquare > .bluffs,
@@ -955,5 +997,15 @@ export default {
 
 #townsquare:not(.spectator) .npcs ul li:hover .token:before {
   opacity: 1;
+}
+// touch screens: tapped once, the ability and the cross show; only a second
+// tap removes it
+@media (hover: none) {
+  #townsquare:not(.spectator) .npcs ul li:not(.armed) .token:before {
+    opacity: 0;
+  }
+  .npcs ul li.armed .token .ability {
+    opacity: 1;
+  }
 }
 </style>

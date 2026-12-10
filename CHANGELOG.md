@@ -7,6 +7,8 @@ release of this fork; older versions belong to the original project.
 ### Next version
 
 - Side tabs (computers): pointing at a bluff or NPC token shows its ability over the tabs, which no longer cover its first words
+- Touch screens: removing an NPC or Loric takes two taps. The first shows what the character does (on upright phones, across the screen above the strip); a second tap on the same one removes it
+- Phones lying down: a smaller game info box in the bottom right corner
 
 ### Version 3.48.0
 
