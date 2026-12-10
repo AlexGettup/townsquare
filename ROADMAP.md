@@ -99,6 +99,8 @@ Ideas move from here to a `feature/<name>` branch once we decide to build them.
 - **3.51.0** Audio tab in the menu; voice problems button only there and in the voice panel
 - **3.52.0** Unread text chat count fixed; reminder list scrolls to the top on phones; faster
   practice votes
+- **3.53.0** Violet velvet and mist background; names above the tokens in the top half; bigger
+  tokens and reminders on computers
 
 ## Planned
 
@@ -140,6 +142,10 @@ None chosen yet: the owner picks the next one.
       priority.
 - [ ] **Video** _(official)_: optional camera with thumbnails on the seats, hidden at night.
       Fits the Cloudflare free tier; heavy on phones' data and battery.
+- [ ] **Seat portraits** _(official)_: a square picture per seat (a photo, or the camera
+      with Video) with the name centred on its outer edge and the character token on its
+      inner corner. Mockups (desktop and phone) in the project files, "B-con-avatar". The
+      circle has to shrink a bit (about 16% on computers, 20% on phones).
 - [ ] **Storyteller reads every chat**, not only the place they are in. To decide.
 
 ## Not planned

@@ -106,9 +106,8 @@ module.exports = (store) => {
     "setLocale",
     localStorage.getItem("locale") || detectBrowserLocale(),
   );
-  if (localStorage.getItem("background")) {
-    store.commit("setBackground", localStorage.background);
-  }
+  // custom backgrounds were removed: drop the old setting
+  localStorage.removeItem("background");
   if (localStorage.getItem("muted")) {
     store.commit("toggleMuted", true);
   }
@@ -243,13 +242,6 @@ module.exports = (store) => {
       case "setLocale":
         localStorage.setItem("locale", state.grimoire.locale);
         updatePagetitle(state.grimoire.isPublic);
-        break;
-      case "setBackground":
-        if (payload) {
-          localStorage.setItem("background", payload);
-        } else {
-          localStorage.removeItem("background");
-        }
         break;
       case "toggleGuidedNight":
         if (state.grimoire.isGuidedNight) {

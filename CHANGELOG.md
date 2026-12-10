@@ -4,6 +4,11 @@ Versions follow [Semantic Versioning](https://semver.org): a new feature bumps t
 version (3.1.0), fixes only bump the patch version (3.0.1). Version 3.0.0 is the first
 release of this fork; older versions belong to the original project.
 
+### Version 3.53.0
+
+- Background: a plain violet velvet by day that fades into a violet mist at night (with the clouds, softer), replacing the old town image; the menu's "Background image" option is gone
+- Town square: in the top half of the circle the names sit above the tokens, on the outer side like botc.app, so reminders stay next to their token instead of beyond the name. On computers reminders are bigger again (about 60% of a token, like on phones), and with up to 12 players the character tokens are back to their size before 3.48.0
+
 ### Version 3.52.0
 
 - Text chat: messages that come in with its tab closed show the number on the Text tab again (it stayed at zero after joining a game), and the browser tab's title says "New message" while the game is in the background
