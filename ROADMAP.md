@@ -90,6 +90,8 @@ Ideas move from here to a `feature/<name>` branch once we decide to build them.
   follow more of their rules
 - **3.46.0** Voice, text chat, bluffs and NPCs in tabs on the left edge on computers
 - **3.47.0** Side panels open at their own tab; compact text chat with scrolling tabs
+- **3.48.0** Game info in the bottom right corner and smaller tokens on computers; side panels
+  slide out like a drawer
 
 ## Planned
 
