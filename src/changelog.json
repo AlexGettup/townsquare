@@ -1,5 +1,21 @@
 [
   {
+    "version": "3.56.0",
+    "date": "2026-12-10",
+    "title": {
+      "en": "More avatars: Animals and Museums",
+      "es": "Más avatares: Animales y Museos"
+    },
+    "en": [
+      "Avatars: the picker has two sections, \"Animals\" (102 photos: cats, dogs, owls, goats, monkeys and more, many of them funny or gothic) and \"Museums\" (52 works from The Met, the Rijksmuseum, the Cleveland Museum of Art and Spanish collections, with devils, fools, monks, skulls and portraits by Vermeer, Rembrandt and El Greco), all public domain and each showing one face",
+      "Pictures chosen in an earlier version are gone, so players pick theirs again"
+    ],
+    "es": [
+      "Avatares: el selector tiene dos secciones, «Animales» (102 fotos: gatos, perros, búhos, cabras, monos y más, muchas graciosas o góticas) y «Museos» (52 obras del Met, el Rijksmuseum, el Museo de Arte de Cleveland y colecciones españolas, con diablos, bufones, monjes, calaveras y retratos de Vermeer, Rembrandt y El Greco), todo de dominio público y con una sola cara en cada imagen",
+      "Las imágenes elegidas en una versión anterior ya no están, así que cada jugador vuelve a elegir la suya"
+    ]
+  },
+  {
     "version": "3.55.0",
     "date": "2026-12-10",
     "title": {
