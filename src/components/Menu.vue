@@ -530,7 +530,28 @@ export default {
       isTouch: isTouchScreen(),
     };
   },
+  mounted() {
+    // the left edge of the buttons, for what sits beside them on phones
+    // (the game info, TownInfo.vue)
+    this.menuObserver = new ResizeObserver(() => this.measureLeft());
+    this.menuObserver.observe(this.$el);
+    window.addEventListener("resize", this.measureLeft);
+    this.measureLeft();
+  },
+  beforeDestroy() {
+    this.menuObserver.disconnect();
+    window.removeEventListener("resize", this.measureLeft);
+  },
   methods: {
+    measureLeft() {
+      let left = window.innerWidth;
+      for (const child of this.$el.children) {
+        if (child.tagName !== "SPAN") continue;
+        const rect = child.getBoundingClientRect();
+        if (rect.width) left = Math.min(left, rect.left);
+      }
+      document.documentElement.style.setProperty("--menu-left", left + "px");
+    },
     cycleLocale() {
       const index = this.locales.findIndex(
         ({ code }) => code === this.grimoire.locale,
@@ -746,7 +767,7 @@ export default {
   &.menu-open {
     z-index: 85;
   }
-  // phones: the practice badge is top left; buttons that don't fit wrap to a
+  // phones: the game info is top left (TownInfo.vue); buttons that don't fit wrap to a
   // second row on the right instead of covering it
   @media (max-width: 767.98px) {
     max-width: calc(100vw - 70px);
