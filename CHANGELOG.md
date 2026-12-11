@@ -6,6 +6,7 @@ release of this fork; older versions belong to the original project.
 
 ### Next version
 
+- Info cards: the window to send info at night is smaller and fits the screen without scrolling. Characters and players fold into a bar each that says what is chosen; tapping it opens the list over the window, and a tap anywhere else folds it back. The hint under the message moved to its title
 - Avatars: new section "People" with 3 pictures
 - Avatars: 2 pictures moved to People, 1 picture moved to Museums
 - Avatars: 8 new pictures in Museums
