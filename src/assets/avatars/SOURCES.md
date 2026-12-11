@@ -174,6 +174,14 @@ marked as public domain on Europeana.
 | museum-50.webp | [Rijksmuseum](https://www.europeana.eu/item/90402/SK_A_2783) | unknown, *Democritus* | 1628 |
 | museum-51.webp | [Rijksmuseum](https://www.europeana.eu/item/90402/BK_2007_24) | unknown, *Schreeuwend kind, gestoken door een bij* | 1615 |
 | museum-53.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Spas_vsederzhitel_sinay.jpg) | Unknown artistUnknown artist | 2021-03-12 |
+| museum-54.webp | [Rijksmuseum](https://www.europeana.eu/item/90402/SK_A_748) | unknown, *The Card Game on the Cradle: Allegory* | — |
+| museum-55.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Harlequin_(by_Alexis_Vollon).jpg) | Alexis Vollon | 2024-01-14 |
+| museum-56.webp | [Openverse (flickr)](https://www.flickr.com/photos/30533017@N00/5846379185) | pilllpat (agence eureka) (CC BY-SA 2.0, cropped and resized) | 2020-04-16 |
+| museum-57.webp | [The Met](https://www.metmuseum.org/art/collection/search/436551) | Goya, *Ferdinand VII (1784–1833), When Prince of Asturias* | ca. 1800 |
+| museum-58.webp | [The Met](https://www.metmuseum.org/art/collection/search/436549) | Goya, *Don Bernardo de Iriarte (1735–1814)* | — |
+| museum-59.webp | [Cleveland Museum of Art](https://clevelandart.org/art/1966.14) | Anton Raphael Mengs, *Portrait of Infante Don Luis de Borbon* | c. 1776 |
+| museum-60.webp | [The Met](https://www.metmuseum.org/art/collection/search/436552) | Goya, *María Luisa of Parma (1751–1819), Queen of Spain* | — |
+| museum-61.webp | [The Met](https://www.metmuseum.org/art/collection/search/436550) | Goya, *Infanta María Luisa (1782–1824) and Her Son Carlos Luis (1799–1883)* | — |
 
 ## People
 
