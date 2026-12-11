@@ -1,5 +1,27 @@
 [
   {
+    "version": "3.59.0",
+    "date": "2026-12-11",
+    "title": {
+      "en": "New address and a new menu",
+      "es": "Nueva dirección y menú nuevo"
+    },
+    "en": [
+      "New address: the app now lives at https://townsquare.alexgettup.workers.dev. The old address sends you there, keeping a game's link. Names, avatars and preferences saved on your device don't carry over, so set them again",
+      "Menu: three tabs like the official app. \"Game\" changes with the moment: before the first night the Storyteller follows numbered steps (keys 1 to 6); once the game starts it shows day / night, votes and \"End game\". \"Shortcuts\" lists every key, and each row can be tapped. \"Settings\" holds preferences, audio and help",
+      "Top buttons: the day / night button and the character card button are gone. The Storyteller switches between day and night from the menu or with the S key, and the Characters tab (or the R key) opens the characters",
+      "Shortcuts like the official app: space also votes during a nomination, C opens the character sheet, \".\" mutes the microphone (was M), G ends the game, Q opens the settings",
+      "Players can always change their name, \"Export game\" is for the Storyteller only, and \"New game\" shows only after the game has ended"
+    ],
+    "es": [
+      "Nueva dirección: la aplicación está ahora en https://townsquare.alexgettup.workers.dev. La dirección antigua te lleva allí, con el enlace de la partida. Los nombres, avatares y preferencias guardados en tu dispositivo no se trasladan, así que tendrás que volver a ponerlos",
+      "Menú: tres pestañas como en la aplicación oficial. «Partida» cambia según el momento: antes de la primera noche el Narrador sigue pasos numerados (teclas 1 a 6); con la partida empezada muestra día / noche, votaciones y «Terminar partida». «Atajos» lista todas las teclas y cada fila se puede tocar. «Ajustes» reúne preferencias, audio y ayuda",
+      "Botones de arriba: desaparecen el de día / noche y el de la hoja de personajes. El Narrador pasa de día a noche desde el menú o con la tecla S, y la pestaña Personajes (o la tecla R) abre los personajes",
+      "Atajos como en la aplicación oficial: espacio también vota durante una nominación, C abre la hoja de personajes, «.» silencia el micrófono (antes M), G termina la partida, Q abre los ajustes",
+      "Los jugadores siempre pueden cambiar su nombre, «Exportar partida» es solo para el Narrador y «Nueva partida» solo aparece cuando la partida ha terminado"
+    ]
+  },
+  {
     "version": "3.58.0",
     "date": "2026-12-11",
     "title": {
