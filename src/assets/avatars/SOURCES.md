@@ -1,7 +1,8 @@
 # Avatar pictures
 
 Two sections, by file name prefix: `animal-` (Animals) and `museum-` (Museums). Every picture is
-in the public domain and cropped to a 192px square. To add more, keep to the same rules and list
+in the public domain or under a Creative Commons licence that needs its author credited (CC BY,
+CC BY-SA: noted next to the author), and cropped to a 192px square. To add more, keep to the same rules and list
 them here.
 
 ## Animals
@@ -174,3 +175,13 @@ marked as public domain on Europeana.
 | museum-50.webp | [Rijksmuseum](https://www.europeana.eu/item/90402/SK_A_2783) | unknown, *Democritus* | 1628 |
 | museum-51.webp | [Rijksmuseum](https://www.europeana.eu/item/90402/BK_2007_24) | unknown, *Schreeuwend kind, gestoken door een bij* | 1615 |
 | museum-52.webp | [Europeana](https://www.europeana.eu/item/720/https___hispana_mcu_es_lod_oai_archivo_dip_badajoz_es_00077829_ent0) | Alfonso Trajano (photographer), Archivo de la Diputación de Badajoz, *Cabeza de pastor de la Serena* | 1928 |
+
+## People
+
+Public domain or CC0 pictures, or CC BY / CC BY-SA ones with the licence next to the author.
+
+| File | Source | Author | Uploaded |
+| --- | --- | --- | --- |
+| people-01.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Brandon_Sanderson_-_Lucca_Comics_%26_Games_2016.jpg) | Niccolò Caranti (CC BY-SA 4.0, cropped and resized) | 2016-11-02 |
+| people-02.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Spas_vsederzhitel_sinay.jpg) | Unknown artistUnknown artist | 2021-03-12 |
+| people-03.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Scherzo_di_Follia_-_Pierson_Castiglione_-_1860s.jpg) | Pierre-Louis Pierson | 2026-02-26 |

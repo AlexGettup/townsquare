@@ -17,7 +17,7 @@ export const avatarUrl = (id) =>
   id && AVATARS.includes(id) ? images(`./${id}.webp`) : "";
 
 /** The picker's sections, by id prefix (their titles are in modals.avatar) */
-export const AVATAR_SECTIONS = ["animal", "museum"]
+export const AVATAR_SECTIONS = ["animal", "museum", "people"]
   .map((id) => ({
     id,
     avatars: AVATARS.filter((avatar) => avatar.startsWith(`${id}-`)),

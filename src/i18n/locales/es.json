@@ -510,10 +510,11 @@
     "avatar": {
       "title": "Elige tu avatar",
       "none": "Sin avatar",
-      "credit": "Imágenes de dominio público: fotos de animales de Wikimedia Commons, y obras del Met, el Rijksmuseum, el Museo de Arte de Cleveland y colecciones españolas de Europeana",
+      "credit": "Imágenes de dominio público y algunas con licencia Creative Commons (CC BY, CC BY-SA) de sus autores: fotos de Wikimedia Commons, iNaturalist y Flickr, y obras del Met, el Rijksmuseum, el Museo de Arte de Cleveland, el SMK y Europeana. Autores y licencias: github.com/AlexGettup/townsquare/blob/main/src/assets/avatars/SOURCES.md",
       "sections": {
         "animal": "Animales",
-        "museum": "Museos"
+        "museum": "Museos",
+        "people": "Personas"
       }
     },
     "reminder": {
