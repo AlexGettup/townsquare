@@ -6,6 +6,8 @@ release of this fork; older versions belong to the original project.
 
 ### Next version
 
+- End of the game: the Grim Reveal. After choosing who won, the screen darkens and every character token turns face down for everyone. The storyteller turns them over one by one: on computers, pointing at a token shows it to them alone and a click reveals it to everyone; on phones, the first tap shows it to them alone and a second tap reveals it. Travellers stay face up with both colours until the storyteller reveals their alignment. Once every token is up, "Good wins!" or "Evil wins!" appears in the middle with the bell, along with the reminders and the demon's bluffs. Players who reload meanwhile see the tokens revealed so far, and "Back to the game" cancels it at any moment
+
 ### Version 3.59.0
 
 - Hosting: the app moves to https://townsquare.alexgettup.workers.dev, served by the same Cloudflare Worker as the live session, voice and text chat (one address, deployed together). The old GitHub Pages address shows a "We've moved" page that sends you to the new one, keeping a game's link. Settings saved in the browser (names, avatars, preferences) don't carry over to the new address

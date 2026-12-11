@@ -47,9 +47,16 @@ const state = () => ({
   // the day timer everyone sees: { endsAt (this device's clock), duration }
   dayTimer: null,
   // the game ended: { winner: "good" | "evil", players: [{ roleId,
-  // alignmentIndex, reminders }] by seat, bluffs: [roleId] }. Players see
-  // this grimoire instead of their own until the storyteller deals again
+  // alignmentIndex, reminders }] by seat, bluffs: [roleId], revealed: [seat
+  // index], done }. The grim reveal: every token lies face down until the
+  // storyteller turns it over (revealed); once all are (done), the winner,
+  // reminders and bluffs show. Players get only what is revealed so far
+  // (publicGameOver) and see this grimoire instead of their own until the
+  // storyteller deals again
   gameOver: null,
+  // ST, on touch screens: the face-down token they turned over for themselves
+  // only, during the grim reveal (seat index, -1 for none). Never sent
+  grimPeek: -1,
   // the storyteller's latest announcement to the town: { id, key, text }, a
   // preset (key, translated on each device) or their own words (text)
   announcement: null,
@@ -66,6 +73,29 @@ const state = () => ({
   pointing: null,
   messages: [],
 });
+
+/** The grim reveal is going on: some tokens still lie face down. */
+export const isRevealing = (gameOver) => !!gameOver && gameOver.done === false;
+
+/**
+ * What players may know of the end of the game: the seats turned over so far,
+ * and the winner, reminders and bluffs once every seat is.
+ */
+export const publicGameOver = (gameOver) => {
+  if (!isRevealing(gameOver)) return gameOver;
+  const revealed = gameOver.revealed || [];
+  return {
+    winner: null,
+    done: false,
+    revealed,
+    players: gameOver.players.map((seat, index) =>
+      revealed.includes(index)
+        ? { roleId: seat.roleId, alignmentIndex: seat.alignmentIndex }
+        : null,
+    ),
+    bluffs: [],
+  };
+};
 
 const getters = {
   /** ST: the grimoire as it is now, as players get to see it. */
@@ -225,8 +255,35 @@ const actions = {
     if (state.dayTimer) commit("setDayTimer", null);
     if (rootState.grimoire.isNight)
       commit("toggleNight", false, { root: true });
-    commit("setGameOver", { winner, ...getters.grimoireSnapshot });
+    const snapshot = getters.grimoireSnapshot;
+    // empty seats have nothing to turn over
+    const revealed = snapshot.players
+      .map((seat, index) => (seat.roleId ? -1 : index))
+      .filter((index) => index >= 0);
+    commit("setGrimPeek", -1);
+    commit("setGameOver", {
+      winner,
+      ...snapshot,
+      revealed,
+      done: revealed.length === snapshot.players.length,
+    });
     dispatch("voice/gather", { sound: false }, { root: true });
+  },
+  /**
+   * Storyteller, grim reveal: turn one seat's token over for everyone. The
+   * last one shows the winner, reminders and bluffs.
+   */
+  revealSeat({ state, commit }, index) {
+    const { gameOver } = state;
+    if (state.isSpectator || !isRevealing(gameOver)) return;
+    if (gameOver.revealed.includes(index) || !gameOver.players[index]) return;
+    const revealed = [...gameOver.revealed, index];
+    commit("setGrimPeek", -1);
+    commit("setGameOver", {
+      ...gameOver,
+      revealed,
+      done: revealed.length >= gameOver.players.length,
+    });
   },
 };
 
@@ -264,7 +321,11 @@ const mutations = {
   },
   setGameResumed: set("isGameResumed"),
   /** Start ({ remaining, duration } in ms) or stop (null) the day timer. */
-  setGameOver: set("gameOver"),
+  setGameOver(state, gameOver) {
+    state.gameOver = gameOver;
+    if (!isRevealing(gameOver)) state.grimPeek = -1;
+  },
+  setGrimPeek: set("grimPeek"),
   setAnnouncement: set("announcement"),
   setShownGrimoire: set("shownGrimoire"),
   /** Player: done looking at the grimoire (tells the storyteller). */

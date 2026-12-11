@@ -69,7 +69,6 @@
       </span>
     </li>
     <DayPhase />
-    <GameOver />
     <ShownGrimoire />
   </ul>
 </template>
@@ -78,14 +77,13 @@
 import gameJSON from "./../counts.json";
 import { mapState } from "vuex";
 import DayPhase from "./DayPhase";
-import GameOver from "./GameOver";
 import ShownGrimoire from "./ShownGrimoire";
 
 // upright phones: the box as a strip in the top left corner
 const PHONE = "(orientation: portrait) and (max-width: 767.98px)";
 
 export default {
-  components: { DayPhase, GameOver, ShownGrimoire },
+  components: { DayPhase, ShownGrimoire },
   mounted() {
     window.addEventListener("resize", this.fit);
     // the room beside the menu buttons changes with how many there are

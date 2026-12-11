@@ -319,6 +319,16 @@
     "good": "¡Gana el Bien!",
     "evil": "¡Gana el Mal!"
   },
+  "grimReveal": {
+    "title": "Grim Reveal",
+    "count": "{count} de {total} revelados",
+    "mouseHint": "Pasa el ratón para mirar; haz clic para revelar",
+    "touchHint": "Toca para mirar; otra vez para revelar",
+    "playerHint": "El narrador está revelando quién era quién",
+    "onlyYou": "Solo lo ves tú",
+    "clickToReveal": "Clic para revelarlo a todos",
+    "tapAgain": "Toca otra vez para revelarlo"
+  },
   "shownGrimoire": {
     "title": "Grimorio del Narrador"
   },
@@ -443,7 +453,7 @@
       "title": "¿Quién gana?",
       "good": "El Bien",
       "evil": "El Mal",
-      "hint": "Todos verán el grimorio completo."
+      "revealHint": "Todos los tokens se pondrán boca abajo y los irás revelando uno a uno."
     },
     "edition": {
       "select": "Elige una edición:",
