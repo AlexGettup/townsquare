@@ -4,7 +4,7 @@ Versions follow [Semantic Versioning](https://semver.org): a new feature bumps t
 version (3.1.0), fixes only bump the patch version (3.0.1). Version 3.0.0 is the first
 release of this fork; older versions belong to the original project.
 
-### Next version
+### Version 3.57.0
 
 - Grimoire: on computers, games of 5 to 8 players show bigger character tokens (22% of the circle instead of 19%). They grow inwards, so pictures, names and reminders keep their size and place; phones and games of 9 or more players stay as they were
 

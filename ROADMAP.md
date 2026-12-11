@@ -105,6 +105,7 @@ Ideas move from here to a `feature/<name>` branch once we decide to build them.
 - **3.55.0** Avatars on the seats (cats and Met portraits); game info top left on upright phones;
   character reference back in Help
 - **3.56.0** Avatar sections "Animals" and "Museums" (154 pictures, one face each)
+- **3.57.0** Bigger character tokens on computers for games of 5 to 8 players
 
 ## Planned
 

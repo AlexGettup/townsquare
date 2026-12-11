@@ -1,5 +1,19 @@
 [
   {
+    "version": "3.57.0",
+    "date": "2026-12-11",
+    "title": {
+      "en": "Bigger tokens in small games",
+      "es": "Fichas más grandes en partidas pequeñas"
+    },
+    "en": [
+      "Grimoire: on computers, games of 5 to 8 players show bigger character tokens. Pictures, names and reminders keep their size and place; phones and games of 9 or more players stay as they were"
+    ],
+    "es": [
+      "Grimorio: en ordenador, las partidas de 5 a 8 jugadores muestran las fichas de personaje más grandes. Las imágenes, los nombres y los recordatorios mantienen su tamaño y su sitio; en móvil y en partidas de 9 o más jugadores todo sigue igual"
+    ]
+  },
+  {
     "version": "3.56.0",
     "date": "2026-12-10",
     "title": {
