@@ -319,6 +319,16 @@
     "good": "Good wins!",
     "evil": "Evil wins!"
   },
+  "grimReveal": {
+    "title": "Grim Reveal",
+    "count": "{count} of {total} revealed",
+    "mouseHint": "Point at a token to look at it; click to reveal it to everyone",
+    "touchHint": "Tap a token to look at it; tap again to reveal it",
+    "playerHint": "The storyteller is revealing who was who",
+    "onlyYou": "Only you see it",
+    "clickToReveal": "Click to reveal it to everyone",
+    "tapAgain": "Tap again to reveal it"
+  },
   "shownGrimoire": {
     "title": "Storyteller's grimoire"
   },
@@ -443,7 +453,7 @@
       "title": "Who wins?",
       "good": "Good",
       "evil": "Evil",
-      "hint": "Everyone will see the whole grimoire."
+      "revealHint": "Every token is turned face down and you reveal them one by one."
     },
     "edition": {
       "select": "Select an edition:",

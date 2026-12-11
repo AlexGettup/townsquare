@@ -1,5 +1,6 @@
 import i18n from "../i18n";
 import serverUrl from "../serverUrl";
+import { publicGameOver } from "./modules/session";
 
 class LiveSession {
   constructor(store) {
@@ -486,7 +487,7 @@ class LiveSession {
         isNight: grimoire.isNight,
         nightCount: grimoire.nightCount,
         dayTimer: this._dayTimerToSend(),
-        gameOver: session.gameOver,
+        gameOver: publicGameOver(session.gameOver),
         allowSelfNaming: session.allowSelfNaming,
         isVoteHistoryAllowed: session.isVoteHistoryAllowed,
         isVoteWatchingAllowed: session.isVoteWatchingAllowed,
@@ -1308,7 +1309,7 @@ class LiveSession {
   /** Send the end of the game (winner and grimoire), or that it's over. ST only */
   setGameOver() {
     if (this._isSpectator) return;
-    this._send("gameOver", this._store.state.session.gameOver);
+    this._send("gameOver", publicGameOver(this._store.state.session.gameOver));
   }
 
   /**

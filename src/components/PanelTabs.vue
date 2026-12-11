@@ -38,6 +38,7 @@
 <script>
 import { mapGetters, mapState } from "vuex";
 import { isTouchScreen } from "../touch";
+import { isRevealing } from "../store/modules/session";
 
 const STORAGE_KEY = "portraitDock";
 const PORTRAIT = "(orientation: portrait)";
@@ -96,9 +97,12 @@ export default {
         badge: this.chat.isOpen ? 0 : this.totalUnread,
       };
     },
-    // the storyteller hiding the grimoire hides the bluffs too
+    // the storyteller hiding the grimoire hides the bluffs too, and so does
+    // the grim reveal until every token is turned over
     bluffsTab: function () {
-      if (this.grimoire.isPublic) return null;
+      if (this.grimoire.isPublic || isRevealing(this.session.gameOver)) {
+        return null;
+      }
       return {
         id: "bluffs",
         label:
@@ -166,7 +170,10 @@ export default {
         classes.push(
           "has-dock",
           "dock-" + this.current,
-          ...(this.isOpen ? [] : ["dock-closed"]),
+          // the grim reveal closes the panels meanwhile (see GrimReveal)
+          ...(this.isOpen && !isRevealing(this.session.gameOver)
+            ? []
+            : ["dock-closed"]),
         );
       }
       if (this.sideTabs.length) {

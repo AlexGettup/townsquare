@@ -9,7 +9,7 @@
         {{ $t("modals.endGame.evil") }}
       </div>
     </div>
-    <p class="hint">{{ $t("modals.endGame.hint") }}</p>
+    <p class="hint">{{ $t("modals.endGame.revealHint") }}</p>
   </Modal>
 </template>
 

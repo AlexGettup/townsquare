@@ -37,6 +37,11 @@
                 (session.isVoteInProgress || session.lockedVote >= 1)) &&
             player.id !== session.playerId,
           'vote-lock': voteLocked,
+          // grim reveal: the token lies face down, or the storyteller is
+          // looking at it alone, or it was just turned over for everyone
+          'grim-down': isGrimDown,
+          'grim-peek': isGrimPeek,
+          'grim-flip': isGrimFlip,
         },
         shownRole.team,
         'alignment-' + shownAlignment,
@@ -57,7 +62,8 @@
         v-if="
           nightOrder.get(player).first &&
           grimoire.isNightOrder &&
-          !session.isSpectator
+          !session.isSpectator &&
+          !isRevealing
         "
       >
         <em @click.stop="toggleNightText('first')">{{
@@ -77,7 +83,8 @@
         v-if="
           nightOrder.get(player).other &&
           grimoire.isNightOrder &&
-          !session.isSpectator
+          !session.isSpectator &&
+          !isRevealing
         "
       >
         <em @click.stop="toggleNightText('other')">{{
@@ -96,12 +103,23 @@
       <Token
         :role="shownRole"
         :alignmentIndex="
-          shownRole.team === 'traveller' && grimoire.isPublic && !revealed
+          (shownRole.team === 'traveller' && grimoire.isPublic && !revealed) ||
+          isGrimTravellerHidden
             ? 0
             : shownAlignment
         "
         @set-role="onTokenTap"
+        @mouseenter.native="isGrimHover = true"
+        @mouseleave.native="isGrimHover = false"
       />
+
+      <!-- Grim reveal: the storyteller looks at this token alone -->
+      <div class="grim-tip" v-if="isGrimPeek">
+        {{ $t("grimReveal.onlyYou") }}
+        <small>{{
+          isTouch ? $t("grimReveal.tapAgain") : $t("grimReveal.clickToReveal")
+        }}</small>
+      </div>
 
       <!-- Pointing vote: how many point at this seat (players: once revealed) -->
       <span class="pointed" v-if="pointedCount">
@@ -577,6 +595,7 @@
         class="reminder add"
         v-if="!isPicking"
         @click="$emit('trigger', ['openReminderModal'])"
+        v-show="!isRevealing"
       >
         <span class="icon"></span>
       </div>
@@ -587,6 +606,7 @@
 
 <script>
 import { isTouchScreen } from "../touch";
+import { isRevealing } from "../store/modules/session";
 import BottomSheet from "./BottomSheet";
 import Token from "./Token";
 import { AVATARS, avatarUrl } from "../avatars";
@@ -837,7 +857,43 @@ export default {
         : this.player.alignmentIndex;
     },
     shownReminders: function () {
+      // grim reveal: reminders show with the winner, once every token is up
+      if (this.isRevealing) return [];
       return this.revealed ? this.revealed.reminders : this.player.reminders;
+    },
+    // the grim reveal is going on (see store/modules/session.js)
+    isRevealing: function () {
+      return isRevealing(this.session.gameOver);
+    },
+    // grim reveal: this seat's token wasn't turned over for everyone yet
+    isGrimUnrevealed: function () {
+      if (!this.isRevealing) return false;
+      const index = this.players.indexOf(this.player);
+      return !this.session.gameOver.revealed.includes(index);
+    },
+    // grim reveal: the storyteller looks at this token alone (mouse over it,
+    // or tapped once on a touch screen)
+    isGrimPeek: function () {
+      if (!this.isGrimUnrevealed || this.session.isSpectator) return false;
+      return this.isTouch
+        ? this.session.grimPeek === this.players.indexOf(this.player)
+        : this.isGrimHover;
+    },
+    // grim reveal: travellers (public characters) stay face up, with both
+    // colours until their alignment is revealed
+    isGrimTravellerHidden: function () {
+      return (
+        this.isGrimUnrevealed &&
+        !this.isGrimPeek &&
+        this.player.role.team === "traveller"
+      );
+    },
+    isGrimDown: function () {
+      return (
+        this.isGrimUnrevealed &&
+        !this.isGrimPeek &&
+        this.player.role.team !== "traveller"
+      );
     },
     note: function () {
       return this.$store.getters["notes/noteOf"](this.player.name);
@@ -919,9 +975,19 @@ export default {
       // null, or the submenu open: "seat", "more" or "mine"
       submenu: null,
       isSwap: false,
+      // grim reveal, computers: the mouse is over this token
+      isGrimHover: false,
+      // grim reveal: the token was just turned over (its animation plays)
+      isGrimFlip: false,
     };
   },
   watch: {
+    // grim reveal: turn the token over when it's revealed to everyone
+    isGrimUnrevealed(unrevealed, before) {
+      if (unrevealed || !before) return;
+      this.isGrimFlip = true;
+      setTimeout(() => (this.isGrimFlip = false), 600);
+    },
     // your seat: bring back the picture you chose in earlier games (it
     // replaces one left by whoever sat there before)
     isMySeat: {
@@ -966,7 +1032,26 @@ export default {
     },
     // The shroud is easy to hit by mistake, so one tap or click anywhere on the
     // token opens the player menu and a double one toggles death.
+    /**
+     * Grim reveal, storyteller: a click turns the token over for everyone. On
+     * touch screens the first tap turns it over for them alone, a second tap
+     * on the same token for everyone.
+     */
+    grimTap() {
+      if (this.session.isSpectator || !this.isGrimUnrevealed) return;
+      const index = this.players.indexOf(this.player);
+      if (this.isTouch && this.session.grimPeek !== index) {
+        this.$store.commit("session/setGrimPeek", index);
+        return;
+      }
+      this.isGrimHover = false;
+      this.$store.dispatch("session/revealSeat", index);
+    },
     onTokenTap() {
+      if (this.isRevealing) {
+        this.grimTap();
+        return;
+      }
       // players can't change deaths: open the menu right away
       if (this.session.isSpectator) {
         this.isMenuOpen = !this.isMenuOpen;
@@ -2220,5 +2305,74 @@ the direction outwards for each seat: --out-x, --out-y, --name-side) *****/
 #townsquare.public .reminder {
   opacity: 0;
   pointer-events: none;
+}
+
+/****** Grim reveal: tokens face down until the storyteller turns them ******/
+.player.grim-down .token {
+  container-type: inline-size;
+  // nothing of the character shows, not even its ability on hover
+  > * {
+    visibility: hidden;
+  }
+  &:after {
+    content: "?";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+      radial-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.6)),
+      url("../assets/token.webp") center / 100%;
+    color: #f1c96b;
+    font-family: PiratesBay, serif;
+    font-size: 55cqw;
+    line-height: 1;
+    text-shadow:
+      0 0 6px black,
+      0 0 2px black;
+  }
+}
+// storyteller: the token they look at alone
+.player.grim-peek .token {
+  box-shadow:
+    0 0 0 4px #f1c96b,
+    0 0 22px 4px rgba(241, 201, 107, 0.8);
+  z-index: 5;
+}
+// "Only you see it", above that token
+.player .grim-tip {
+  position: absolute;
+  z-index: 10;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 5px 10px;
+  border: 1px solid #f1c96b;
+  border-radius: 8px;
+  background: rgba(10, 8, 14, 0.95);
+  color: #f1c96b;
+  font-size: 14px;
+  line-height: 1.3;
+  white-space: nowrap;
+  pointer-events: none;
+  small {
+    display: block;
+    color: #ddd;
+    font-size: 12px;
+  }
+}
+// turned over for everyone
+.player.grim-flip .token {
+  animation: grim-flip 600ms ease-in-out;
+}
+@keyframes grim-flip {
+  0% {
+    transform: perspective(400px) rotateY(90deg);
+  }
+  100% {
+    transform: perspective(400px) rotateY(0deg);
+  }
 }
 </style>

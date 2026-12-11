@@ -52,6 +52,7 @@
     <InfoCardComposer />
     <GrimoireEditor />
     <EndGameModal />
+    <GrimReveal />
     <PracticeBadge />
     <PracticeInbox />
   </div>
@@ -89,6 +90,7 @@ import InfoCardModal from "@/components/modals/InfoCardModal";
 import InfoCardComposer from "@/components/modals/InfoCardComposer";
 import GrimoireEditor from "@/components/modals/GrimoireEditor";
 import EndGameModal from "@/components/modals/EndGameModal";
+import GrimReveal from "@/components/GrimReveal";
 import PracticeBadge from "@/components/PracticeBadge";
 import PracticeInbox from "@/components/modals/PracticeInbox";
 import GuidedNight from "@/components/GuidedNight";
@@ -107,6 +109,7 @@ export default {
     InfoCardComposer,
     GrimoireEditor,
     EndGameModal,
+    GrimReveal,
     PracticeBadge,
     PracticeInbox,
     GuidedNight,
@@ -143,7 +146,7 @@ export default {
       if (ctrlKey || metaKey) return;
       switch (key.toLocaleLowerCase()) {
         case "g":
-          // ends the game (the "Grim Reveal" of the official app, later)
+          // ends the game: who won, then the grim reveal
           if (
             !this.session.isSpectator &&
             this.grimoire.nightCount &&
