@@ -36,7 +36,7 @@
 
     <!-- the message so far, line by line, like the official app -->
     <section class="message">
-      <h4>{{ $t("cards.message") }}</h4>
+      <h4 :title="$t('cards.buildHint')">{{ $t("cards.message") }}</h4>
       <ol class="lines">
         <li
           v-for="(item, index) in lines"
@@ -55,7 +55,6 @@
           />
         </li>
       </ol>
-      <p class="hint">{{ $t("cards.buildHint") }}</p>
     </section>
 
     <section>
@@ -95,9 +94,19 @@
       />
     </section>
 
-    <section>
-      <h4>{{ $t("cards.characters") }}</h4>
-      <ul class="tokens">
+    <!-- characters and players fold into a bar each, so the whole window
+         fits on the screen: the list opens over the rest, one at a time -->
+    <section class="dropdown" :class="{ open: open === 'roles' }">
+      <div class="dropdown-bar" @click="toggleOpen('roles')">
+        <span class="label">{{ $t("cards.characters") }}:</span>
+        <span class="value" :class="{ empty: !lineRoleNames }">
+          {{ lineRoleNames || $t("cards.none") }}
+        </span>
+        <font-awesome-icon
+          :icon="open === 'roles' ? 'caret-up' : 'caret-down'"
+        />
+      </div>
+      <ul class="tokens" v-if="open === 'roles'">
         <li
           v-for="role in scriptRoles"
           :key="role.id"
@@ -112,9 +121,17 @@
     <!-- each with their character and reminders, as in the grimoire, so
          "the Investigator's Minion and Wrong" can be picked without
          closing the window -->
-    <section>
-      <h4>{{ $t("cards.players") }}</h4>
-      <ul class="chips seats">
+    <section class="dropdown" :class="{ open: open === 'players' }">
+      <div class="dropdown-bar" @click="toggleOpen('players')">
+        <span class="label">{{ $t("cards.players") }}:</span>
+        <span class="value" :class="{ empty: !line.players.length }">
+          {{ line.players.join(", ") || $t("cards.none") }}
+        </span>
+        <font-awesome-icon
+          :icon="open === 'players' ? 'caret-up' : 'caret-down'"
+        />
+      </div>
+      <ul class="chips seats" v-if="open === 'players'">
         <li
           v-for="(player, index) in players"
           :key="index"
@@ -256,6 +273,8 @@ export default {
       phrases: PHRASES,
       choices: CHOICES,
       alignments: ALIGNMENTS,
+      // the list folded out: "roles", "players" or null
+      open: null,
       ...this.emptyCard(),
     };
   },
@@ -276,6 +295,15 @@ export default {
     },
     scriptRoles: function () {
       return [...this.roleMap.values()];
+    },
+    // the characters of the line being written, by name
+    lineRoleNames: function () {
+      return this.line.roles
+        .map((id) => {
+          const role = this.roleMap.get(id) || this.rolesJSONbyId.get(id);
+          return role ? this.localizeRole(role).name : id;
+        })
+        .join(", ");
     },
     // characters of whoever gets the card: their reminders stand out
     recipientRoles: function () {
@@ -364,9 +392,11 @@ export default {
   },
   mounted() {
     window.addEventListener("keydown", this.onKeydown);
+    window.addEventListener("pointerdown", this.closeDropdown);
   },
   beforeDestroy() {
     window.removeEventListener("keydown", this.onKeydown);
+    window.removeEventListener("pointerdown", this.closeDropdown);
   },
   methods: {
     lookOf,
@@ -450,12 +480,22 @@ export default {
     },
     // a fresh card, with the lines that come filled in from the grimoire
     reset() {
+      this.open = null;
       Object.assign(this, this.emptyCard());
       this.lines.forEach((line) => {
         if (!line.suggest) return;
         delete line.suggest;
         this.suggest(line);
       });
+    },
+    toggleOpen(list) {
+      this.open = this.open === list ? null : list;
+    },
+    // a tap outside the open list and its bar folds it back
+    closeDropdown(event) {
+      if (!this.open) return;
+      const dropdown = this.$el.querySelector(".dropdown.open");
+      if (dropdown && !dropdown.contains(event.target)) this.open = null;
     },
     removeLine(index) {
       if (this.lines.length === 1) {
@@ -602,12 +642,13 @@ export default {
   overflow-y: auto;
   overflow-x: hidden;
   width: 900px;
+  // with characters and players folded, the whole window fits
+  max-height: 92%;
+  // darker: on phones the guided night's panel showed through
+  background: rgba(0, 0, 0, 0.92);
   // phones: fit the screen, no sideways scroll
   @media (max-width: 767.98px) {
     padding: 10px 12px;
-    .tokens li {
-      width: 48px;
-    }
   }
 }
 
@@ -616,7 +657,7 @@ h3 {
 }
 
 section {
-  margin-bottom: 10px;
+  margin-bottom: 6px;
   &.row {
     display: flex;
     flex-wrap: wrap;
@@ -629,7 +670,7 @@ h4 {
   text-align: left;
   font-size: 80%;
   color: lightgray;
-  margin-bottom: 4px;
+  margin-bottom: 2px;
 }
 
 .chips {
@@ -726,11 +767,59 @@ h4 {
       }
     }
   }
-  .hint {
-    margin: 2px 0 0;
-    font-size: 75%;
-    color: lightgray;
+}
+
+// a bar with what's chosen; the list opens over the window, above it, so it
+// never sticks out of the bottom of the window
+.dropdown {
+  position: relative;
+  .dropdown-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 10px;
+    border-radius: 8px;
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    background: rgba(0, 0, 0, 0.5);
+    cursor: pointer;
+    font-size: 90%;
     text-align: left;
+    &:hover {
+      border-color: rgba(255, 255, 255, 0.6);
+    }
+    .label {
+      font-family: "Roboto Condensed", sans-serif;
+      color: lightgray;
+    }
+    .value {
+      flex: 1;
+      &.empty {
+        font-style: italic;
+        opacity: 0.6;
+      }
+    }
+  }
+  &.open .dropdown-bar {
+    border-color: white;
+  }
+  > ul {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 100%;
+    z-index: 5;
+    margin-bottom: 4px;
+    padding: 8px;
+    max-height: 260px;
+    overflow-y: auto;
+    background: #120e18;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    border-radius: 10px;
+    box-shadow: 0 6px 24px black;
+  }
+  // smaller than the 60px of before: two rows of a script on a computer
+  > .tokens li {
+    width: 48px;
   }
 }
 
