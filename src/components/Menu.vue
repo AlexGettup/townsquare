@@ -111,7 +111,8 @@
             </li>
             <template v-if="isGather">
               <li class="sub" v-if="!session.sessionId" @click="hostSession">
-                {{ $t("menu.host") }}<em class="key">[H]</em>
+                {{ $t("menu.host")
+                }}<em><font-awesome-icon icon="broadcast-tower" /></em>
               </li>
               <template v-else>
                 <li class="sub" @click="copySessionUrl">
@@ -288,7 +289,7 @@
 
           <!-- no live session yet: join one as a player -->
           <li v-if="!session.sessionId && isSetup" @click="joinSession">
-            {{ $t("menu.join") }}<em class="key">[J]</em>
+            {{ $t("menu.join") }}<em><font-awesome-icon icon="link" /></em>
           </li>
           <template v-else-if="session.sessionId">
             <li v-if="session.ping">
@@ -581,7 +582,6 @@ export default {
     // something when tapped
     shortcuts: function () {
       const storyteller = !this.session.isSpectator;
-      const live = !!this.session.sessionId;
       return [
         { key: " ", label: this.$t("shortcuts.spaceKey"), text: "hand" },
         { key: "c", text: "characters" },
@@ -602,8 +602,6 @@ export default {
         { key: "a", text: "addPlayer", hidden: !storyteller },
         { key: "n", text: "nightOrder" },
         { key: "v", text: "voteHistory" },
-        { key: "h", text: "host", hidden: live },
-        { key: "j", text: "join", hidden: live },
         { key: "q", text: "settings" },
         { key: "escape", label: "Esc", text: "close", info: true },
       ].filter(({ hidden, info }) => !hidden && !(info && this.isTouch));

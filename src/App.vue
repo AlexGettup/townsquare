@@ -155,12 +155,6 @@ export default {
         case "a":
           this.$refs.menu.addPlayer();
           break;
-        case "h":
-          this.$refs.menu.hostSession();
-          break;
-        case "j":
-          this.$refs.menu.joinSession();
-          break;
         case "c":
         case "r":
           // the character sheet (C like the official app; R as before)
