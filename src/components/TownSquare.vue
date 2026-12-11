@@ -430,12 +430,13 @@ export default {
       pointer-events: all;
     }
     > .reminder {
-      margin-left: calc(-25% - 2.5px);
-      width: 50%;
-      pointer-events: all;
-      // computers: reminders at about 60% of the token, like on phones; as
-      // big as usual when the token is bigger (--token-grow), or two
+      // as big as usual when the token is bigger (--token-grow), or two
       // reminders a seat would meet in the middle of the circle
+      margin-left: calc(-25% / var(--token-grow, 1) - 2.5px);
+      width: calc(50% / var(--token-grow, 1));
+      padding-bottom: calc(50% / var(--token-grow, 1));
+      pointer-events: all;
+      // computers: reminders at about 60% of the token, like on phones
       @media (orientation: landscape) {
         margin-left: calc(-27% / var(--token-grow, 1) - 2.5px);
         width: calc(54% / var(--token-grow, 1));
@@ -574,16 +575,17 @@ export default {
         transition-delay: ($i - 1) * 50ms;
       }
 
-      // move reminders closer to the sides of the circle
+      // move reminders closer to the sides of the circle; on top and bottom
+      // seats the first reminder touches its token
       $q: math.div($item-count, 4);
       $x: $i - 1;
       @if $x < $q or ($x >= math.div($item-count, 2) and $x < $q * 3) {
         .player {
-          margin-bottom: -10% + 20% * (1 - math.div($x % $q, $q));
+          margin-bottom: -10% + 10% * (1 - math.div($x % $q, $q));
         }
       } @else {
         .player {
-          margin-bottom: -10% + 20% * math.div($x % $q, $q);
+          margin-bottom: -10% + 10% * math.div($x % $q, $q);
         }
       }
     }
@@ -597,20 +599,17 @@ export default {
   }
 }
 
-// computers with 5 to 8 players: bigger tokens (Player.vue), growing inwards,
-// as far as two reminders a seat still don't meet in the middle (measured on
-// 1920x1080 and 1366x768). Phones keep them as they are: their circle is
-// too small for that
+// 5 to 8 players: bigger tokens (Player.vue), growing inwards, as far as two
+// reminders a seat still don't meet in the middle (measured on 1920x1080,
+// 1366x768, iPhone SE, iPhone 13, iPhone 14 Pro Max and Pixel 7)
 .circle {
-  @media (orientation: landscape) {
-    &.size-5,
-    &.size-6,
-    &.size-7,
-    &.size-8 {
-      --token-max: 0.22;
-      // how much bigger than usual (0.19, see Player.vue)
-      --token-grow: calc(0.22 / 0.19);
-    }
+  &.size-5,
+  &.size-6,
+  &.size-7,
+  &.size-8 {
+    --token-max: 0.22;
+    // how much bigger than usual (0.19, see Player.vue)
+    --token-grow: calc(0.22 / 0.19);
   }
 }
 
