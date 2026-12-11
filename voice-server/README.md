@@ -1,8 +1,9 @@
 # Townsquare voice server
 
-Backend for the in-app voice chat, the text chat and the live session (the
-game's sync between the storyteller and the players). It runs for free on
-Cloudflare:
+The Cloudflare Worker that serves the app itself (the built `../dist`, as
+Workers Static Assets, at https://townsquare.alexbotc.workers.dev) and runs the
+in-app voice chat, the text chat and the live session (the game's sync between
+the storyteller and the players). It runs for free on Cloudflare:
 
 - **Cloudflare Realtime SFU** carries the audio: every player uploads their
   microphone once and downloads the people they may hear.
@@ -38,22 +39,21 @@ browser ◄──WebRTC───► Cloudflare Realtime SFU      (the audio itse
    ```sh
    npm install
    npx wrangler login            # opens the browser
-   npx wrangler deploy           # prints the Worker URL (…workers.dev)
+   (cd .. && npm install && npx vue-cli-service build ./src/main.js)   # the app
+   npx wrangler deploy           # prints the site's URL (…workers.dev)
    npx wrangler secret put CF_APP_ID
    npx wrangler secret put CF_APP_TOKEN
    ```
 
-3. Put the Worker URL in the app's `.env` (repository root):
-
-   ```
-   VUE_APP_VOICE_URL=https://townsquare-voice.<your-account>.workers.dev
-   ```
+3. The app finds the Worker on its own address: `VUE_APP_VOICE_URL=/` in the
+   app's `.env` (repository root). A full URL there makes a build that is
+   served elsewhere use this Worker; add that site to `ALLOWED_ORIGINS`.
 
 ## Automatic deploys
 
-Every push to `main` deploys this Worker first and then the app
-(`.github/workflows/deploy.yml`), so the app never goes out before the server
-it needs. It only needs two repository secrets (GitHub: Settings → Secrets and
+A release (`CONTRIBUTING.md`) builds the app and deploys it with this Worker
+(`.github/workflows/deploy.yml`), so the app and the server it needs always go
+out together. It needs two repository secrets (GitHub: Settings → Secrets and
 variables → Actions → New repository secret):
 
 - `CLOUDFLARE_API_TOKEN`: in the Cloudflare dashboard, My Profile → API
@@ -61,19 +61,25 @@ variables → Actions → New repository secret):
   to your account.
 - `CLOUDFLARE_ACCOUNT_ID`: on the Workers & Pages overview, right column.
 
-Without them the Worker isn't deployed (a warning says so), and the app is
-only published if the Worker out there already has the live session; if it
-doesn't, the deploy stops, so players never get an app that can't connect.
+Without them nothing is published (the job fails and says so). After the
+deploy it checks that the site serves the app and `/live/`.
+
 `CF_APP_ID` and `CF_APP_TOKEN` stay in the Worker: a deploy doesn't touch them.
+A new Worker (such as after renaming it in `wrangler.toml`) needs them once:
+either `npx wrangler secret put` from this folder, or repository secrets named
+`CF_APP_ID` and `CF_APP_TOKEN`, which every deploy copies into the Worker.
+Without them voice chat doesn't connect (the deploy warns).
 
 ## Allowed sites
 
-Only pages listed in `ALLOWED_ORIGINS` (`wrangler.toml`) can use the server,
-plus `localhost` and local network addresses for development.
+Only the app the Worker serves itself, pages listed in `ALLOWED_ORIGINS`
+(`wrangler.toml`), and `localhost` and local network addresses for
+development can use the server.
 
 ## Local development
 
-`npm run dev` starts the Worker on http://localhost:8787. Voice rooms work
+`npm run dev` starts the Worker on http://localhost:8787, serving the app last
+built into `../dist` (build it first). Voice rooms work
 locally; audio additionally needs the secrets in a `.dev.vars` file:
 
 ```
@@ -85,4 +91,5 @@ CF_APP_TOKEN=...
 
 10 players talking for 4 hours use roughly 5 GB of the 1,000 GB/month that
 Cloudflare Realtime includes for free. The Worker itself stays far below the
-free plan's 100,000 requests/day.
+free plan's 100,000 requests/day: the app's own files are static assets, which
+are free and don't count.

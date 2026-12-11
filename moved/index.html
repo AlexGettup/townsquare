@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Townsquare: nos hemos mudado / we've moved</title>
+  <meta http-equiv="refresh" content="3; url=https://townsquare.alexbotc.workers.dev/">
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle, #4a2a72, #1c0f2e);
+      color: #fff;
+      font-family: "Roboto Condensed", Arial, sans-serif;
+      text-align: center;
+      padding: 1.5em;
+      box-sizing: border-box;
+    }
+    a { color: #e0c3ff; font-size: 1.3em; word-break: break-all; }
+    p { font-size: 1.15em; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Nos hemos mudado · We've moved</h1>
+    <p>La aplicación está ahora en · The app now lives at</p>
+    <p><a id="link" href="https://townsquare.alexbotc.workers.dev/">townsquare.alexbotc.workers.dev</a></p>
+  </main>
+  <script>
+    // keep a game's link (#session) on the way to the new address
+    var target = "https://townsquare.alexbotc.workers.dev/" + location.hash;
+    document.getElementById("link").href = target;
+    location.replace(target);
+  </script>
+</body>
+</html>

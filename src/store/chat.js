@@ -6,6 +6,7 @@ import { playChime } from "../voice/sounds";
 import { flagTitle, vibrate } from "../alerts";
 import { POINTING } from "../cards";
 import i18n from "../i18n";
+import serverUrl from "../serverUrl";
 
 const ERROR_TIMEOUT = 4 * 1000;
 
@@ -16,7 +17,6 @@ const ERROR_TIMEOUT = 4 * 1000;
  * is in use.
  */
 export default (store) => {
-  const serverUrl = process.env.VUE_APP_VOICE_URL || "";
   const selfPeerId = () => store.getters["voice/selfPeerId"];
   const isStoryteller = () => selfPeerId() === STORYTELLER;
   let errorTimer = null;

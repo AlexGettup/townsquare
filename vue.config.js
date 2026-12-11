@@ -7,9 +7,22 @@ const noiseSuppressor = path.dirname(
 );
 
 module.exports = {
-  // GitHub Pages serves this project from a subfolder: https://alexgettup.github.io/townsquare/
-  // If you move it to a custom domain or a user site (served from "/"), change this back to "/".
-  publicPath: process.env.NODE_ENV === "production" ? "/townsquare/" : "/",
+  // the Cloudflare Worker in voice-server/ serves the app from its root
+  publicPath: "/",
+  // `npm run serve`: the live session, voice and text chat go to the Worker
+  // running locally (`npm run dev` in voice-server/), as on the published
+  // site, where the Worker serves both (VUE_APP_VOICE_URL=/ in .env)
+  devServer: {
+    proxy: Object.fromEntries(
+      ["/live/", "/rooms/"].map((path) => [
+        path,
+        {
+          target: process.env.VOICE_SERVER_DEV_URL || "http://localhost:8787",
+          ws: true,
+        },
+      ]),
+    ),
+  },
   chainWebpack: (config) => {
     config.plugin("copy").tap(([options]) => {
       options.patterns.push(

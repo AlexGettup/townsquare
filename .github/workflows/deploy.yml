@@ -1,8 +1,9 @@
-name: Deploy (voice server, then GitHub Pages)
+name: Deploy (app and Worker on Cloudflare)
 # Merging into main publishes nothing by itself. A release is a pull request that
 # bumps package.json's version (CONTRIBUTING.md, "Releases"): once it is merged,
-# its version has no tag yet, so this deploys the Worker and the app, tags vX.Y.Z
-# and publishes the GitHub Release. Running it by hand redeploys main as it is.
+# its version has no tag yet, so this builds the app, deploys it with the Worker
+# (one Cloudflare Worker serves both: https://townsquare.alexbotc.workers.dev),
+# tags vX.Y.Z and publishes the GitHub Release. Running it by hand redeploys main as it is.
 on:
   push:
     branches:
@@ -48,84 +49,113 @@ jobs:
           echo "New version $version: publishing it"
           echo "deploy=true" >> "$GITHUB_OUTPUT"
 
-  # the Cloudflare Worker (voice, chat and live session) goes first: the app
-  # it serves may need what this version of the Worker adds
-  deploy-voice-server:
+  # one Cloudflare Worker serves the app (static assets from dist/) and runs
+  # the live session, voice and text chat: they go out together
+  deploy:
     needs: check-release
     if: needs.check-release.outputs.deploy == 'true'
-    concurrency: voice-server
+    concurrency: cloudflare
     runs-on: ubuntu-latest
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-    defaults:
-      run:
-        working-directory: voice-server
     steps:
+      - name: Cloudflare token? 🔑
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::error::CLOUDFLARE_API_TOKEN is not set: nothing was published (see voice-server/README.md)"
+            exit 1
+          fi
+
       - name: Checkout 🛎️
-        if: env.CLOUDFLARE_API_TOKEN != ''
         uses: actions/checkout@v4
 
       - name: Setup Node 🟢
-        if: env.CLOUDFLARE_API_TOKEN != ''
         uses: actions/setup-node@v4
         with:
           # wrangler needs Node 22 or newer
           node-version: 22
           cache: npm
-          cache-dependency-path: voice-server/package-lock.json
+          cache-dependency-path: |
+            package-lock.json
+            voice-server/package-lock.json
 
-      - name: Deploy the Worker ☁️
-        if: env.CLOUDFLARE_API_TOKEN != ''
-        run: |
-          npm ci
-          npx wrangler deploy
-
-      - name: No Cloudflare token, Worker not deployed
-        if: env.CLOUDFLARE_API_TOKEN == ''
-        working-directory: .
-        run: echo "::warning::CLOUDFLARE_API_TOKEN is not set, the voice server was not deployed (see voice-server/README.md)"
-
-  build-and-deploy:
-    needs: [check-release, deploy-voice-server]
-    if: needs.check-release.outputs.deploy == 'true'
-    concurrency: ci-${{ github.ref }}
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout 🛎️
-        uses: actions/checkout@v4
-
-      - name: Setup Node 🟢
-        uses: actions/setup-node@v4
-        with:
-          node-version: 20
-          cache: npm
-
-      # the app syncs games through the Worker's /live/ (VUE_APP_LIVE_SERVER
-      # in .env): don't publish it while the Worker out there lacks it
-      - name: Check the live session server ☁️
-        run: |
-          set -a; . ./.env; set +a
-          if [ -n "$VUE_APP_VOICE_URL" ] && [ "$VUE_APP_LIVE_SERVER" != "original" ]; then
-            status=$(curl -s -o /dev/null -w "%{http_code}" \
-              -H "Origin: https://${GITHUB_REPOSITORY_OWNER,,}.github.io" \
-              "$VUE_APP_VOICE_URL/live/check/host")
-            if [ "$status" != "426" ]; then
-              echo "::error::The voice server has no live session (HTTP $status): deploy it (voice-server/README.md) or set VUE_APP_LIVE_SERVER=original"
-              exit 1
-            fi
-          fi
-
-      - name: Install and Build 🔧
+      - name: Install and Build the app 🔧
         run: |
           npm ci
           npm run build
 
-      - name: Deploy 🚀
+      - name: Deploy the Worker and the app ☁️
+        id: deploy
+        working-directory: voice-server
+        run: |
+          npm ci
+          npx wrangler deploy | tee deploy.log
+          url=$(grep -Eo 'https://[a-zA-Z0-9.-]+\.workers\.dev' deploy.log | head -1)
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+
+      # the voice secrets live in the Worker: copy them from the repository's
+      # secrets when they are there (needed once for a new Worker)
+      - name: Voice secrets 🎙️
+        working-directory: voice-server
+        env:
+          CF_APP_ID: ${{ secrets.CF_APP_ID }}
+          CF_APP_TOKEN: ${{ secrets.CF_APP_TOKEN }}
+        run: |
+          if [ -n "$CF_APP_ID" ] && [ -n "$CF_APP_TOKEN" ]; then
+            node -e 'require("fs").writeFileSync("secrets.json", JSON.stringify({ CF_APP_ID: process.env.CF_APP_ID, CF_APP_TOKEN: process.env.CF_APP_TOKEN }))'
+            npx wrangler secret bulk secrets.json
+            rm -f secrets.json
+          elif ! npx wrangler secret list | grep -q CF_APP_TOKEN; then
+            echo "::warning::The Worker has no CF_APP_ID / CF_APP_TOKEN: voice chat won't connect (voice-server/README.md)"
+          fi
+
+      # the app loads and the Worker answers the live session (it asks for a
+      # WebSocket: HTTP 426) on the published address
+      - name: Check the published site 🔍
+        env:
+          URL: ${{ steps.deploy.outputs.url }}
+        run: |
+          if [ -z "$URL" ]; then
+            echo "::error::wrangler deploy printed no workers.dev address"
+            exit 1
+          fi
+          for attempt in 1 2 3 4 5 6; do
+            app=$(curl -s -o /dev/null -w "%{http_code}" "$URL/")
+            live=$(curl -s -o /dev/null -w "%{http_code}" -H "Origin: $URL" "$URL/live/check/host")
+            if [ "$app" = "200" ] && [ "$live" = "426" ]; then
+              echo "$URL serves the app and the live session"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::$URL answered HTTP $app for the app and HTTP $live for /live/"
+          exit 1
+
+  # the old address (GitHub Pages) only says where the app went; it stops
+  # mattering once the repository is private (Pages turns off)
+  moved-page:
+    needs: deploy
+    concurrency: ci-${{ github.ref }}
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - name: Checkout 🛎️
+        uses: actions/checkout@v4
+
+      - name: "\"We've moved\" page on GitHub Pages 🚚"
         uses: JamesIves/github-pages-deploy-action@v4
         with:
           branch: gh-pages
-          folder: dist
+          folder: moved
+          clean: true
+
+  release:
+    needs: [check-release, deploy]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout 🛎️
+        uses: actions/checkout@v4
 
       # tag the version on the commit that was actually published (only once it
       # went out); a redeploy of a version that is already tagged leaves the tag

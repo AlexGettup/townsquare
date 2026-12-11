@@ -1,4 +1,5 @@
 import VoiceClient from "../voice/VoiceClient";
+import serverUrl from "../serverUrl";
 import { playChime, playGatherBell, setSoundsOutput } from "../voice/sounds";
 
 const INVITATION_TIMEOUT = 60 * 1000;
@@ -61,7 +62,7 @@ export default (store) => {
   };
 
   const client = new VoiceClient({
-    serverUrl: process.env.VUE_APP_VOICE_URL || "",
+    serverUrl,
     onStatus: (status, error) =>
       store.commit("voice/setStatus", { status, error }),
     onPeers: (peers, self, hear) =>
