@@ -57,39 +57,42 @@ Merged changes wait on `main` until a release. To release, on a `release/x.y.z` 
 4. Add a one-line entry for it to the "Done" list of `ROADMAP.md`.
 5. Commit as `chore(release): x.y.z` and open a Pull Request against `main`.
 6. Merging it publishes the release: the deploy sees a version in `package.json` that has no
-   tag yet, so it deploys the Worker, checks it serves `/live/`, publishes the app, tags
-   `vx.y.z` on that commit and publishes a GitHub Release with its `CHANGELOG.md` entry as the
+   tag yet, so it builds the app, deploys it with the Worker (one Cloudflare Worker serves
+   both, at https://townsquare.alexbotc.workers.dev), checks the site serves the app and
+   `/live/`, tags `vx.y.z` on that commit and publishes a GitHub Release with its `CHANGELOG.md` entry as the
    notes. It refuses to start if `CHANGELOG.md` has no entry for that version. A merge that
    doesn't change the version deploys nothing; running the "Deploy" workflow by hand
    redeploys `main` as it is.
 
 ## Development Setup
 
-You will need [Node.js](http://nodejs.org) **version 8+** and a Chrome browser.
+You will need [Node.js](http://nodejs.org) **version 22** (wrangler needs it) and a Chrome browser.
 
 After cloning the repo, run:
 
 ``` bash
 $ npm install
+$ cd voice-server && npm install
 ```
 
-The development server can be started with `npm run serve`.
+The app and the Cloudflare Worker in `voice-server/` (live session, voice and text chat) are
+served from the same address, so locally you run both:
 
-### Deploying to GitHub pages or with a non-root path
+- `npm run dev` in `voice-server/` starts the Worker on http://localhost:8787.
+- `npm run serve` in the repository root starts the app on http://localhost:8080; it forwards
+  `/live/` and `/rooms/` to the Worker (`vue.config.js`, `VOICE_SERVER_DEV_URL` to point it
+  elsewhere).
 
-Deploying a forked version to GitHub Pages or running your local
-development copy in a sub-path (instead of the web root) will require you to modify
-the `vue.config.js` and configure the path at which the website will be served, as well
-as removing the CNAME file and updating the GitHub pages configuration. Otherwise, your fork
-will think it should be served at clocktower.live instead of \<user\>.github.io/townsquare/.
+Or build the app (`npx vue-cli-service build ./src/main.js`) and open http://localhost:8787:
+the Worker serves the built `dist/` as the published site does.
 
-For example, deploying your forked `townsquare` project to GitHub pages would need the following
-`vue.config.js` changes: 
-```js
-module.exports = {
-  publicPath: process.env.NODE_ENV === "production" ? "/townsquare/" : "/"
-};
-```
+### Hosting
+
+The app is served from the root of a Cloudflare Worker (`publicPath: "/"` in `vue.config.js`,
+Workers Static Assets in `voice-server/wrangler.toml`), which also runs the live session,
+voice and text chat on the same address (`VUE_APP_VOICE_URL=/` in `.env`). The deploy and its
+secrets are described in `voice-server/README.md`. The old GitHub Pages address only shows a
+"We've moved" page (`moved/`).
 
 ### Committing Changes
 

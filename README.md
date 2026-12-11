@@ -5,7 +5,7 @@
 An unofficial online tool to play Blood on the Clocktower: the Storyteller's grimoire and a
 shared town square, with live voting, character distribution and much more.
 
-**[Play it online](https://alexgettup.github.io/townsquare/)**
+**[Play it online](https://townsquare.alexbotc.workers.dev/)**
 
 ## Where it comes from
 
