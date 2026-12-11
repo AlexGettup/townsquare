@@ -96,6 +96,15 @@
       <font-awesome-icon icon="cog" @click="toggleMenu" />
       <ul>
         <template v-if="tab === 'game'">
+          <!-- no live session yet: a player joins one, apart from the
+               storyteller's steps -->
+          <li
+            v-if="!session.sessionId && isSetup"
+            class="join"
+            @click="joinSession"
+          >
+            {{ $t("menu.join") }}<em><font-awesome-icon icon="link" /></em>
+          </li>
           <!-- Storyteller, before the first night: the setup as numbered
                steps, like the official app -->
           <template v-if="isSetup">
@@ -244,7 +253,8 @@
             <li v-else @click="undoEndGame">
               {{ $t("menu.undoEndGame") }}
             </li>
-            <li @click="newGame">
+            <!-- only once the game has ended, so it isn't tapped by mistake -->
+            <li v-if="session.gameOver" @click="newGame">
               {{ $t("menu.newGame") }}
               <em><font-awesome-icon icon="trash-alt" /></em>
             </li>
@@ -287,11 +297,7 @@
             </li>
           </template>
 
-          <!-- no live session yet: join one as a player -->
-          <li v-if="!session.sessionId && isSetup" @click="joinSession">
-            {{ $t("menu.join") }}<em><font-awesome-icon icon="link" /></em>
-          </li>
-          <template v-else-if="session.sessionId">
+          <template v-if="session.sessionId">
             <li v-if="session.ping">
               <small>
                 {{
@@ -392,17 +398,6 @@
               >
             </em>
           </li>
-          <li v-if="!session.isSpectator" @click="toggleSelfNaming">
-            {{ $t("menu.allowSelfNaming") }}
-            <em>
-              <font-awesome-icon
-                :icon="[
-                  'fas',
-                  session.allowSelfNaming ? 'check-square' : 'square',
-                ]"
-              />
-            </em>
-          </li>
           <li @click="toggleStatic">
             {{ $t("menu.disableAnimations") }}
             <em>
@@ -412,7 +407,7 @@
             </em>
           </li>
           <li @click="toggleUnofficial">
-            <small>{{ $t("menu.useUnofficialArt") }}</small>
+            {{ $t("menu.useUnofficialArt") }}
             <em>
               <font-awesome-icon
                 :icon="[
@@ -423,7 +418,7 @@
             </em>
           </li>
           <li v-if="!edition.isOfficial" @click="imageOptIn">
-            <small>{{ $t("menu.showCustomImages") }}</small>
+            {{ $t("menu.showCustomImages") }}
             <em>
               <font-awesome-icon
                 :icon="[
@@ -477,10 +472,6 @@
             {{ $t("menu.whatsNew") }}
             <em><font-awesome-icon icon="newspaper" /></em>
           </li>
-          <li @click="toggleModal('gameState')">
-            {{ $t("menu.gameStateJson") }}
-            <em><font-awesome-icon icon="file-code" /></em>
-          </li>
           <li>
             <a href="https://github.com/AlexGettup/townsquare" target="_blank">
               {{ $t("menu.sourceCode") }}
@@ -493,6 +484,11 @@
                 <font-awesome-icon :icon="['fab', 'github']" />
               </a>
             </em>
+          </li>
+          <!-- the whole game as text, to move it to another device -->
+          <li v-if="!session.isSpectator" @click="toggleModal('gameState')">
+            {{ $t("menu.gameStateJson") }}
+            <em><font-awesome-icon icon="file-code" /></em>
           </li>
         </template>
 
@@ -827,13 +823,6 @@ export default {
       if (this.session.isSpectator || !this.players.length) return;
       if (!this.grimoire.isNight) this.toggleNight();
     },
-    toggleSelfNaming() {
-      if (this.session.isSpectator) return;
-      this.$store.commit(
-        "session/setAllowSelfNaming",
-        !this.session.allowSelfNaming,
-      );
-    },
     setVoteWatching() {
       if (this.session.isSpectator) return;
       this.$store.commit(
@@ -1104,6 +1093,10 @@ export default {
       }
       &.sub {
         padding-left: 30px;
+      }
+      // joining as a player sits apart from the storyteller's steps
+      &.join {
+        border-bottom: 3px solid black;
       }
       &.disabled {
         opacity: 0.4;

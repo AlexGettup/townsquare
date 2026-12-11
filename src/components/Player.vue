@@ -418,7 +418,7 @@
                 <font-awesome-icon icon="image" />
                 {{ $t("player.changeAvatar") }}
               </li>
-              <li @click="changeName" v-if="session.allowSelfNaming">
+              <li @click="changeName">
                 <font-awesome-icon icon="user-edit" />
                 {{ $t("player.rename") }}
               </li>
