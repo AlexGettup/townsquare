@@ -143,7 +143,14 @@ export default {
       if (ctrlKey || metaKey) return;
       switch (key.toLocaleLowerCase()) {
         case "g":
-          this.$store.commit("toggleGrimoire");
+          // ends the game (the "Grim Reveal" of the official app, later)
+          if (
+            !this.session.isSpectator &&
+            this.grimoire.nightCount &&
+            !this.session.gameOver
+          ) {
+            this.$store.commit("toggleModal", "endGame");
+          }
           break;
         case "a":
           this.$refs.menu.addPlayer();
@@ -158,10 +165,6 @@ export default {
         case "r":
           // the character sheet (C like the official app; R as before)
           this.$store.commit("requestCharacterSheet");
-          break;
-        case "l":
-          // leave the live session, like the official app
-          if (this.session.sessionId) this.$refs.menu.leaveSession();
           break;
         case "q":
           // the menu's settings, like the official app

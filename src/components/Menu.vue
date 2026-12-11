@@ -207,7 +207,7 @@
                   ? $t("menu.showGrimoire")
                   : $t("menu.hideGrimoire")
               }}
-              <em class="key">[G]</em>
+              <em><font-awesome-icon icon="eye-slash" /></em>
             </li>
             <li @click="lowerHands">
               {{ $t("menu.lowerAllHands") }}
@@ -238,7 +238,7 @@
               <em><font-awesome-icon icon="seedling" /></em>
             </li>
             <li v-if="!session.gameOver" @click="toggleModal('endGame')">
-              {{ $t("menu.endGame") }}
+              {{ $t("menu.endGame") }}<em class="key">[G]</em>
             </li>
             <li v-else @click="undoEndGame">
               {{ $t("menu.undoEndGame") }}
@@ -278,7 +278,7 @@
                   ? $t("menu.showGrimoire")
                   : $t("menu.hideGrimoire")
               }}
-              <em class="key">[G]</em>
+              <em><font-awesome-icon icon="eye-slash" /></em>
             </li>
             <li v-if="players.length" @click="clearRoles">
               {{ $t("menu.clearAll") }}
@@ -303,7 +303,7 @@
             </li>
             <li @click="leaveSession">
               {{ $t("menu.leaveSession") }}
-              <em class="key">[L]</em>
+              <em><font-awesome-icon icon="sign-out-alt" /></em>
             </li>
           </template>
           <!-- the storyteller's switches go last -->
@@ -594,13 +594,16 @@ export default {
           hidden: !this.isSetup,
         },
         { key: "s", text: "dayNight", hidden: !storyteller },
-        { key: "g", text: "grimoire" },
+        {
+          key: "g",
+          text: "endGame",
+          hidden: !storyteller || this.isSetup || !!this.session.gameOver,
+        },
         { key: "a", text: "addPlayer", hidden: !storyteller },
         { key: "n", text: "nightOrder" },
         { key: "v", text: "voteHistory" },
         { key: "h", text: "host", hidden: live },
         { key: "j", text: "join", hidden: live },
-        { key: "l", text: "leave", hidden: !live },
         { key: "q", text: "settings" },
         { key: "escape", label: "Esc", text: "close", info: true },
       ].filter(({ hidden, info }) => !hidden && !(info && this.isTouch));

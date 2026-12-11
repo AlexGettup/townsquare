@@ -83,7 +83,6 @@
   "shortcuts": {
     "setup": "Pasos para preparar la partida",
     "dayNight": "Pasar al día / a la noche",
-    "grimoire": "Ocultar o mostrar el grimorio",
     "addPlayer": "Añadir jugador",
     "characters": "Hoja de personajes",
     "nightOrder": "Hoja de orden de noche",
@@ -94,8 +93,8 @@
     "hand": "Levantar la mano / votar",
     "close": "Cerrar la ventana",
     "spaceKey": "Espacio",
-    "leave": "Abandonar sesión",
-    "settings": "Ajustes"
+    "settings": "Ajustes",
+    "endGame": "Terminar partida"
   },
   "voice": {
     "chats": "Chats",
