@@ -110,6 +110,7 @@ Ideas move from here to a `feature/<name>` branch once we decide to build them.
 - **3.59.0** New address on Cloudflare (townsquare.alexgettup.workers.dev); menu with three tabs and
   shortcuts like the official app
 - **3.60.0** Grim Reveal at the end of the game: tokens turn face down and the storyteller reveals them one by one
+- **3.61.0** Smaller night info window with characters and players in dropdowns; new "People" avatars
 
 ## Planned
 
