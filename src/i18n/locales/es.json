@@ -81,6 +81,7 @@
     "showGrimoire": "Mostrar grimorio"
   },
   "shortcuts": {
+    "setup": "Pasos para preparar la partida",
     "dayNight": "Pasar al día / a la noche",
     "grimoire": "Ocultar o mostrar el grimorio",
     "addPlayer": "Añadir jugador",

@@ -100,13 +100,14 @@
                steps, like the official app -->
           <template v-if="isSetup">
             <li class="headline">{{ $t("menu.newGame") }}</li>
-            <li class="step" @click="isGather = !isGather">
-              <span><b class="number">1</b>{{ $t("menu.stepGather") }}</span>
-              <em>
+            <li class="step" @click="setupStep(1)">
+              <span>
+                <b class="number">1</b>{{ $t("menu.stepGather") }}
                 <font-awesome-icon
                   :icon="isGather ? 'chevron-down' : 'chevron-right'"
                 />
-              </em>
+              </span>
+              <em class="keycap">1</em>
             </li>
             <template v-if="isGather">
               <li class="sub" v-if="!session.sessionId" @click="hostSession">
@@ -138,37 +139,37 @@
                 <em><font-awesome-icon icon="trash-alt" /></em>
               </li>
             </template>
-            <li class="step" @click="toggleModal('edition')">
+            <li class="step" @click="setupStep(2)">
               <span><b class="number">2</b>{{ $t("menu.selectEdition") }}</span>
-              <em class="key">[E]</em>
+              <em class="keycap">2</em>
             </li>
-            <li class="step" @click="toggleModal('reference')">
+            <li class="step" @click="setupStep(3)">
               <span><b class="number">3</b>{{ $t("menu.stepRules") }}</span>
-              <em class="key">[R]</em>
+              <em class="keycap">3</em>
             </li>
-            <li class="step" @click="toggleModal('npc')">
+            <li class="step" @click="setupStep(4)">
               <span><b class="number">4</b>{{ $t("menu.addNpcs") }}</span>
-              <em><font-awesome-icon icon="dragon" /></em>
+              <em class="keycap">4</em>
             </li>
             <li
               class="step"
               :class="{ disabled: players.length < 5 }"
-              @click="players.length > 4 && toggleModal('roles')"
+              @click="setupStep(5)"
             >
               <span
                 ><b class="number">5</b>{{ $t("menu.chooseAndAssign") }}</span
               >
-              <em class="key">[C]</em>
+              <em class="keycap">5</em>
             </li>
             <li
               class="step start"
               :class="{ disabled: !players.length }"
-              @click="startGame"
+              @click="setupStep(6)"
             >
               <span
                 ><b class="number">6</b>{{ $t("menu.startFirstNight") }}</span
               >
-              <em class="key">[S]</em>
+              <em class="keycap">6</em>
             </li>
             <li
               v-if="session.sessionId && showSendCharacters"
@@ -200,28 +201,6 @@
               }}
               <em class="key">[S]</em>
             </li>
-            <li @click="toggleGuidedNight">
-              {{ $t("menu.guidedNight") }}
-              <em>
-                <font-awesome-icon
-                  :icon="[
-                    'fas',
-                    grimoire.isGuidedNight ? 'check-square' : 'square',
-                  ]"
-                />
-              </em>
-            </li>
-            <li @click="toggleNightOrder">
-              {{ $t("menu.nightOrder") }}
-              <em>
-                <font-awesome-icon
-                  :icon="[
-                    'fas',
-                    grimoire.isNightOrder ? 'check-square' : 'square',
-                  ]"
-                />
-              </em>
-            </li>
             <li @click="toggleGrimoire">
               {{
                 grimoire.isPublic
@@ -250,17 +229,6 @@
             </li>
             <li @click="toggleModal('voteHistory')">
               {{ $t("menu.voteHistory") }}<em class="key">[V]</em>
-            </li>
-            <li v-if="session.sessionId" @click="setVoteWatching">
-              {{ $t("menu.secretVote") }}
-              <em>
-                <font-awesome-icon
-                  :icon="[
-                    'fas',
-                    !session.isVoteWatchingAllowed ? 'check-square' : 'square',
-                  ]"
-                />
-              </em>
             </li>
             <li
               v-if="session.sessionId && showSendCharacters"
@@ -336,6 +304,42 @@
             <li @click="leaveSession">
               {{ $t("menu.leaveSession") }}
               <em><font-awesome-icon icon="sign-out-alt" /></em>
+            </li>
+          </template>
+          <!-- the storyteller's switches go last -->
+          <template v-if="!isSetup && !session.isSpectator">
+            <li @click="toggleGuidedNight">
+              {{ $t("menu.guidedNight") }}
+              <em>
+                <font-awesome-icon
+                  :icon="[
+                    'fas',
+                    grimoire.isGuidedNight ? 'check-square' : 'square',
+                  ]"
+                />
+              </em>
+            </li>
+            <li @click="toggleNightOrder">
+              {{ $t("menu.nightOrder") }}
+              <em>
+                <font-awesome-icon
+                  :icon="[
+                    'fas',
+                    grimoire.isNightOrder ? 'check-square' : 'square',
+                  ]"
+                />
+              </em>
+            </li>
+            <li v-if="session.sessionId" @click="setVoteWatching">
+              {{ $t("menu.secretVote") }}
+              <em>
+                <font-awesome-icon
+                  :icon="[
+                    'fas',
+                    !session.isVoteWatchingAllowed ? 'check-square' : 'square',
+                  ]"
+                />
+              </em>
             </li>
           </template>
         </template>
@@ -573,6 +577,7 @@ export default {
     shortcuts: function () {
       const storyteller = !this.session.isSpectator;
       return [
+        { key: "1-6", label: "1 – 6", text: "setup", storyteller },
         { key: "S", text: "dayNight", storyteller },
         { key: "G", text: "grimoire" },
         { key: "A", text: "addPlayer", storyteller },
@@ -583,7 +588,7 @@ export default {
         { key: "V", text: "voteHistory" },
         { key: "H", text: "host", storyteller },
         { key: "J", text: "join" },
-        { key: "M", text: "microphone" },
+        { key: ".", text: "microphone" },
         { key: "space", label: this.$t("shortcuts.spaceKey"), text: "hand" },
         { key: "up", label: "↑ ↓", text: "vote" },
         { key: "esc", label: "Esc", text: "close" },
@@ -778,6 +783,31 @@ export default {
         if (this.session.dayTimer) {
           this.$store.commit("session/setDayTimer", null);
         }
+      }
+    },
+    // the setup steps, by click or with the number keys like the official app
+    setupStep(step) {
+      if (!this.isSetup) return;
+      switch (step) {
+        case 1:
+          this.isGather = !this.isGather;
+          this.openTab("game");
+          break;
+        case 2:
+          this.toggleModal("edition");
+          break;
+        case 3:
+          this.toggleModal("reference");
+          break;
+        case 4:
+          this.toggleModal("npc");
+          break;
+        case 5:
+          if (this.players.length > 4) this.toggleModal("roles");
+          break;
+        case 6:
+          this.startGame();
+          break;
       }
     },
     // step 6: the first night starts, and the game tab shows the game's menu
@@ -1018,6 +1048,27 @@ export default {
         }
       }
 
+      // a keyboard key in a little box (the setup steps, the shortcuts tab)
+      .keycap {
+        flex-shrink: 0;
+        min-width: 1.6em;
+        padding: 0 5px;
+        text-align: center;
+        border: 1px solid rgba(255, 255, 255, 0.6);
+        border-radius: 4px;
+        font-size: 75%;
+        font-weight: bold;
+      }
+      // keys are no use on touch screens: the steps show their number instead
+      @media (hover: none) {
+        &.step .keycap {
+          display: none;
+        }
+      }
+      &.step svg {
+        margin-left: 6px;
+        font-size: 70%;
+      }
       // the numbered setup steps, each on one line
       &.step > span {
         white-space: nowrap;
@@ -1030,6 +1081,11 @@ export default {
         font-family: PiratesBay, sans-serif;
         color: $townsfolk;
       }
+      @media (hover: hover) {
+        &.step .number {
+          display: none;
+        }
+      }
       &.step.start {
         color: $townsfolk;
         font-weight: bold;
@@ -1040,17 +1096,6 @@ export default {
       &.disabled {
         opacity: 0.4;
         pointer-events: none;
-      }
-      // the shortcuts list: the key in a little box
-      &.shortcut .keycap {
-        flex-shrink: 0;
-        min-width: 1.6em;
-        padding: 0 5px;
-        text-align: center;
-        border: 1px solid rgba(255, 255, 255, 0.6);
-        border-radius: 4px;
-        font-size: 75%;
-        font-weight: bold;
       }
 
       &:not(.headline):not(.tabs):not(.shortcut):not(.voice-noise):not(

@@ -81,6 +81,7 @@
     "showGrimoire": "Show grimoire"
   },
   "shortcuts": {
+    "setup": "Steps to set up the game",
     "dayNight": "Switch day / night",
     "grimoire": "Hide or show the grimoire",
     "addPlayer": "Add a player",

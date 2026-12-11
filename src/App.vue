@@ -177,8 +177,17 @@ export default {
           if (this.session.isSpectator) return;
           this.$refs.menu.toggleNight();
           break;
-        case "m":
-          // mute / unmute the voice chat microphone
+        case "1":
+        case "2":
+        case "3":
+        case "4":
+        case "5":
+        case "6":
+          // the setup steps in the menu, like the official app
+          this.$refs.menu.setupStep(Number(key));
+          break;
+        case ".":
+          // mute / unmute the voice chat microphone, like the official app
           if (this.$store.getters["voice/isConnected"]) {
             this.$store.dispatch("voice/toggleMute");
           }
