@@ -143,19 +143,26 @@ export default {
       if (ctrlKey || metaKey) return;
       switch (key.toLocaleLowerCase()) {
         case "g":
-          this.$store.commit("toggleGrimoire");
+          // ends the game (the "Grim Reveal" of the official app, later)
+          if (
+            !this.session.isSpectator &&
+            this.grimoire.nightCount &&
+            !this.session.gameOver
+          ) {
+            this.$store.commit("toggleModal", "endGame");
+          }
           break;
         case "a":
           this.$refs.menu.addPlayer();
           break;
-        case "h":
-          this.$refs.menu.hostSession();
-          break;
-        case "j":
-          this.$refs.menu.joinSession();
-          break;
+        case "c":
         case "r":
+          // the character sheet (C like the official app; R as before)
           this.$store.commit("requestCharacterSheet");
+          break;
+        case "q":
+          // the menu's settings, like the official app
+          this.$refs.menu.openTab("settings");
           break;
         case "n":
           this.$store.commit("toggleModal", "nightOrder");
@@ -163,10 +170,6 @@ export default {
         case "e":
           if (this.session.isSpectator) return;
           this.$store.commit("toggleModal", "edition");
-          break;
-        case "c":
-          if (this.session.isSpectator) return;
-          this.$store.commit("toggleModal", "roles");
           break;
         case "v":
           if (this.session.voteHistory.length || !this.session.isSpectator) {
@@ -177,8 +180,17 @@ export default {
           if (this.session.isSpectator) return;
           this.$refs.menu.toggleNight();
           break;
-        case "m":
-          // mute / unmute the voice chat microphone
+        case "1":
+        case "2":
+        case "3":
+        case "4":
+        case "5":
+        case "6":
+          // the setup steps in the menu, like the official app
+          this.$refs.menu.setupStep(Number(key));
+          break;
+        case ".":
+          // mute / unmute the voice chat microphone, like the official app
           if (this.$store.getters["voice/isConnected"]) {
             this.$store.dispatch("voice/toggleMute");
           }
@@ -198,7 +210,17 @@ export default {
           break;
       }
     },
+    // a shortcut from the menu's shortcuts tab, tapped instead of typed
+    runShortcut(key) {
+      if (key === " ") this.space();
+      else this.keyup({ key });
+    },
     space() {
+      // during a nomination the space bar votes, like the official app
+      if (this.session.nomination && this.$refs.vote) {
+        this.$refs.vote.vote(!this.$refs.vote.currentVote);
+        return;
+      }
       const player = this.players.find((p) => p.id === this.session.playerId);
       if (
         !player ||

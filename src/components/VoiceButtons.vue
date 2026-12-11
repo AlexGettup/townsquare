@@ -31,7 +31,7 @@ export default {
     },
     title: function () {
       if (!this.isConnected) return this.$t("voice.join");
-      return this.$t("voice.muteMicrophone") + " [M]";
+      return this.$t("voice.muteMicrophone") + " [.]";
     },
     ...mapState(["voice", "session"]),
     ...mapGetters("voice", ["isConnected", "selfPeerId"]),
