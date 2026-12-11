@@ -1975,8 +1975,22 @@ the direction outwards for each seat: --out-x, --out-y, --name-side) *****/
         linear-gradient(#3b3350, #231d33);
     }
   }
+  // dead: much darker, and the game's shroud as a ribbon on the top corner,
+  // so it shows on black and white pictures too
   &.dead > .avatar {
-    filter: grayscale(1) brightness(0.6);
+    filter: grayscale(1) brightness(0.5) contrast(0.9);
+
+    &:after {
+      content: "";
+      position: absolute;
+      left: 6%;
+      top: -4%;
+      width: 30%;
+      height: 58%;
+      background: url("../assets/shroud.webp") center top / 100% 100% no-repeat;
+      filter: drop-shadow(0 0 3px black);
+      pointer-events: none;
+    }
   }
   &.away > .avatar {
     filter: brightness(0.4) grayscale(0.6);
