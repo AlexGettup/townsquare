@@ -72,24 +72,6 @@
     >
       <font-awesome-icon icon="clipboard-list" />
     </span>
-    <span
-      class="day-night"
-      v-if="!session.isSpectator"
-      @click="toggleNight"
-      :title="
-        (grimoire.isNight ? $t('menu.switchToDay') : $t('menu.switchToNight')) +
-        ' [S]'
-      "
-    >
-      <font-awesome-icon :icon="grimoire.isNight ? 'sun' : 'moon'" />
-    </span>
-    <span
-      class="reference"
-      @click="$store.commit('requestCharacterSheet')"
-      :title="$t('menu.referenceSheet') + ' [R]'"
-    >
-      <font-awesome-icon icon="address-card" />
-    </span>
     <!-- voice chat: our microphone, beside the cog -->
     <VoiceButtons />
     <div class="menu" ref="menu" :class="{ open: grimoire.isMenuOpen }">
@@ -809,13 +791,10 @@ export default {
     }
   }
 
-  // character reference sheet, always at hand for players, and the
-  // storyteller's day / night switch.
+  // the storyteller's quick buttons (announcements, night summary).
   // Boxed like the menu cog: translucent black background, solid black border
-  span.reference,
   span.announce,
-  span.night-summary,
-  span.day-night {
+  span.night-summary {
     display: inline-flex;
     align-items: center;
     justify-content: center;

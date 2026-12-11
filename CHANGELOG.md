@@ -4,6 +4,10 @@ Versions follow [Semantic Versioning](https://semver.org): a new feature bumps t
 version (3.1.0), fixes only bump the patch version (3.0.1). Version 3.0.0 is the first
 release of this fork; older versions belong to the original project.
 
+### Next version
+
+- Top buttons: the moon / sun button (day and night) and the character card button are gone. The storyteller switches between day and night from the menu or with the S key, and the Characters tab on the right edge (or the R key) opens the characters
+
 ### Version 3.58.0
 
 - Grimoire: on phones too, games of 5 to 8 players show bigger character tokens (22% of the circle instead of 19%), like on computers. Pictures, names and reminders keep their size and place
