@@ -4,6 +4,13 @@ Versions follow [Semantic Versioning](https://semver.org): a new feature bumps t
 version (3.1.0), fixes only bump the patch version (3.0.1). Version 3.0.0 is the first
 release of this fork; older versions belong to the original project.
 
+### Next version
+
+- Menu: three tabs like the official app, at the bottom of the menu. "Game" changes with the moment: before the first night the storyteller follows numbered steps (gather players, select edition, read the rules, add NPCs, choose and assign, start the game), with keys 1 to 6; once the game starts it shows the day / night switch, votes and "End game", with the switches last. "Shortcuts" lists every key and each row can be tapped, phones included. "Settings" holds the preferences, audio and help, with shorter names
+- Shortcuts like the official app: space also votes during a nomination, C opens the character sheet, "." mutes the microphone (was M), G ends the game, Q opens the settings. Hiding the grimoire, hosting, joining and leaving a session have no key anymore
+- Players can always change their name: the "Allow self-naming" setting is gone
+- "Game state (JSON)" is now "Export game", for the storyteller only, and "New game" shows only after the game has ended
+
 ### Version 3.58.0
 
 - Grimoire: on phones too, games of 5 to 8 players show bigger character tokens (22% of the circle instead of 19%), like on computers. Pictures, names and reminders keep their size and place
