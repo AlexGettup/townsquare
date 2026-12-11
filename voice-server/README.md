@@ -1,7 +1,7 @@
 # Townsquare voice server
 
 The Cloudflare Worker that serves the app itself (the built `../dist`, as
-Workers Static Assets, at https://townsquare.alexbotc.workers.dev) and runs the
+Workers Static Assets, at https://townsquare.alexgettup.workers.dev) and runs the
 in-app voice chat, the text chat and the live session (the game's sync between
 the storyteller and the players). It runs for free on Cloudflare:
 

@@ -58,7 +58,7 @@ Merged changes wait on `main` until a release. To release, on a `release/x.y.z` 
 5. Commit as `chore(release): x.y.z` and open a Pull Request against `main`.
 6. Merging it publishes the release: the deploy sees a version in `package.json` that has no
    tag yet, so it builds the app, deploys it with the Worker (one Cloudflare Worker serves
-   both, at https://townsquare.alexbotc.workers.dev), checks the site serves the app and
+   both, at https://townsquare.alexgettup.workers.dev), checks the site serves the app and
    `/live/`, tags `vx.y.z` on that commit and publishes a GitHub Release with its `CHANGELOG.md` entry as the
    notes. It refuses to start if `CHANGELOG.md` has no entry for that version. A merge that
    doesn't change the version deploys nothing; running the "Deploy" workflow by hand
