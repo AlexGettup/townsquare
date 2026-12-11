@@ -34,7 +34,7 @@ reads (HTTP 418); its API answers:
 Work on your own branch off `main` and reach `main` only through a pull request. Merging into
 `main` publishes nothing. A release is its own pull request into `main` that bumps the version
 (`CONTRIBUTING.md` has the steps); merging it builds the app and deploys it with the Worker
-(https://townsquare.alexbotc.workers.dev), checks the site serves it and `/live/`, tags
+(https://townsquare.alexgettup.workers.dev), checks the site serves it and `/live/`, tags
 `vX.Y.Z` and publishes the GitHub Release by itself: follow the run in GitHub Actions and
 report the result. Merge pull requests yourself only when the owner asks for
 it, once their checks are green.

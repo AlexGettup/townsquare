@@ -2,7 +2,7 @@ name: Deploy (app and Worker on Cloudflare)
 # Merging into main publishes nothing by itself. A release is a pull request that
 # bumps package.json's version (CONTRIBUTING.md, "Releases"): once it is merged,
 # its version has no tag yet, so this builds the app, deploys it with the Worker
-# (one Cloudflare Worker serves both: https://townsquare.alexbotc.workers.dev),
+# (one Cloudflare Worker serves both: https://townsquare.alexgettup.workers.dev),
 # tags vX.Y.Z and publishes the GitHub Release. Running it by hand redeploys main as it is.
 on:
   push:
