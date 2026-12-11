@@ -4,7 +4,7 @@ Versions follow [Semantic Versioning](https://semver.org): a new feature bumps t
 version (3.1.0), fixes only bump the patch version (3.0.1). Version 3.0.0 is the first
 release of this fork; older versions belong to the original project.
 
-### Next version
+### Version 3.61.0
 
 - Info cards: the window to send info at night is smaller and fits most screens without scrolling. Characters and players fold into a bar each that says what is chosen; tapping it opens the list over the window, and a tap anywhere else folds it back. The hint under the message moved to its title
 - Avatars: new section "People" with 3 pictures

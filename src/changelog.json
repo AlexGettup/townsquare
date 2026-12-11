@@ -1,5 +1,21 @@
 [
   {
+    "version": "3.61.0",
+    "date": "2026-12-11",
+    "title": {
+      "en": "A smaller night info window and more avatars",
+      "es": "Ventana de información más pequeña y más avatares"
+    },
+    "en": [
+      "Info cards: the window to send info at night is smaller and fits most screens without scrolling. Characters and players fold into a bar each that shows what is chosen; tapping it opens the list, and tapping anywhere else folds it back",
+      "Avatars: a new \"People\" section and 8 new pictures in Museums"
+    ],
+    "es": [
+      "Tarjetas de información: la ventana para enviar información por la noche es más pequeña y cabe en casi todas las pantallas sin desplazarse. Los personajes y los jugadores se recogen cada uno en una barra que muestra lo elegido; al tocarla se abre la lista y al tocar fuera se vuelve a recoger",
+      "Avatares: nueva sección «Personas» y 8 imágenes nuevas en Museos"
+    ]
+  },
+  {
     "version": "3.60.0",
     "date": "2026-12-11",
     "title": {
