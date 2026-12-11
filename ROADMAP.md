@@ -106,6 +106,7 @@ Ideas move from here to a `feature/<name>` branch once we decide to build them.
   character reference back in Help
 - **3.56.0** Avatar sections "Animals" and "Museums" (154 pictures, one face each)
 - **3.57.0** Bigger character tokens on computers for games of 5 to 8 players
+- **3.58.0** Bigger character tokens on phones for games of 5 to 8 players; reminders without gaps
 
 ## Planned
 

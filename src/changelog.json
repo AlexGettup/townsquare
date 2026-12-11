@@ -1,5 +1,21 @@
 [
   {
+    "version": "3.58.0",
+    "date": "2026-12-11",
+    "title": {
+      "en": "Bigger tokens on phones",
+      "es": "Fichas más grandes en el móvil"
+    },
+    "en": [
+      "Grimoire: on phones too, games of 5 to 8 players show bigger character tokens. Pictures, names and reminders keep their size and place",
+      "Grimoire: a seat's reminders touch each other and their token, without gaps between them"
+    ],
+    "es": [
+      "Grimorio: también en el móvil, las partidas de 5 a 8 jugadores muestran las fichas de personaje más grandes. Las imágenes, los nombres y los recordatorios mantienen su tamaño y su sitio",
+      "Grimorio: los recordatorios de cada asiento quedan pegados entre sí y a su ficha, sin huecos"
+    ]
+  },
+  {
     "version": "3.57.0",
     "date": "2026-12-11",
     "title": {
