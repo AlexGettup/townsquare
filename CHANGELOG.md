@@ -6,6 +6,7 @@ release of this fork; older versions belong to the original project.
 
 ### Next version
 
+- Top buttons: the moon / sun button (day and night) and the character card button are gone. The storyteller switches between day and night from the menu or with the S key, and the Characters tab on the right edge (or the R key) opens the characters
 - Menu: three tabs like the official app, at the bottom of the menu. "Game" changes with the moment: before the first night the storyteller follows numbered steps (gather players, select edition, read the rules, add NPCs, choose and assign, start the game), with keys 1 to 6; once the game starts it shows the day / night switch, votes and "End game", with the switches last. "Shortcuts" lists every key and each row can be tapped, phones included. "Settings" holds the preferences, audio and help, with shorter names
 - Shortcuts like the official app: space also votes during a nomination, C opens the character sheet, "." mutes the microphone (was M), G ends the game, Q opens the settings. Hiding the grimoire, hosting, joining and leaving a session have no key anymore
 - Players can always change their name: the "Allow self-naming" setting is gone
