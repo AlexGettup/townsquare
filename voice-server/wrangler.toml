@@ -1,6 +1,15 @@
-name = "townsquare-voice"
+# the whole app: https://townsquare.<account subdomain>.workers.dev
+name = "townsquare"
 main = "src/index.js"
 compatibility_date = "2025-10-01"
+
+# the built app (`npx vue-cli-service build ./src/main.js` in the repository
+# root, or `npm run build`) is served as static assets, which cost no Worker
+# requests; only the live session, voice and text chat run the Worker first
+[assets]
+directory = "../dist"
+binding = "ASSETS"
+run_worker_first = ["/live/*", "/rooms/*"]
 
 # Workers Logs (free plan: 200,000 lines a day, kept 3 days): what goes wrong
 # in a game (closed sockets, SFU errors, clients' reports) can be read later
@@ -8,8 +17,9 @@ compatibility_date = "2025-10-01"
 enabled = true
 
 [vars]
-# pages allowed to use the voice server (localhost and LAN are always allowed)
-ALLOWED_ORIGINS = "https://alexgettup.github.io"
+# other sites allowed to use the voice server, comma separated (the app this
+# Worker serves, localhost and the local network are always allowed)
+ALLOWED_ORIGINS = ""
 
 [[durable_objects.bindings]]
 name = "ROOMS"

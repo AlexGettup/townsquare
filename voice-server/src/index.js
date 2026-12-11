@@ -13,6 +13,9 @@
  * - /live/<channel>/<playerId>  WebSocket for the live session itself (the
  *   game's sync between storyteller and players), see live.js.
  *
+ * Everything else is the app itself (the built Vue app in ../dist, served
+ * as Workers Static Assets: those requests don't even reach this code).
+ *
  * Secrets (set with `wrangler secret put`): CF_APP_ID, CF_APP_TOKEN.
  */
 
@@ -30,9 +33,11 @@ const SFU_ROUTES = [
   ["PUT", /^sessions\/[\w-]+\/renegotiate$/],
 ];
 
-// pages allowed to use this server: the published site, plus local development
-const isAllowedOrigin = (origin, env) => {
+// pages allowed to use this server: the app it serves itself, other sites
+// listed in ALLOWED_ORIGINS, plus local development
+const isAllowedOrigin = (origin, url, env) => {
   if (!origin) return false;
+  if (origin === url.origin) return true;
   const allowed = (env.ALLOWED_ORIGINS || "")
     .split(",")
     .map((value) => value.trim())
@@ -112,8 +117,13 @@ const json = (data, status = 200) =>
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    // the app (index.html, scripts, pictures…): run_worker_first in
+    // wrangler.toml only sends here what is below, so this is a fallback
+    if (!/^\/(live|rooms)\//.test(url.pathname) && env.ASSETS) {
+      return env.ASSETS.fetch(request);
+    }
     const origin = request.headers.get("Origin") || "";
-    if (!isAllowedOrigin(origin, env)) {
+    if (!isAllowedOrigin(origin, url, env)) {
       return new Response("Forbidden", { status: 403 });
     }
     if (request.method === "OPTIONS") {
