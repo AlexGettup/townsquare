@@ -8,6 +8,7 @@ release of this fork; older versions belong to the original project.
 
 - Avatars: new section "People" with 3 pictures
 - Avatars: 2 pictures moved to People, 1 picture moved to Museums
+- Avatars: 8 new pictures in Museums
 
 ### Version 3.60.0
 
