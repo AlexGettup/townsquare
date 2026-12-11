@@ -36,7 +36,7 @@
           session.isSpectator && !!voice.speaking.host && canHearVoice('host'),
       }"
       v-if="session.sessionId"
-      @click="openTab('session')"
+      @click="openTab('game')"
       :title="
         $t('menu.sessionPlayers', { count: session.playerCount }) +
         (session.ping
@@ -95,102 +95,266 @@
     <div class="menu" ref="menu" :class="{ open: grimoire.isMenuOpen }">
       <font-awesome-icon icon="cog" @click="toggleMenu" />
       <ul>
-        <li class="tabs" :class="tab">
-          <font-awesome-icon
-            icon="book-open"
-            :title="$t('menu.grimoire')"
-            @click="tab = 'grimoire'"
-          />
-          <font-awesome-icon
-            icon="broadcast-tower"
-            :title="$t('menu.liveSession')"
-            @click="tab = 'session'"
-          />
-          <font-awesome-icon
-            icon="users"
-            v-if="!session.isSpectator"
-            :title="$t('menu.players')"
-            @click="tab = 'players'"
-          />
-          <font-awesome-icon
-            icon="theater-masks"
-            :title="$t('menu.characters')"
-            @click="tab = 'characters'"
-          />
-          <font-awesome-icon
-            icon="tools"
-            :title="$t('menu.settings')"
-            @click="tab = 'settings'"
-          />
-          <font-awesome-icon
-            icon="headset"
-            :title="$t('menu.audio')"
-            @click="tab = 'audio'"
-          />
-          <font-awesome-icon
-            icon="question"
-            :title="$t('menu.help')"
-            @click="tab = 'help'"
-          />
-        </li>
+        <template v-if="tab === 'game'">
+          <!-- Storyteller, before the first night: the setup as numbered
+               steps, like the official app -->
+          <template v-if="isSetup">
+            <li class="headline">{{ $t("menu.newGame") }}</li>
+            <li class="step" @click="isGather = !isGather">
+              <span><b class="number">1</b>{{ $t("menu.stepGather") }}</span>
+              <em>
+                <font-awesome-icon
+                  :icon="isGather ? 'chevron-down' : 'chevron-right'"
+                />
+              </em>
+            </li>
+            <template v-if="isGather">
+              <li class="sub" v-if="!session.sessionId" @click="hostSession">
+                {{ $t("menu.host") }}<em class="key">[H]</em>
+              </li>
+              <template v-else>
+                <li class="sub" @click="copySessionUrl">
+                  {{ $t("menu.copyPlayerLink") }}
+                  <em><font-awesome-icon icon="copy" /></em>
+                </li>
+                <li class="sub" @click="copySessionCode">
+                  {{ $t("menu.copySessionCode") }}
+                  <em class="code">{{ session.sessionId }}</em>
+                </li>
+              </template>
+              <li class="sub" @click="addPlayer" v-if="players.length < 20">
+                {{ $t("menu.addPlayer") }}<em class="key">[A]</em>
+              </li>
+              <li
+                class="sub"
+                @click="randomizeSeatings"
+                v-if="players.length > 2"
+              >
+                {{ $t("menu.randomizeSeats") }}
+                <em><font-awesome-icon icon="dice" /></em>
+              </li>
+              <li class="sub" @click="clearPlayers" v-if="players.length">
+                {{ $t("menu.removeAll") }}
+                <em><font-awesome-icon icon="trash-alt" /></em>
+              </li>
+            </template>
+            <li class="step" @click="toggleModal('edition')">
+              <span><b class="number">2</b>{{ $t("menu.selectEdition") }}</span>
+              <em class="key">[E]</em>
+            </li>
+            <li class="step" @click="toggleModal('reference')">
+              <span><b class="number">3</b>{{ $t("menu.stepRules") }}</span>
+              <em class="key">[R]</em>
+            </li>
+            <li class="step" @click="toggleModal('npc')">
+              <span><b class="number">4</b>{{ $t("menu.addNpcs") }}</span>
+              <em><font-awesome-icon icon="dragon" /></em>
+            </li>
+            <li
+              class="step"
+              :class="{ disabled: players.length < 5 }"
+              @click="players.length > 4 && toggleModal('roles')"
+            >
+              <span
+                ><b class="number">5</b>{{ $t("menu.chooseAndAssign") }}</span
+              >
+              <em class="key">[C]</em>
+            </li>
+            <li
+              class="step start"
+              :class="{ disabled: !players.length }"
+              @click="startGame"
+            >
+              <span
+                ><b class="number">6</b>{{ $t("menu.startFirstNight") }}</span
+              >
+              <em class="key">[S]</em>
+            </li>
+            <li
+              v-if="session.sessionId && showSendCharacters"
+              @click="distributeRoles"
+            >
+              {{ $t("menu.sendCharacters") }}
+              <em><font-awesome-icon icon="seedling" /></em>
+            </li>
+            <li v-if="players.length" @click="newGame">
+              {{ $t("menu.clearGrimoire") }}
+              <em><font-awesome-icon icon="trash-alt" /></em>
+            </li>
+          </template>
 
-        <template v-if="tab === 'grimoire'">
-          <!-- Grimoire -->
-          <li class="headline">{{ $t("menu.grimoire") }}</li>
-          <li @click="toggleGrimoire" v-if="players.length">
-            <template v-if="!grimoire.isPublic">{{ $t("menu.hide") }}</template>
-            <template v-if="grimoire.isPublic">{{ $t("menu.show") }}</template>
-            <em class="key">[G]</em>
-          </li>
-          <li @click="toggleNight" v-if="!session.isSpectator">
-            <template v-if="!grimoire.isNight">{{
-              $t("menu.switchToNight")
-            }}</template>
-            <template v-if="grimoire.isNight">{{
-              $t("menu.switchToDay")
-            }}</template>
-            <em class="key">[S]</em>
-          </li>
-          <li
-            @click="toggleNightOrder"
-            v-if="players.length && !session.isSpectator"
-          >
-            {{ $t("menu.nightOrder") }}
-            <em>
-              <font-awesome-icon
-                :icon="[
-                  'fas',
-                  grimoire.isNightOrder ? 'check-square' : 'square',
-                ]"
-              />
-            </em>
-          </li>
-          <li
-            @click="toggleGuidedNight"
-            v-if="players.length && !session.isSpectator"
-          >
-            {{ $t("menu.guidedNight") }}
-            <em>
-              <font-awesome-icon
-                :icon="[
-                  'fas',
-                  grimoire.isGuidedNight ? 'check-square' : 'square',
-                ]"
-              />
-            </em>
-          </li>
-          <template v-if="players.length && !session.isSpectator">
+          <!-- Storyteller, once the first night has started -->
+          <template v-else-if="!session.isSpectator">
+            <li class="headline">
+              {{
+                grimoire.isNight
+                  ? $t("menu.nightNumber", { n: grimoire.nightCount })
+                  : $t("menu.dayNumber", { n: grimoire.nightCount })
+              }}
+            </li>
+            <li @click="toggleNight">
+              {{
+                grimoire.isNight
+                  ? $t("menu.switchToDay")
+                  : $t("menu.switchToNight")
+              }}
+              <em class="key">[S]</em>
+            </li>
+            <li @click="toggleGuidedNight">
+              {{ $t("menu.guidedNight") }}
+              <em>
+                <font-awesome-icon
+                  :icon="[
+                    'fas',
+                    grimoire.isGuidedNight ? 'check-square' : 'square',
+                  ]"
+                />
+              </em>
+            </li>
+            <li @click="toggleNightOrder">
+              {{ $t("menu.nightOrder") }}
+              <em>
+                <font-awesome-icon
+                  :icon="[
+                    'fas',
+                    grimoire.isNightOrder ? 'check-square' : 'square',
+                  ]"
+                />
+              </em>
+            </li>
+            <li @click="toggleGrimoire">
+              {{
+                grimoire.isPublic
+                  ? $t("menu.showGrimoire")
+                  : $t("menu.hideGrimoire")
+              }}
+              <em class="key">[G]</em>
+            </li>
+            <li @click="lowerHands">
+              {{ $t("menu.lowerAllHands") }}
+              <em><font-awesome-icon icon="sign-language" /></em>
+            </li>
+            <!-- Ferryman: every dead player gets their ghost vote back -->
+            <li @click="returnGhostVotes" v-if="hasSpentGhostVotes">
+              {{ $t("menu.returnGhostVotes") }}
+              <em><font-awesome-icon icon="ghost" /></em>
+            </li>
+            <!-- Boomdandy: everyone points at a player -->
+            <li
+              @click="startPointing"
+              v-if="canPoint && !session.pointing"
+              :title="$t('menu.pointingHint')"
+            >
+              {{ $t("menu.pointing") }}
+              <em><font-awesome-icon icon="hand-point-up" /></em>
+            </li>
+            <li @click="toggleModal('voteHistory')">
+              {{ $t("menu.voteHistory") }}<em class="key">[V]</em>
+            </li>
+            <li v-if="session.sessionId" @click="setVoteWatching">
+              {{ $t("menu.secretVote") }}
+              <em>
+                <font-awesome-icon
+                  :icon="[
+                    'fas',
+                    !session.isVoteWatchingAllowed ? 'check-square' : 'square',
+                  ]"
+                />
+              </em>
+            </li>
+            <li
+              v-if="session.sessionId && showSendCharacters"
+              @click="distributeRoles"
+            >
+              {{ $t("menu.sendCharacters") }}
+              <em><font-awesome-icon icon="seedling" /></em>
+            </li>
             <li v-if="!session.gameOver" @click="toggleModal('endGame')">
               {{ $t("menu.endGame") }}
             </li>
             <li v-else @click="undoEndGame">
               {{ $t("menu.undoEndGame") }}
             </li>
+            <li @click="newGame">
+              {{ $t("menu.newGame") }}
+              <em><font-awesome-icon icon="trash-alt" /></em>
+            </li>
+          </template>
+
+          <!-- Player -->
+          <template v-else>
+            <li class="headline">{{ $t("menu.playing") }}</li>
+            <li @click="copySessionUrl">
+              {{ $t("menu.copyPlayerLink") }}
+              <em><font-awesome-icon icon="copy" /></em>
+            </li>
+            <li @click="copySessionCode">
+              {{ $t("menu.copySessionCode") }}
+              <em class="code">{{ session.sessionId }}</em>
+            </li>
+            <li @click="toggleModal('reference')">
+              {{ $t("menu.referenceSheet") }}<em class="key">[R]</em>
+            </li>
+            <li @click="toggleModal('nightOrder')">
+              {{ $t("menu.nightOrderSheet") }}<em class="key">[N]</em>
+            </li>
+            <li
+              v-if="session.voteHistory.length"
+              @click="toggleModal('voteHistory')"
+            >
+              {{ $t("menu.voteHistory") }}<em class="key">[V]</em>
+            </li>
+            <li v-if="players.length" @click="toggleGrimoire">
+              {{
+                grimoire.isPublic
+                  ? $t("menu.showGrimoire")
+                  : $t("menu.hideGrimoire")
+              }}
+              <em class="key">[G]</em>
+            </li>
+            <li v-if="players.length" @click="clearRoles">
+              {{ $t("menu.clearAll") }}
+              <em><font-awesome-icon icon="trash-alt" /></em>
+            </li>
+          </template>
+
+          <!-- no live session yet: join one as a player -->
+          <li v-if="!session.sessionId && isSetup" @click="joinSession">
+            {{ $t("menu.join") }}<em class="key">[J]</em>
+          </li>
+          <template v-else-if="session.sessionId">
+            <li v-if="session.ping">
+              <small>
+                {{
+                  session.isSpectator
+                    ? $t("menu.delayToHost")
+                    : $t("menu.delayToPlayers")
+                }}
+              </small>
+              <em>{{ session.ping }}ms</em>
+            </li>
+            <li @click="leaveSession">
+              {{ $t("menu.leaveSession") }}
+              <em><font-awesome-icon icon="sign-out-alt" /></em>
+            </li>
           </template>
         </template>
 
+        <template v-if="tab === 'shortcuts'">
+          <!-- every keyboard shortcut, like the official app -->
+          <li class="headline">{{ $t("menu.shortcuts") }}</li>
+          <li
+            v-for="shortcut in shortcuts"
+            :key="shortcut.key"
+            class="shortcut"
+          >
+            <small>{{ $t("shortcuts." + shortcut.text) }}</small>
+            <em class="keycap">{{ shortcut.label || shortcut.key }}</em>
+          </li>
+        </template>
+
         <template v-if="tab === 'settings'">
-          <!-- Settings: personal preferences -->
+          <!-- Settings: personal preferences, audio and help -->
           <li class="headline">{{ $t("menu.settings") }}</li>
           <li v-if="players.length">
             {{ $t("menu.zoom") }}
@@ -206,33 +370,6 @@
               />
             </em>
           </li>
-          <li @click="toggleUnofficial">
-            <small>{{ $t("menu.useUnofficialArt") }}</small>
-            <em
-              ><font-awesome-icon
-                :icon="[
-                  'fas',
-                  grimoire.isArtUnofficial ? 'check-square' : 'square',
-                ]"
-            /></em>
-          </li>
-          <li v-if="!edition.isOfficial" @click="imageOptIn">
-            <small>{{ $t("menu.showCustomImages") }}</small>
-            <em
-              ><font-awesome-icon
-                :icon="[
-                  'fas',
-                  grimoire.isImageOptIn ? 'check-square' : 'square',
-                ]"
-            /></em>
-          </li>
-          <li @click="toggleStatic">
-            {{ $t("menu.disableAnimations") }}
-            <em
-              ><font-awesome-icon
-                :icon="['fas', grimoire.isStatic ? 'check-square' : 'square']"
-            /></em>
-          </li>
           <li class="language" @click="cycleLocale">
             {{ $t("menu.language") }}
             <em>
@@ -246,17 +383,56 @@
               >
             </em>
           </li>
-        </template>
+          <li v-if="!session.isSpectator" @click="toggleSelfNaming">
+            {{ $t("menu.allowSelfNaming") }}
+            <em>
+              <font-awesome-icon
+                :icon="[
+                  'fas',
+                  session.allowSelfNaming ? 'check-square' : 'square',
+                ]"
+              />
+            </em>
+          </li>
+          <li @click="toggleStatic">
+            {{ $t("menu.disableAnimations") }}
+            <em>
+              <font-awesome-icon
+                :icon="['fas', grimoire.isStatic ? 'check-square' : 'square']"
+              />
+            </em>
+          </li>
+          <li @click="toggleUnofficial">
+            <small>{{ $t("menu.useUnofficialArt") }}</small>
+            <em>
+              <font-awesome-icon
+                :icon="[
+                  'fas',
+                  grimoire.isArtUnofficial ? 'check-square' : 'square',
+                ]"
+              />
+            </em>
+          </li>
+          <li v-if="!edition.isOfficial" @click="imageOptIn">
+            <small>{{ $t("menu.showCustomImages") }}</small>
+            <em>
+              <font-awesome-icon
+                :icon="[
+                  'fas',
+                  grimoire.isImageOptIn ? 'check-square' : 'square',
+                ]"
+              />
+            </em>
+          </li>
 
-        <template v-if="tab === 'audio'">
-          <!-- Audio: the game's sounds and voice chat (muting is top right) -->
           <li class="headline">{{ $t("menu.audio") }}</li>
           <li @click="toggleMuted">
             {{ $t("menu.muteSounds") }}
-            <em
-              ><font-awesome-icon
+            <em>
+              <font-awesome-icon
                 :icon="['fas', grimoire.isMuted ? 'volume-mute' : 'volume-up']"
-            /></em>
+              />
+            </em>
           </li>
           <li @click="isNoise = !isNoise">
             {{ $t("voice.noise") }}
@@ -286,167 +462,15 @@
             {{ $t("voice.help.title") }}
             <em><font-awesome-icon icon="exclamation-triangle" /></em>
           </li>
-        </template>
 
-        <template v-if="tab === 'session'">
-          <!-- Session -->
-          <li class="headline" v-if="session.sessionId">
-            {{ session.isSpectator ? $t("menu.playing") : $t("menu.hosting") }}
-          </li>
-          <li class="headline" v-else>{{ $t("menu.liveSession") }}</li>
-          <template v-if="!session.sessionId">
-            <li @click="hostSession">
-              {{ $t("menu.host") }}<em class="key">[H]</em>
-            </li>
-            <li @click="joinSession">
-              {{ $t("menu.join") }}<em class="key">[J]</em>
-            </li>
-          </template>
-          <template v-else>
-            <li v-if="session.ping">
-              <small>
-                {{
-                  session.isSpectator
-                    ? $t("menu.delayToHost")
-                    : $t("menu.delayToPlayers")
-                }}
-              </small>
-              <em>{{ session.ping }}ms</em>
-            </li>
-            <li @click="copySessionCode">
-              {{ $t("menu.copySessionCode") }}
-              <em class="code">{{ session.sessionId }}</em>
-            </li>
-            <li @click="copySessionUrl">
-              {{ $t("menu.copyPlayerLink") }}
-              <em><font-awesome-icon icon="copy" /></em>
-            </li>
-            <li
-              v-if="!session.isSpectator && showSendCharacters"
-              @click="distributeRoles"
-            >
-              {{ $t("menu.sendCharacters") }}
-              <em><font-awesome-icon icon="seedling" /></em>
-            </li>
-            <li
-              v-if="session.voteHistory.length || !session.isSpectator"
-              @click="toggleModal('voteHistory')"
-            >
-              {{ $t("menu.voteHistory") }}<em class="key">[V]</em>
-            </li>
-            <li v-if="!session.isSpectator" @click="setVoteWatching">
-              {{ $t("menu.secretVote") }}
-              <em
-                ><font-awesome-icon
-                  :icon="[
-                    'fas',
-                    !session.isVoteWatchingAllowed ? 'check-square' : 'square',
-                  ]"
-              /></em>
-            </li>
-            <li @click="leaveSession">
-              {{ $t("menu.leaveSession") }}
-              <em><font-awesome-icon icon="sign-out-alt" /></em>
-            </li>
-          </template>
-        </template>
-
-        <template v-if="tab === 'players' && !session.isSpectator">
-          <!-- Users -->
-          <li class="headline">{{ $t("menu.players") }}</li>
-          <li @click="addPlayer" v-if="players.length < 20">
-            {{ $t("menu.add") }}<em class="key">[A]</em>
-          </li>
-          <li v-if="!session.isSpectator" @click="toggleSelfNaming">
-            {{ $t("menu.allowSelfNaming") }}
-            <em
-              ><font-awesome-icon
-                :icon="[
-                  'fas',
-                  session.allowSelfNaming ? 'check-square' : 'square',
-                ]"
-            /></em>
-          </li>
-          <li @click="lowerHands" v-if="players.length">
-            {{ $t("menu.lowerAllHands") }}
-            <em><font-awesome-icon icon="sign-language" /></em>
-          </li>
-          <!-- Ferryman: every dead player gets their ghost vote back -->
-          <li @click="returnGhostVotes" v-if="hasSpentGhostVotes">
-            {{ $t("menu.returnGhostVotes") }}
-            <em><font-awesome-icon icon="ghost" /></em>
-          </li>
-          <!-- Boomdandy: everyone points at a player -->
-          <li
-            @click="startPointing"
-            v-if="canPoint && !session.pointing"
-            :title="$t('menu.pointingHint')"
-          >
-            {{ $t("menu.pointing") }}
-            <em><font-awesome-icon icon="hand-point-up" /></em>
-          </li>
-          <li @click="randomizeSeatings" v-if="players.length > 2">
-            {{ $t("menu.randomize") }}
-            <em><font-awesome-icon icon="dice" /></em>
-          </li>
-          <li @click="clearPlayers" v-if="players.length">
-            {{ $t("menu.removeAll") }}
-            <em><font-awesome-icon icon="trash-alt" /></em>
-          </li>
-        </template>
-
-        <template v-if="tab === 'characters'">
-          <!-- Characters -->
-          <li class="headline">{{ $t("menu.characters") }}</li>
-          <li v-if="!session.isSpectator" @click="toggleModal('edition')">
-            {{ $t("menu.selectEdition") }}
-            <em class="key">[E]</em>
-          </li>
-          <li
-            @click="toggleModal('roles')"
-            v-if="!session.isSpectator && players.length > 4"
-          >
-            {{ $t("menu.chooseAndAssign") }}
-            <em class="key">[C]</em>
-          </li>
-          <li v-if="!session.isSpectator" @click="toggleModal('npc')">
-            {{ $t("menu.addNpcs") }}
-            <em><font-awesome-icon icon="dragon" /></em>
-          </li>
-          <!-- storyteller: start over with the same players; a player only
-            clears the roles in their own grimoire -->
-          <template v-if="players.length">
-            <li v-if="!session.isSpectator" @click="newGame">
-              {{ $t("menu.newGame") }}
-              <em><font-awesome-icon icon="trash-alt" /></em>
-            </li>
-            <li v-else @click="clearRoles">
-              {{ $t("menu.clearAll") }}
-              <em><font-awesome-icon icon="trash-alt" /></em>
-            </li>
-          </template>
-        </template>
-
-        <template v-if="tab === 'help'">
-          <!-- Help -->
           <li class="headline">{{ $t("menu.help") }}</li>
-          <!-- the full-screen character sheet; the Characters tab on the
-               right edge is the quick one -->
-          <li @click="toggleModal('reference')">
-            {{ $t("menu.referenceSheet") }}
-            <em><font-awesome-icon icon="address-card" /></em>
-          </li>
-          <li @click="toggleModal('nightOrder')">
-            {{ $t("menu.nightOrderSheet") }}
-            <em class="key">[N]</em>
+          <li @click="toggleModal('changelog')">
+            {{ $t("menu.whatsNew") }}
+            <em><font-awesome-icon icon="newspaper" /></em>
           </li>
           <li @click="toggleModal('gameState')">
             {{ $t("menu.gameStateJson") }}
             <em><font-awesome-icon icon="file-code" /></em>
-          </li>
-          <li @click="toggleModal('changelog')">
-            {{ $t("menu.whatsNew") }}
-            <em><font-awesome-icon icon="newspaper" /></em>
           </li>
           <li>
             <a href="https://github.com/AlexGettup/townsquare" target="_blank">
@@ -462,6 +486,26 @@
             </em>
           </li>
         </template>
+
+        <!-- the tabs sit at the bottom, like the official app -->
+        <li class="tabs" :class="tab">
+          <font-awesome-icon
+            icon="plus"
+            :title="$t('menu.game')"
+            @click="tab = 'game'"
+          />
+          <font-awesome-icon
+            v-if="!isTouch"
+            icon="keyboard"
+            :title="$t('menu.shortcuts')"
+            @click="tab = 'shortcuts'"
+          />
+          <font-awesome-icon
+            icon="sliders-h"
+            :title="$t('menu.settings')"
+            @click="tab = 'settings'"
+          />
+        </li>
       </ul>
     </div>
   </div>
@@ -516,13 +560,44 @@ export default {
         this.players.some(({ id }) => id)
       );
     },
+    // the storyteller hasn't started the first night yet: the game tab shows
+    // the setup steps. It follows the night count, which a reload restores
+    isSetup: function () {
+      return (
+        !this.session.isSpectator &&
+        !this.grimoire.nightCount &&
+        !this.session.gameOver
+      );
+    },
+    // the keyboard shortcuts this person can use (App.vue handles them)
+    shortcuts: function () {
+      const storyteller = !this.session.isSpectator;
+      return [
+        { key: "S", text: "dayNight", storyteller },
+        { key: "G", text: "grimoire" },
+        { key: "A", text: "addPlayer", storyteller },
+        { key: "E", text: "edition", storyteller },
+        { key: "C", text: "roles", storyteller },
+        { key: "R", text: "characters" },
+        { key: "N", text: "nightOrder" },
+        { key: "V", text: "voteHistory" },
+        { key: "H", text: "host", storyteller },
+        { key: "J", text: "join" },
+        { key: "M", text: "microphone" },
+        { key: "space", label: this.$t("shortcuts.spaceKey"), text: "hand" },
+        { key: "up", label: "↑ ↓", text: "vote" },
+        { key: "esc", label: "Esc", text: "close" },
+      ].filter((shortcut) => storyteller || !shortcut.storyteller);
+    },
     ...mapState(["grimoire", "session", "edition", "npcs", "voice"]),
     ...mapState("players", ["players"]),
     ...mapGetters("voice", { canHearVoice: "canHear" }),
   },
   data() {
     return {
-      tab: "grimoire",
+      tab: "game",
+      // step 1 of the setup unfolds what gathering the players takes
+      isGather: false,
       locales: LOCALES,
       isNoise: false,
       isDevices: false,
@@ -705,6 +780,11 @@ export default {
         }
       }
     },
+    // step 6: the first night starts, and the game tab shows the game's menu
+    startGame() {
+      if (this.session.isSpectator || !this.players.length) return;
+      if (!this.grimoire.isNight) this.toggleNight();
+    },
     toggleSelfNaming() {
       if (this.session.isSpectator) return;
       this.$store.commit(
@@ -843,8 +923,8 @@ export default {
 }
 
 .menu {
-  width: 220px;
-  transform-origin: 200px 22px;
+  width: 250px;
+  transform-origin: 230px 22px;
   transition: transform 500ms cubic-bezier(0.68, -0.55, 0.27, 1.55);
   transform: rotate(-90deg);
   position: absolute;
@@ -915,7 +995,7 @@ export default {
           flex-grow: 1;
           flex-shrink: 0;
           height: 35px;
-          border-bottom: 3px solid black;
+          border-top: 3px solid black;
           border-right: 3px solid black;
           padding: 5px 0;
           cursor: pointer;
@@ -927,22 +1007,55 @@ export default {
             border-right: 0;
           }
         }
-        &.grimoire .fa-book-open,
-        &.players .fa-users,
-        &.settings .fa-tools,
-        &.audio .fa-headset,
-        &.characters .fa-theater-masks,
-        &.session .fa-broadcast-tower,
-        &.help .fa-question {
+        &.game .fa-plus,
+        &.shortcuts .fa-keyboard,
+        &.settings .fa-sliders-h {
           background: linear-gradient(
-            to bottom,
+            to top,
             $townsfolk 0%,
             rgba(0, 0, 0, 0.5) 100%
           );
         }
       }
 
-      &:not(.headline):not(.tabs):not(.voice-noise):not(.voice-devices):hover {
+      // the numbered setup steps, each on one line
+      &.step > span {
+        white-space: nowrap;
+      }
+      &.step .number {
+        display: inline-block;
+        width: 1.3em;
+        margin-right: 6px;
+        text-align: center;
+        font-family: PiratesBay, sans-serif;
+        color: $townsfolk;
+      }
+      &.step.start {
+        color: $townsfolk;
+        font-weight: bold;
+      }
+      &.sub {
+        padding-left: 30px;
+      }
+      &.disabled {
+        opacity: 0.4;
+        pointer-events: none;
+      }
+      // the shortcuts list: the key in a little box
+      &.shortcut .keycap {
+        flex-shrink: 0;
+        min-width: 1.6em;
+        padding: 0 5px;
+        text-align: center;
+        border: 1px solid rgba(255, 255, 255, 0.6);
+        border-radius: 4px;
+        font-size: 75%;
+        font-weight: bold;
+      }
+
+      &:not(.headline):not(.tabs):not(.shortcut):not(.voice-noise):not(
+          .voice-devices
+        ):hover {
         cursor: pointer;
         color: red;
       }
