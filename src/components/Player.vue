@@ -600,7 +600,7 @@ import { PERSONALITIES } from "../practicePersonality";
 // Token sizes as a share of the circle's diameter, measured on 11 screen sizes
 // so that with up to 13 players neither tokens nor names touch each other.
 // few players: the middle of the circle and the reminders need room too.
-// Computers with 5 to 8 players raise it with --token-max (TownSquare.vue)
+// Games of 5 to 8 players raise it with --token-max (TownSquare.vue)
 const MAX_TOKEN_SIZE = 0.19;
 // many players: below this characters can't be read or tapped, so names may
 // touch their neighbours instead
