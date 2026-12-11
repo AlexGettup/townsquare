@@ -1,5 +1,21 @@
 [
   {
+    "version": "3.60.0",
+    "date": "2026-12-11",
+    "title": {
+      "en": "The Grim Reveal",
+      "es": "El Grim Reveal"
+    },
+    "en": [
+      "End of the game: after choosing who won, every character token turns face down and the Storyteller turns them over one by one for everyone. On computers, pointing at a token shows it to the Storyteller alone and a click reveals it; on phones, the first tap shows it and a second tap reveals it",
+      "Once every token is up, \"Good wins!\" or \"Evil wins!\" appears with the bell, along with the reminders and the demon's bluffs. Travellers show their alignment when revealed, players who reload see what has been revealed so far, and \"Back to the game\" cancels it at any moment"
+    ],
+    "es": [
+      "Final de la partida: tras elegir quién gana, todas las fichas de personaje se ponen boca abajo y el Narrador las va revelando una a una para todos. En el ordenador, al pasar el ratón por una ficha solo la ve el Narrador y un clic la revela; en el móvil, el primer toque la muestra y el segundo la revela",
+      "Con todas las fichas reveladas aparece «¡Gana el Bien!» o «¡Gana el Mal!» con la campana, junto con los recordatorios y los faroles del demonio. Los Viajeros muestran su bando al revelarse, quien recargue ve lo revelado hasta el momento y «Volver a la partida» lo cancela en cualquier momento"
+    ]
+  },
+  {
     "version": "3.59.0",
     "date": "2026-12-11",
     "title": {

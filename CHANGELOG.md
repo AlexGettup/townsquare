@@ -4,7 +4,7 @@ Versions follow [Semantic Versioning](https://semver.org): a new feature bumps t
 version (3.1.0), fixes only bump the patch version (3.0.1). Version 3.0.0 is the first
 release of this fork; older versions belong to the original project.
 
-### Next version
+### Version 3.60.0
 
 - End of the game: the Grim Reveal. After choosing who won, the screen darkens and every character token turns face down for everyone. The storyteller turns them over one by one: on computers, pointing at a token shows it to them alone and a click reveals it to everyone; on phones, the first tap shows it to them alone and a second tap reveals it. Travellers stay face up with both colours until the storyteller reveals their alignment. Once every token is up, "Good wins!" or "Evil wins!" appears in the middle with the bell, along with the reminders and the demon's bluffs. Players who reload meanwhile see the tokens revealed so far, and "Back to the game" cancels it at any moment
 
