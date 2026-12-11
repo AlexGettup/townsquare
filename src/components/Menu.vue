@@ -86,7 +86,7 @@
     <span
       class="reference"
       @click="$store.commit('requestCharacterSheet')"
-      :title="$t('menu.referenceSheet') + ' [R]'"
+      :title="$t('menu.referenceSheet') + ' [C]'"
     >
       <font-awesome-icon icon="address-card" />
     </span>
@@ -261,7 +261,7 @@
               <em class="code">{{ session.sessionId }}</em>
             </li>
             <li @click="toggleModal('reference')">
-              {{ $t("menu.referenceSheet") }}<em class="key">[R]</em>
+              {{ $t("menu.referenceSheet") }}<em class="key">[C]</em>
             </li>
             <li @click="toggleModal('nightOrder')">
               {{ $t("menu.nightOrderSheet") }}<em class="key">[N]</em>
@@ -303,7 +303,7 @@
             </li>
             <li @click="leaveSession">
               {{ $t("menu.leaveSession") }}
-              <em><font-awesome-icon icon="sign-out-alt" /></em>
+              <em class="key">[L]</em>
             </li>
           </template>
           <!-- the storyteller's switches go last -->
@@ -351,9 +351,13 @@
             v-for="shortcut in shortcuts"
             :key="shortcut.key"
             class="shortcut"
+            :class="{ info: shortcut.info }"
+            @click="!shortcut.info && $parent.runShortcut(shortcut.key)"
           >
             <small>{{ $t("shortcuts." + shortcut.text) }}</small>
-            <em class="keycap">{{ shortcut.label || shortcut.key }}</em>
+            <em class="keycap">{{
+              shortcut.label || shortcut.key.toUpperCase()
+            }}</em>
           </li>
         </template>
 
@@ -499,7 +503,6 @@
             @click="tab = 'game'"
           />
           <font-awesome-icon
-            v-if="!isTouch"
             icon="keyboard"
             :title="$t('menu.shortcuts')"
             @click="tab = 'shortcuts'"
@@ -573,26 +576,34 @@ export default {
         !this.session.gameOver
       );
     },
-    // the keyboard shortcuts this person can use (App.vue handles them)
+    // the keyboard shortcuts this person can use (App.vue handles them),
+    // in the official app's order; on touch screens only those that do
+    // something when tapped
     shortcuts: function () {
       const storyteller = !this.session.isSpectator;
+      const live = !!this.session.sessionId;
       return [
-        { key: "1-6", label: "1 – 6", text: "setup", storyteller },
-        { key: "S", text: "dayNight", storyteller },
-        { key: "G", text: "grimoire" },
-        { key: "A", text: "addPlayer", storyteller },
-        { key: "E", text: "edition", storyteller },
-        { key: "C", text: "roles", storyteller },
-        { key: "R", text: "characters" },
-        { key: "N", text: "nightOrder" },
-        { key: "V", text: "voteHistory" },
-        { key: "H", text: "host", storyteller },
-        { key: "J", text: "join" },
-        { key: ".", text: "microphone" },
-        { key: "space", label: this.$t("shortcuts.spaceKey"), text: "hand" },
-        { key: "up", label: "↑ ↓", text: "vote" },
-        { key: "esc", label: "Esc", text: "close" },
-      ].filter((shortcut) => storyteller || !shortcut.storyteller);
+        { key: " ", label: this.$t("shortcuts.spaceKey"), text: "hand" },
+        { key: "c", text: "characters" },
+        { key: ".", text: "microphone", hidden: !this.voice.isAvailable },
+        {
+          key: "1-6",
+          label: "1 – 6",
+          text: "setup",
+          info: true,
+          hidden: !this.isSetup,
+        },
+        { key: "s", text: "dayNight", hidden: !storyteller },
+        { key: "g", text: "grimoire" },
+        { key: "a", text: "addPlayer", hidden: !storyteller },
+        { key: "n", text: "nightOrder" },
+        { key: "v", text: "voteHistory" },
+        { key: "h", text: "host", hidden: live },
+        { key: "j", text: "join", hidden: live },
+        { key: "l", text: "leave", hidden: !live },
+        { key: "q", text: "settings" },
+        { key: "escape", label: "Esc", text: "close", info: true },
+      ].filter(({ hidden, info }) => !hidden && !(info && this.isTouch));
     },
     ...mapState(["grimoire", "session", "edition", "npcs", "voice"]),
     ...mapState("players", ["players"]),
@@ -1098,7 +1109,7 @@ export default {
         pointer-events: none;
       }
 
-      &:not(.headline):not(.tabs):not(.shortcut):not(.voice-noise):not(
+      &:not(.headline):not(.tabs):not(.info):not(.voice-noise):not(
           .voice-devices
         ):hover {
         cursor: pointer;

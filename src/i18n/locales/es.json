@@ -85,18 +85,17 @@
     "dayNight": "Pasar al día / a la noche",
     "grimoire": "Ocultar o mostrar el grimorio",
     "addPlayer": "Añadir jugador",
-    "edition": "Elegir edición",
-    "roles": "Elegir y asignar personajes",
-    "characters": "Personajes",
+    "characters": "Hoja de personajes",
     "nightOrder": "Hoja de orden de noche",
     "voteHistory": "Historial de votos",
     "host": "Crear sesión",
     "join": "Unirse a una sesión",
     "microphone": "Silenciar tu micrófono",
-    "hand": "Levantar o bajar la mano",
-    "vote": "Votar sí / no",
+    "hand": "Levantar la mano / votar",
     "close": "Cerrar la ventana",
-    "spaceKey": "Espacio"
+    "spaceKey": "Espacio",
+    "leave": "Abandonar sesión",
+    "settings": "Ajustes"
   },
   "voice": {
     "chats": "Chats",
