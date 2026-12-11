@@ -575,16 +575,17 @@ export default {
         transition-delay: ($i - 1) * 50ms;
       }
 
-      // move reminders closer to the sides of the circle
+      // move reminders closer to the sides of the circle; on top and bottom
+      // seats the first reminder touches its token
       $q: math.div($item-count, 4);
       $x: $i - 1;
       @if $x < $q or ($x >= math.div($item-count, 2) and $x < $q * 3) {
         .player {
-          margin-bottom: -10% + 20% * (1 - math.div($x % $q, $q));
+          margin-bottom: -10% + 10% * (1 - math.div($x % $q, $q));
         }
       } @else {
         .player {
-          margin-bottom: -10% + 20% * math.div($x % $q, $q);
+          margin-bottom: -10% + 10% * math.div($x % $q, $q);
         }
       }
     }
