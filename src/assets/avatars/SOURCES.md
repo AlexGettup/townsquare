@@ -130,7 +130,6 @@ marked as public domain on Europeana.
 | museum-05.webp | [The Met](https://www.metmuseum.org/art/collection/search/436522) | Hugo van der Goes, *A Benedictine Monk* | — |
 | museum-06.webp | [The Met](https://www.metmuseum.org/art/collection/search/464366) | Etienne Bobillet, *Mourner* | ca. 1453 |
 | museum-07.webp | [The Met](https://www.metmuseum.org/art/collection/search/22176) | Myōchin Munesuke, *Okimono in the Form of a Raven* | early 18th century |
-| museum-08.webp | [The Met](https://www.metmuseum.org/art/collection/search/268709) | Julia Margaret Cameron, *Christabel* | 1866 |
 | museum-09.webp | [Cleveland Museum of Art](https://clevelandart.org/art/1965.235) | William Michael Harnett (American, 1848–1892), *Memento Mori, "To This Favour"* | 1879 |
 | museum-10.webp | [Cleveland Museum of Art](https://clevelandart.org/art/1961.219) | Jusepe de Ribera (Spanish, 1591–1652), *Saint Jerome* | c. 1638–40 |
 | museum-11.webp | [Rijksmuseum](https://www.europeana.eu/item/90402/SK_A_134) | unknown, *The Lute Player* | — |
@@ -174,7 +173,7 @@ marked as public domain on Europeana.
 | museum-49.webp | [Rijksmuseum](https://www.europeana.eu/item/90402/SK_A_3934) | unknown, *Bust of a Laughing Young Man* | — |
 | museum-50.webp | [Rijksmuseum](https://www.europeana.eu/item/90402/SK_A_2783) | unknown, *Democritus* | 1628 |
 | museum-51.webp | [Rijksmuseum](https://www.europeana.eu/item/90402/BK_2007_24) | unknown, *Schreeuwend kind, gestoken door een bij* | 1615 |
-| museum-52.webp | [Europeana](https://www.europeana.eu/item/720/https___hispana_mcu_es_lod_oai_archivo_dip_badajoz_es_00077829_ent0) | Alfonso Trajano (photographer), Archivo de la Diputación de Badajoz, *Cabeza de pastor de la Serena* | 1928 |
+| museum-53.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Spas_vsederzhitel_sinay.jpg) | Unknown artistUnknown artist | 2021-03-12 |
 
 ## People
 
@@ -183,5 +182,6 @@ Public domain or CC0 pictures, or CC BY / CC BY-SA ones with the licence next to
 | File | Source | Author | Uploaded |
 | --- | --- | --- | --- |
 | people-01.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Brandon_Sanderson_-_Lucca_Comics_%26_Games_2016.jpg) | Niccolò Caranti (CC BY-SA 4.0, cropped and resized) | 2016-11-02 |
-| people-02.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Spas_vsederzhitel_sinay.jpg) | Unknown artistUnknown artist | 2021-03-12 |
 | people-03.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Scherzo_di_Follia_-_Pierson_Castiglione_-_1860s.jpg) | Pierre-Louis Pierson | 2026-02-26 |
+| people-04.webp | [The Met](https://www.metmuseum.org/art/collection/search/268709) | Julia Margaret Cameron, *Christabel* | 1866 |
+| people-05.webp | [Europeana](https://www.europeana.eu/item/720/https___hispana_mcu_es_lod_oai_archivo_dip_badajoz_es_00077829_ent0) | Alfonso Trajano (photographer), Archivo de la Diputación de Badajoz, *Cabeza de pastor de la Serena* | 1928 |
