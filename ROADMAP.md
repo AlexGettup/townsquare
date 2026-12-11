@@ -109,6 +109,7 @@ Ideas move from here to a `feature/<name>` branch once we decide to build them.
 - **3.58.0** Bigger character tokens on phones for games of 5 to 8 players; reminders without gaps
 - **3.59.0** New address on Cloudflare (townsquare.alexgettup.workers.dev); menu with three tabs and
   shortcuts like the official app
+- **3.60.0** Grim Reveal at the end of the game: tokens turn face down and the storyteller reveals them one by one
 
 ## Planned
 
