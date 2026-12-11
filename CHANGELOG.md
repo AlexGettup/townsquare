@@ -7,6 +7,7 @@ release of this fork; older versions belong to the original project.
 ### Next version
 
 - Grimoire: on phones too, games of 5 to 8 players show bigger character tokens (22% of the circle instead of 19%), like on computers. Pictures, names and reminders keep their size and place
+- Grimoire: a seat's reminders touch each other, without the gap between them
 
 ### Version 3.57.0
 

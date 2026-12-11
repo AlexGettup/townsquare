@@ -2104,7 +2104,9 @@ the direction outwards for each seat: --out-x, --out-y, --name-side) *****/
   display: flex;
   align-items: center;
   justify-content: center;
-  margin: 5px 0 0 -25%;
+  // no gap: a seat's reminders touch each other, which leaves more room in
+  // the middle of the circle
+  margin: 0 0 0 -25%;
   border-radius: 50%;
   border: 3px solid black;
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
