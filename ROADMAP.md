@@ -111,6 +111,7 @@ Ideas move from here to a `feature/<name>` branch once we decide to build them.
   shortcuts like the official app
 - **3.60.0** Grim Reveal at the end of the game: tokens turn face down and the storyteller reveals them one by one
 - **3.61.0** Smaller night info window with characters and players in dropdowns; new "People" avatars
+- **3.62.0** Dead players' avatars darker with the shroud; avatar changes in Museums and Animals
 
 ## Planned
 

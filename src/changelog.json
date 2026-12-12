@@ -1,5 +1,21 @@
 [
   {
+    "version": "3.62.0",
+    "date": "2026-12-12",
+    "title": {
+      "en": "Dead players' avatars and more pictures",
+      "es": "Avatares de los muertos y más imágenes"
+    },
+    "en": [
+      "Avatars: a dead player's picture is darker and has the shroud on its top corner, so deaths show on black and white pictures too",
+      "Avatars: 8 new pictures in Museums, and a few pictures removed from Museums and Animals"
+    ],
+    "es": [
+      "Avatares: la imagen de un jugador muerto se ve más oscura y lleva el sudario en la esquina de arriba, así las muertes se notan también en las imágenes en blanco y negro",
+      "Avatares: 8 imágenes nuevas en Museos, y se quitan algunas imágenes de Museos y Animales"
+    ]
+  },
+  {
     "version": "3.61.0",
     "date": "2026-12-11",
     "title": {
