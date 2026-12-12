@@ -8,6 +8,7 @@ release of this fork; older versions belong to the original project.
 
 - Avatars: a dead player's picture is darker and has the shroud as a ribbon on its top corner, so deaths show on black and white pictures too
 - Avatars: 7 pictures removed from Museums, 2 pictures removed from Animals
+- Avatars: 8 new pictures in Museums
 
 ### Version 3.61.0
 

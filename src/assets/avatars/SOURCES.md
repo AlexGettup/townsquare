@@ -173,6 +173,14 @@ marked as public domain on Europeana.
 | museum-59.webp | [Cleveland Museum of Art](https://clevelandart.org/art/1966.14) | Anton Raphael Mengs, *Portrait of Infante Don Luis de Borbon* | c. 1776 |
 | museum-60.webp | [The Met](https://www.metmuseum.org/art/collection/search/436552) | Goya, *María Luisa of Parma (1751–1819), Queen of Spain* | — |
 | museum-61.webp | [The Met](https://www.metmuseum.org/art/collection/search/436550) | Goya, *Infanta María Luisa (1782–1824) and Her Son Carlos Luis (1799–1883)* | — |
+| museum-62.webp | [Rijksmuseum](https://www.europeana.eu/item/90402/RP_P_2016_49_28_12) | unknown, *Koningin Cleopatra VII* | 1493 |
+| museum-63.webp | [The Met](https://www.metmuseum.org/art/collection/search/670765) | Guido Cagnacci, *The Death of Cleopatra* | ca. 1645–55 |
+| museum-64.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg) | Leonardo da Vinci | 2011-08-18 |
+| museum-65.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:1665_Girl_with_a_Pearl_Earring.jpg) | Johannes Vermeer | 2017-01-14 |
+| museum-66.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Edvard_Munch,_1893,_The_Scream,_oil,_tempera_and_pastel_on_cardboard,_91_x_73_cm,_National_Gallery_of_Norway.jpg) | Edvard Munch | 2019-01-08 |
+| museum-67.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Self-Portrait_-_Google_Art_Project_(454045).jpg) | Vincent van Gogh | 2017-04-13 |
+| museum-68.webp | [Cleveland Museum of Art](https://clevelandart.org/art/1954.392) | Anthony van Dyck, *A Genoese Lady with Her Child* | c. 1623–25 |
+| museum-69.webp | [Cleveland Museum of Art](https://clevelandart.org/art/1987.136) | Maerten van Heemskerck, *Portrait of Machtelt Suijs* | c. 1540–45 |
 
 ## People
 
