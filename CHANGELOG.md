@@ -4,7 +4,7 @@ Versions follow [Semantic Versioning](https://semver.org): a new feature bumps t
 version (3.1.0), fixes only bump the patch version (3.0.1). Version 3.0.0 is the first
 release of this fork; older versions belong to the original project.
 
-### Next version
+### Version 3.62.0
 
 - Avatars: a dead player's picture is darker and has the shroud as a ribbon on its top corner, so deaths show on black and white pictures too
 - Avatars: 7 pictures removed from Museums, 2 pictures removed from Animals
