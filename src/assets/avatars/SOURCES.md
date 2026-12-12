@@ -70,7 +70,6 @@ before 2022, so none of them is AI-made.
 | animal-56.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Barlow_Ganj_dog_(Unsplash).jpg) | Akshay Madan iamdesignerr | 2017-09-04 |
 | animal-57.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:We_had_adventures_(882129351).jpg) | cogdogblog | 2017-03-10 |
 | animal-58.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:New_Guinea_Singing_Dog_(head).jpg) | Oldsingerman20 | 2011-04-29 |
-| animal-59.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:English_Bulldog_Puppy.jpg) | Mlbailey2 | 2011-04-27 |
 | animal-60.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Elegant_Husky_(258733199).jpeg) | Naviera | 2018-08-02 |
 | animal-61.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Photo-nic.co.uk_nic_2017-03-19_(Unsplash_zc4MEZMdXhc).jpg) | photo-nic.co.uk nic chiro | 2017-08-31 |
 | animal-62.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Chihuahua_2.jpg) | Historytoby | 2017-05-06 |
@@ -88,7 +87,6 @@ before 2022, so none of them is AI-made.
 | animal-74.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Kapybara_Kolm%C3%A5rden.jpg) | This image was produced by me, David Castor (user:dcastor). The pictures I submit to the Wikipedia Project a | 2019-10-23 |
 | animal-75.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Black_Vulture_near_Cumberland_Marsh.jpg) | Donna Fernstrom | 2020-06-14 |
 | animal-76.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:%DA%A9%D9%81%D8%AA%D8%A7%D8%B1.jpg) | Mostafameraji | 2020-08-23 |
-| animal-77.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Mus_Hist_Nat_Lille_Axolotl_12052013_4.jpg) | Vassil | 2013-05-13 |
 | animal-78.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Suricata_suricatta_72333234.jpg) | Sönke Bonde | 2021-10-29 |
 | animal-79.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:D%C3%A4nisches_Sortbroget_Schwein_(3).jpg) | 5snake5 | 2019-10-02 |
 | animal-80.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Snowy_Owl_Portrait.jpg) | Petr Kratochvil | 2012-08-18 |
@@ -123,24 +121,19 @@ marked as public domain on Europeana.
 
 | File | Source | Work | Date |
 | --- | --- | --- | --- |
-| museum-01.webp | [The Met](https://www.metmuseum.org/art/collection/search/467263) | unknown, *Glass Fragment of a Devil* | 1200–1215 |
 | museum-02.webp | [The Met](https://www.metmuseum.org/art/collection/search/400260) | Werner van den Valckert, *Laughing Fool* | ca. 1612 |
-| museum-03.webp | [The Met](https://www.metmuseum.org/art/collection/search/402941) | Werner van den Valckert, *Fool with a Girl Looking Through Her Fingers* | — |
 | museum-04.webp | [The Met](https://www.metmuseum.org/art/collection/search/436838) | Georges de La Tour, *The Fortune-Teller* | probably 1630s |
 | museum-05.webp | [The Met](https://www.metmuseum.org/art/collection/search/436522) | Hugo van der Goes, *A Benedictine Monk* | — |
 | museum-06.webp | [The Met](https://www.metmuseum.org/art/collection/search/464366) | Etienne Bobillet, *Mourner* | ca. 1453 |
 | museum-07.webp | [The Met](https://www.metmuseum.org/art/collection/search/22176) | Myōchin Munesuke, *Okimono in the Form of a Raven* | early 18th century |
-| museum-09.webp | [Cleveland Museum of Art](https://clevelandart.org/art/1965.235) | William Michael Harnett (American, 1848–1892), *Memento Mori, "To This Favour"* | 1879 |
 | museum-10.webp | [Cleveland Museum of Art](https://clevelandart.org/art/1961.219) | Jusepe de Ribera (Spanish, 1591–1652), *Saint Jerome* | c. 1638–40 |
 | museum-11.webp | [Rijksmuseum](https://www.europeana.eu/item/90402/SK_A_134) | unknown, *The Lute Player* | — |
 | museum-12.webp | [Cleveland Museum of Art](https://clevelandart.org/art/1942.632) | Gerard David (Netherlandish, 1450/60–1523), *Portrait of a Monk* | early 1500s |
 | museum-13.webp | [Rijksmuseum](https://www.europeana.eu/item/90402/SK_C_163) | unknown, *Poes met jongen* | 1844 |
 | museum-14.webp | [Rijksmuseum](https://www.europeana.eu/item/90402/SK_A_2257) | unknown, *Hondenkop* | — |
-| museum-15.webp | [Cleveland Museum of Art](https://clevelandart.org/art/1927.477.4) | Odilon Redon (French, 1840–1916), *And a Large Bird, Descending from the Sky, Hurls Itself against the Topmost Point of Her Hair* | 1888 |
 | museum-16.webp | [Rijksmuseum](https://www.europeana.eu/item/90402/SK_A_265) | unknown, *De kluizenaar* | 1721 |
 | museum-17.webp | [Rijksmuseum](https://www.europeana.eu/item/90402/AK_MAK_125) | unknown, *Yase onna* | — |
 | museum-18.webp | [Cleveland Museum of Art](https://clevelandart.org/art/1916.998) | Samuel Lovett Waldo (American, 1783–1861), *"Old Pat," The Independent Beggar* | c. 1819 |
-| museum-19.webp | [Cleveland Museum of Art](https://clevelandart.org/art/2010.628) | William Nicholson (British, 1872–1949), *An Alphabet: B is for Beggar* | 1897 |
 | museum-20.webp | [Europeana](https://www.europeana.eu/item/773/https___catalonica_bnc_cat_catalonicahub_lod_oai_mdc_csuc_cat_vidresfilmo____453_ent0) | Desconegut / Digital Memory of Catalonia, *Il·lustració d'una caricatura* | — |
 | museum-21.webp | [Europeana](https://www.europeana.eu/item/546/https___hispana_mcu_es_lod_oai_bibliotecavirtualmadrid_comunidad_madrid_600843_ent0) | https://hispana.mcu.es/lod/oai:bibliotecavirtualmadrid.comunidad.madrid:600843#ent2 / Digital Library of Madrid, *[Sagasta] : [caricatura]* | 1900 |
 | museum-22.webp | [Europeana](https://www.europeana.eu/item/773/https___catalonica_bnc_cat_catalonicahub_lod_oai_mdc_csuc_cat_vidresfilmo____396_ent0) | Desconegut / Digital Memory of Catalonia, *Il·lustració d'una caricatura* | — |
@@ -155,7 +148,6 @@ marked as public domain on Europeana.
 | museum-31.webp | [The Met, 437397](https://www.metmuseum.org/art/collection/search/437397) | Rembrandt (Rembrandt van Rijn), *Self-Portrait* | 1660 |
 | museum-32.webp | [The Met, 436211](https://www.metmuseum.org/art/collection/search/436211) | Willem Drost, *Portrait of a Man (Self-Portrait?)* | 1653 or 1655 |
 | museum-33.webp | [The Met, 437874](https://www.metmuseum.org/art/collection/search/437874) | Velázquez (Diego Rodríguez de Silva y Velázquez), *Portrait of a Man, Possibly a Self-Portrait* | ca. 1635 |
-| museum-34.webp | [The Met, 435994](https://www.metmuseum.org/art/collection/search/435994) | Richard Cosway, *Self-Portrait* | ca. 1770–75 |
 | museum-35.webp | [The Met, 436289](https://www.metmuseum.org/art/collection/search/436289) | John Faed, *Self-Portrait* | ca. 1850 |
 | museum-36.webp | [The Met, 436631](https://www.metmuseum.org/art/collection/search/436631) | George Henry Harlow, *Self-Portrait* | — |
 | museum-37.webp | [The Met, 437508](https://www.metmuseum.org/art/collection/search/437508) | Salvator Rosa, *Self-Portrait* | ca. 1647 |
@@ -176,7 +168,6 @@ marked as public domain on Europeana.
 | museum-53.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Spas_vsederzhitel_sinay.jpg) | Unknown artistUnknown artist | 2021-03-12 |
 | museum-54.webp | [Rijksmuseum](https://www.europeana.eu/item/90402/SK_A_748) | unknown, *The Card Game on the Cradle: Allegory* | — |
 | museum-55.webp | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Harlequin_(by_Alexis_Vollon).jpg) | Alexis Vollon | 2024-01-14 |
-| museum-56.webp | [Openverse (flickr)](https://www.flickr.com/photos/30533017@N00/5846379185) | pilllpat (agence eureka) (CC BY-SA 2.0, cropped and resized) | 2020-04-16 |
 | museum-57.webp | [The Met](https://www.metmuseum.org/art/collection/search/436551) | Goya, *Ferdinand VII (1784–1833), When Prince of Asturias* | ca. 1800 |
 | museum-58.webp | [The Met](https://www.metmuseum.org/art/collection/search/436549) | Goya, *Don Bernardo de Iriarte (1735–1814)* | — |
 | museum-59.webp | [Cleveland Museum of Art](https://clevelandart.org/art/1966.14) | Anton Raphael Mengs, *Portrait of Infante Don Luis de Borbon* | c. 1776 |
